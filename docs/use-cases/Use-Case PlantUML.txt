@@ -1,4 +1,4 @@
-NPC Interaction Portion
+Player to NPC Interaction Portion
 
 @startuml
 skinparam actorStyle awesome
@@ -149,4 +149,21 @@ Poacher --> (poach)
 Poacher --> (wander)
 }
 @enduml
+
+
+Ranger Interaction Portion
+
+@startuml
+skinparam actorStyle awesome
+left to right direction
+package NPCInteraction{
+Ranger --> (kill)
+(kill) --> Poacher
+Ranger --> (hunt target)
+(hunt target) --> Animal
+Ranger --> (wander)
+}
+@enduml
+
+
 
