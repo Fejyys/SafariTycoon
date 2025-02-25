@@ -1,0 +1,174 @@
+@startuml Safari
+
+class Engine {
+    - map : Map
+    - difficulty : Difficulty
+}
+'Manages the overall game logic, delegating financial and state management to GameState.
+
+Engine "1" *-- "1" Map
+Engine "1" *-- "1" Difficulty
+
+class GameState {
+    - money : int
+    - time : int
+    - visitors : int
+    - gameOverCondition() : boolean
+}
+'Stores game-wide information like economy, time, and win/loss conditions.
+
+Engine "1" *-- "1" GameState
+
+enum Difficulty {
+    EASY
+    MEDIUM
+    HARD
+}
+
+class Map {
+    - tiles : Tile[][]
+}
+'Represents the game world grid where all entities exist.
+
+Map "*" *-- "1" Tile
+
+class Tile {
+    - terrain : Terrain
+    - nature : Nature
+}
+'Tiles determine movement restrictions and environment properties.
+'Roads are defined as a Nature type, preventing other nature elements.
+
+Tile "1" *-- "*" Plants : Plants on Tile
+Tile *-- Terrain
+Tile *-- Nature
+Tile "*" -- "*" Jeep : Can travel on
+
+enum Terrain {
+    PLAIN
+    HILL
+    MOUNTAIN
+}
+
+enum Nature {
+    EMPTY
+    GRASS
+    BUSH
+    TREE
+    ROAD
+    WATER
+}
+'Road tiles are used to determine Jeep paths.
+
+class Jeep {
+    - passengers : int
+    - maxPassengers : 4
+    - waitTime : int
+    - moveToExit()
+    - moveToEntrance()
+}
+'A Jeep follows a random path from entrance to exit and returns empty.
+'If there are not enough passengers, it waits for a fixed time before departure.
+
+Jeep "4" o-- "1" Tourist : Travels in
+
+interface Serializable
+Serializable <|.. NPC
+Serializable <|.. Engine
+Serializable <|.. Difficulty
+Serializable <|.. Plants
+
+interface Purchasable
+Purchasable <|.. Jeep
+Purchasable <|.. Ranger
+Purchasable <|.. Animal
+Purchasable <|.. Plants
+
+abstract Plants
+Plants <|-- Plant1
+Plants <|-- Plant2
+Plants <|-- Plant3
+
+class Plant1
+class Plant2
+class Plant3
+
+abstract NPC {
+    pathfinding()
+}
+'All moving entities implement pathfinding logic.
+
+NPC <|-- Tourist
+NPC <|-- Poacher
+NPC <|-- Ranger
+NPC <|-- Animal
+
+class Tourist {
+    - entranceFee : int
+    - satisfaction : float
+}
+'Pays an entrance fee upon entry. Satisfaction is affected by sights seen.
+
+class Poacher {
+    - visibility : boolean
+    - hunt(Animal)
+}
+'Only visible when near Rangers or Tourists.
+'Hunts animals and reduces their population.
+
+Poacher --> Animal : Hunts
+
+class Ranger {
+    - viewRange : int
+    - salary : int
+    - patrol()
+    - leaveIfNoSalary()
+}
+'Randomly patrols unless a Poacher is within range, in which case they eliminate it.
+'If unpaid, the Ranger leaves the park.
+
+Ranger --> Animal : Hunts
+Ranger --> Poacher : Kills
+
+abstract Animal {
+    - age : int
+    - maxAge : int
+    - hunger : int
+    - thirst : int
+    - moveInGroup()
+    - rest()
+}
+'Animals age over time, with a defined lifespan.
+'Hunger and thirst drive movement; they rest after feeding unless a threat appears.
+
+Animal <|-- Herbivore
+Animal <|-- Carnivore
+Animal --> Tile : Eat/Drink
+
+abstract Herbivore {
+    - groupID : int
+}
+'Moves in a herd with the same groupID, following a leader.
+'The leader randomly picks a new destination after resting.
+
+Herbivore <|-- Zebra
+Herbivore <|-- Giraffe
+Herbivore <|-- Elephant
+
+class Zebra
+class Elephant
+class Giraffe
+
+abstract Carnivore
+Carnivore --> Herbivore : Eats
+Carnivore <|-- Gepard
+Carnivore <|-- Lion
+Carnivore <|-- Hyena
+'Carnivores hunt the closest or weakest herbivore in their view range.
+'If unsuccessful, they switch targets or abandon the chase.
+
+class Gepard
+class Lion
+class Hyena
+
+@enduml
