@@ -1,0 +1,152 @@
+NPC Interaction Portion
+
+@startuml
+skinparam actorStyle awesome
+left to right direction
+usecase (check funds) as checkfunds
+package NPCInteraction{
+
+
+package Animals{
+ usecase "purchase" as purchanimal
+ usecase "inspect" as inspectanimal
+ actor Animal
+}
+
+Player --> purchanimal
+Player --> inspectanimal
+purchanimal --> Animal : Creates an entity
+purchanimal --> checkfunds
+inspectanimal --> Animal : Gets data of entity
+
+package Jeeps{
+ usecase "purchase" as purchasejeep
+ usecase "inspect" as inspectjeep
+ actor Jeep
+}
+Player --> purchasejeep
+Player --> inspectjeep
+purchasejeep --> Jeep : Creates an entity
+purchasejeep --> checkfunds
+inspectjeep --> Jeep : Gets data of entity
+Jeep --> Tourist : Has
+
+
+package Rangers{
+ actor Ranger
+ Player --> (hire)
+ Player --> (pay)
+ Player --> (dismiss)
+ Player --> (designate target)
+ (designate target) --> Animal
+ (pay) --> checkfunds : [Sufficient Funds Required]
+ (hire) --> checkfunds
+ (hire) --> Ranger : Creates an entity
+}
+
+
+
+Tile Interaction Portion
+
+package TileInteraction{
+package RoadManagement{
+ usecase "build" as buildRoad
+ usecase "destroy" as destRoad
+}
+package Nature{
+ usecase "consume" as cons
+ usecase "plant vegetation" as plant
+ usecase "create water source" as dig
+ usecase "destroy" as destPlant
+}
+Player --> NPCInteraction
+Player --> buildRoad
+Player --> destRoad
+
+buildRoad --> Tile
+destRoad --> Tile
+plant --> Tile
+destPlant --> Tile
+dig --> Tile : Changes Tile attributes
+Player --> plant
+Player --> destPlant
+Player --> dig
+}
+
+
+Animal Interaction Portion
+
+@startuml
+skinparam actorStyle awesome
+
+
+package NPCInteraction {
+    actor Animal
+
+    Animal --> (move)
+    Animal --> (rest)
+    Animal --> (require sustenance)
+    Animal --> (reproduce)
+    Animal --> (remember)
+    Animal --> (age)
+    Animal --> (die)
+    Animal --> (group up)
+    Carnivore --|> Animal
+    Herbivore --|> Animal
+    
+    Carnivore --> (hunt and devour)
+    Herbivore --> (flee)
+    (hunt and devour) --> Herbivore : Removes Entity
+}
+
+package TileInteraction {
+    package Nature {
+        usecase (consume)
+    }
+}
+
+(require sustenance) --> (consume)
+
+
+Tourist Interactions
+
+@startuml
+skinparam actorStyle awesome
+left to right direction
+package NPCInteraction{
+actor Tourist
+Tourist --> (sightsee)
+(sightsee) --> Animal
+Tourist --> (pay fees)
+
+}
+@enduml
+
+
+
+Game Engine Interaction Portion
+
+package GameEngine{
+actor Player
+Player --> (adjust game speed)
+package GameInteraction{
+
+Player --> (start new game)
+Player --> (save game)
+Player --> (load game)
+Player --> (game over) : Win or lose
+}
+}
+
+Poacher Interaction Portion
+@startuml
+skinparam actorStyle awesome
+left to right direction
+package NPCInteraction{
+Poacher --> (appear) : randomly
+Poacher --> (poach)
+(poach) --> Animal
+Poacher --> (wander)
+}
+@enduml
+
