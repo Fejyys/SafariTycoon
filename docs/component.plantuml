@@ -1,51 +1,50 @@
 @startuml SafariComponents
 
+
 component Core {
-    component Engine
-    component GameState
+    component Engine 
 }
 
 component World {
-    component Map
+    component Map 
     component Tile
-    component Terrain
-    component Nature
+    component Point
 }
 
 component Entities {
     component Jeep 
     component Tourist
     component Poacher
-    component Ranger
-    component Animal
+    component Ranger 
+    component Group {
+        component Animal 
+    } 
 }
 
-component Interfaces {
-    interface Serializable
-    interface Purchasable
-}
+interface Serializable
+interface Purchasable
 
-Engine *-- GameState
-Engine *-- Map
+Engine --> Map
 
-Map *-- Tile
-Tile *-- Terrain
-Tile *-- Nature
+Map --> Tile
 
-Jeep -- Tile
-Jeep o-- Tourist
+Animal -- Point
+Group -- Point
+Animal --> Tile
+Tourist -- Jeep
+Jeep --> Tile
 Ranger --> Animal
 Ranger --> Poacher
+
 Poacher --> Animal
-Animal --> Tile
 
-Serializable <|.. Entities
-Serializable <|.. World
-Serializable <|.. Core
+Serializable .. Core
+Serializable .. World
+Serializable .. Entities
 
-Purchasable <|.. Nature
-Purchasable <|.. Ranger
-Purchasable <|.. Animal
-Purchasable <|.. Jeep
+Purchasable .. Ranger
+Purchasable .. Jeep
+Purchasable .. Animal
+Purchasable .. Tile
 
 @enduml
