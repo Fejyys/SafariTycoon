@@ -5,12 +5,12 @@ component Core {
 }
 
 component World {
-    portin ew
+    portin wp
     component Map 
     component Tile
     component Point
 }
-ew .. Tile
+wp .. Tile
 
 component Entities {
     portin ep
@@ -48,6 +48,6 @@ Serializable .. World
 Serializable .. Entities
 
 Purchasable .. ep
-Purchasable .. ew
+Purchasable .. wp
 
 @enduml
