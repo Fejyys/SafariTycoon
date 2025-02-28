@@ -65,7 +65,6 @@ enum Nature {
     ROAD
     WATER
 }
-'Road tiles are used to determine Jeep paths.
 
 class Jeep {
     - passengers : int

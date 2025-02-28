@@ -1,17 +1,19 @@
 @startuml SafariComponents
 
-
 component Core {
     component Engine 
 }
 
 component World {
+    portin ew
     component Map 
     component Tile
     component Point
 }
+ew .. Tile
 
 component Entities {
+    portin ep
     component Jeep 
     component Tourist
     component Poacher
@@ -20,6 +22,9 @@ component Entities {
         component Animal 
     } 
 }
+ep .. Jeep
+ep .. Ranger
+ep .. Animal
 
 interface Serializable
 interface Purchasable
@@ -42,9 +47,7 @@ Serializable .. Core
 Serializable .. World
 Serializable .. Entities
 
-Purchasable .. Ranger
-Purchasable .. Jeep
-Purchasable .. Animal
-Purchasable .. Tile
+Purchasable .. ep
+Purchasable .. ew
 
 @enduml
