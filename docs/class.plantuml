@@ -32,7 +32,7 @@ enum Difficulty {
 }
 
 class Map {
-    - tiles : List<List<Tile>>
+    - tiles : List<List<Tile>>    
 }
 
 Map "*" *-- "1" Tile
@@ -44,7 +44,7 @@ class Tile {
     - movementSpeed : double
     - viewRange : double 
     - posX : int
-    - posY : int   
+    - posY : int
 }
 
 Tile *-- Terrain
@@ -75,19 +75,25 @@ class Jeep {
 
 Jeep "4" o-- "1" Tourist : Travels in
 
-interface Serializable
+interface Serializable {
+    + serialize()
+    + deserialize()
+}
 Serializable <|.. NPC
 Serializable <|.. Engine
 Serializable <|.. Difficulty
 
-interface Purchasable
+interface Purchasable {
+    + buy()
+    + sell()
+}
 Purchasable <|.. Jeep
 Purchasable <|.. Ranger
 Purchasable <|.. Animal
 Purchasable <|.. Tile
 
 abstract NPC {
-    pathfinding()
+    - pathfinding()
 }
 
 NPC <|-- Tourist
@@ -102,7 +108,7 @@ class Tourist {
 
 class Poacher {
     - visibility : boolean
-    - hunt()
+    - hunt(a : Animal)
 }
 
 Poacher --> Animal : Hunts
@@ -145,14 +151,19 @@ abstract Animal {
     - group : Group
     - location : Point
 
-    - move() 
+    # move() 
+    - rest()
+    - drink()
 }
+'move() protected
 
 Animal <|-- Herbivore
 Animal <|-- Carnivore
 Animal --> Tile : Eat/Drink
 
-abstract Herbivore
+abstract Herbivore {
+    - eat(t : Tile)
+}
 
 Herbivore <|-- Zebra
 Herbivore <|-- Giraffe
@@ -163,13 +174,12 @@ class Elephant
 class Giraffe
 
 abstract Carnivore {
-    - hunt()
+    - hunt(h : Herbivore)
 }
 Carnivore --> Herbivore : Eats
 Carnivore <|-- Gepard
 Carnivore <|-- Lion
 Carnivore <|-- Hyena
-
 
 class Gepard
 class Lion
