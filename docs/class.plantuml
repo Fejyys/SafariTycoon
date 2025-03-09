@@ -1,15 +1,16 @@
 @startuml Safari
 
 class Engine {
-    - map : Map
+    - entranceFee : int
     - money : int
     - time : int
-    - speed : GameSpeed
     - visitors : int
     - herbivores : int
     - carnivores : int
     - timeWin : Integer
-    - difficulty : Difficulty
+    - speed : GameSpeed
+    - map : Map
+    - {static} difficulty : Difficulty
 
     - gameOverCondition()
 }
@@ -79,9 +80,9 @@ interface Serializable {
     + serialize()
     + deserialize()
 }
-Serializable <|.. NPC
+Serializable <|.. Entity
 Serializable <|.. Engine
-Serializable <|.. Difficulty
+Serializable <|.. Group
 
 interface Purchasable {
     + buy()
@@ -92,17 +93,16 @@ Purchasable <|.. Ranger
 Purchasable <|.. Animal
 Purchasable <|.. Tile
 
-abstract NPC {
+abstract Entity {
     - pathfinding()
 }
 
-NPC <|-- Tourist
-NPC <|-- Poacher
-NPC <|-- Ranger
-NPC <|-- Animal
+Entity <|-- Tourist
+Entity <|-- Poacher
+Entity <|-- Ranger
+Entity <|-- Animal
 
 class Tourist {
-    - entranceFee : int
     - satisfaction : int
 }
 
@@ -152,10 +152,10 @@ abstract Animal {
     - location : Point
 
     # move() 
-    - rest()
-    - drink()
+    # rest()
+    # drink()
+    # breed()
 }
-'move() protected
 
 Animal <|-- Herbivore
 Animal <|-- Carnivore
