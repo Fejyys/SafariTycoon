@@ -10,8 +10,8 @@ public class Tile implements Serializable, Purchasable {
     private final int posY;
     private double movementSpeed;
     private double viewRange;
-    private Terrain terrain;
-    private Nature nature;
+    private Nature terrain;
+    private Terrain nature;
     // endregion
 
     // region constructors
