@@ -7,7 +7,10 @@ public class Point {
     // endregion
 
     // region constructors
-    // TODO: Add constructors
+    public Point(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
     // endregion
 
     // TODO Serializable?

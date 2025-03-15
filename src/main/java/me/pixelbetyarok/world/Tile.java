@@ -8,6 +8,7 @@ public class Tile implements Serializable, Purchasable {
     private int resource;
     private final int posX;
     private final int posY;
+    private final double height;
     private final double movementSpeed;
     private final double viewRange;
     private Nature nature;
@@ -15,9 +16,10 @@ public class Tile implements Serializable, Purchasable {
     // endregion
 
     // region constructors
-    public Tile(int posX, int posY, Terrain terrain, Nature nature) {
+    public Tile(int posX, int posY, double height, Terrain terrain, Nature nature) {
         this.posX = posX;
         this.posY = posY; // TODO: Tile position
+        this.height = height;
         this.terrain = terrain;
         this.nature = nature;
 
@@ -82,6 +84,9 @@ public class Tile implements Serializable, Purchasable {
 
     public Nature getNature() {
         return nature;
+    }
+    public void setNature(Nature nature) {
+        this.nature = nature;
     }
 
     public int getResource() {
