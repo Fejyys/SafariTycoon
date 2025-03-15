@@ -6,9 +6,12 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 
 public class ParkMainMenu extends FXGLMenu {
@@ -19,10 +22,12 @@ public class ParkMainMenu extends FXGLMenu {
         super(type);
         mainMenu = createMainMenu();
         startMenu = createStartMenu();
-        //loadMenu = createLoadMenu();
-        //Pane tutorialMenu = createTutorialMenu();
-        getContentRoot().getChildren().addAll(mainMenu,startMenu);
+        loadMenu = createLoadMenu();
+        tutorialMenu = createTutorialMenu();
+        getContentRoot().getChildren().addAll(mainMenu,startMenu, loadMenu,tutorialMenu);
     }
+
+    // Main Menu Pane
     private Pane createMainMenu()
     {
         VBox vBox = new VBox(35);
@@ -63,6 +68,7 @@ public class ParkMainMenu extends FXGLMenu {
         return vBox;
     }
 
+    // Start Menu Pane
     private Pane createStartMenu()
     {
         VBox vBox = new VBox(35);
@@ -97,11 +103,86 @@ public class ParkMainMenu extends FXGLMenu {
         vBox.setVisible(false);
         return vBox;
     }
+    private Pane createLoadMenu()
+    {
+        VBox vBox = new VBox(35);
+        vBox.setBackground(new Background(new BackgroundFill(Color.BEIGE,CornerRadii.EMPTY, Insets.EMPTY)));
+        vBox.setAlignment(Pos.CENTER);
+        vBox.setPrefSize(1280,720);
+
+        Label title = new Label("Load a game:");
+        title.setFont(Font.font(32));
+
+        VBox container = new VBox(10);
+        container.setAlignment(Pos.CENTER);
+        container.setPadding(new Insets(10));
+
+        ScrollPane scrollPane = new ScrollPane(container);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setMaxSize(550,300);
+        // Placeholder until file management is implemented
+        for (int i = 0; i <= 20; i++)
+        {
+         Button item = new Button("SAVE " + i + ": (EASY) LAST PLAYED: 00/00"  );
+         item.setFont(Font.font(18));
+         item.setPrefSize(550,55);
+         container.getChildren().add(item);
+        }
+
+
+        Button btnStart = new Button("Load selected save");
+        btnStart.setFont(Font.font(24));
+        btnStart.setPrefSize(265,55);
+        // TODO: File management
+        // btnStart.setOnAction(e -> fireLoad());
+
+
+        Button btnCancel = new Button("Cancel");
+        btnCancel.setOnAction(e -> showMainMenu());
+        btnCancel.setPrefSize(265,55);
+        btnCancel.setFont(Font.font(24));
+
+        HBox hBox = new HBox(20);
+        hBox.setAlignment(Pos.CENTER);
+
+        hBox.getChildren().addAll(btnStart,btnCancel);
+        vBox.getChildren().addAll(title, scrollPane, hBox);
+        vBox.setVisible(false);
+        return vBox;
+    }
+    private Pane createTutorialMenu()
+    {
+        VBox outer = new VBox(35);
+        outer.setBackground(new Background(new BackgroundFill(Color.BEIGE,CornerRadii.EMPTY, Insets.EMPTY)));
+        outer.setVisible(false);
+        outer.setAlignment(Pos.CENTER);
+        outer.setPrefSize(1280,720);
+
+        HBox hBox = new HBox(35);
+        hBox.setAlignment(Pos.CENTER);
+
+        Label title = new Label("How to play:");
+        title.setFont(Font.font(32));
+
+        // Placeholder
+        for(int i = 0; i < 3; i++)
+        {
+            VBox tutorialPage = new VBox(10);
+            Rectangle rec = new Rectangle(400,400);
+            Label tutorialExplanation = new Label("Lorem ipsum ipsum lorem dolor sic amet lost the\n game Lorem ipsum");
+            tutorialExplanation.setFont(Font.font(18));
+            tutorialPage.getChildren().addAll(rec,tutorialExplanation);
+            tutorialPage.setAlignment(Pos.CENTER);
+            hBox.getChildren().add(tutorialPage);
+        }
+        outer.getChildren().addAll(title,hBox);
+        return outer;
+    }
     private void showStartMenu() {
         startMenu.setVisible(true);
         mainMenu.setVisible(false);
-        //tutorialMenu.setVisible(false);
-        //loadMenu.setVisible(false);
+        tutorialMenu.setVisible(false);
+        loadMenu.setVisible(false);
     }
     private void showLoadMenu() {
         loadMenu.setVisible(true);
@@ -118,7 +199,7 @@ public class ParkMainMenu extends FXGLMenu {
     private void showMainMenu() {
         mainMenu.setVisible(true);
         startMenu.setVisible(false);
-       // tutorialMenu.setVisible(false);
-       // loadMenu.setVisible(false);
+       tutorialMenu.setVisible(false);
+        loadMenu.setVisible(false);
     }
 }
