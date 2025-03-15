@@ -8,22 +8,43 @@ public class Tile implements Serializable, Purchasable {
     private int resource;
     private final int posX;
     private final int posY;
-    private double movementSpeed;
-    private double viewRange;
-    private Nature terrain;
-    private Terrain nature;
+    private final double movementSpeed;
+    private final double viewRange;
+    private Nature nature;
+    private final Terrain terrain;
     // endregion
 
     // region constructors
-    public Tile(int posX, int posY) {
+    public Tile(int posX, int posY, Terrain terrain, Nature nature) {
         this.posX = posX;
-        this.posY = posY;
-        // TODO: Implement constructor
+        this.posY = posY; // TODO: Tile position
+        this.terrain = terrain;
+        this.nature = nature;
+
+        this.movementSpeed = switch (this.terrain) {
+            case PLAIN -> 1.0;
+            case HILL -> 0.75;
+            case MOUNTAIN -> 0.25;
+        };
+    
+        this.viewRange = switch (this.terrain) {
+            case PLAIN -> 1.0;
+            case HILL -> 1.25;
+            case MOUNTAIN -> 1.75;
+        };
+
+        this.resource = switch (this.nature) {
+            case EMPTY -> 0;
+            case GRASS -> 10;
+            case BUSH -> 5;
+            case TREE -> 3;
+            case ROAD -> 0;
+            case WATER -> 0;
+        };
     }
     // endregion
 
     // region functions
-    // TODO: Functions?
     // endregion
 
     // region Serializable
@@ -59,10 +80,13 @@ public class Tile implements Serializable, Purchasable {
         return viewRange;
     }
 
+    public Nature getNature() {
+        return nature;
+    }
+
     public int getResource() {
         return resource;
     }
 
-    // TODO: Add Getters and Setters?
     // endregion
 }
