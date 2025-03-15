@@ -102,6 +102,7 @@ public class ParkMainMenu extends FXGLMenu {
         vBox.setVisible(false);
         return vBox;
     }
+    // Load Menu Pane
     private Pane createLoadMenu()
     {
         VBox vBox = new VBox(35);
@@ -149,6 +150,7 @@ public class ParkMainMenu extends FXGLMenu {
         vBox.setVisible(false);
         return vBox;
     }
+    // Tutorial Menu Pane
     private Pane createTutorialMenu()
     {
         VBox outer = new VBox(35);
@@ -174,7 +176,17 @@ public class ParkMainMenu extends FXGLMenu {
             tutorialPage.setAlignment(Pos.CENTER);
             hBox.getChildren().add(tutorialPage);
         }
-        outer.getChildren().addAll(title,hBox);
+        Button btnCancel = new Button("Cancel");
+        btnCancel.setOnAction(e -> showMainMenu());
+        btnCancel.setPrefSize(265,55);
+        btnCancel.setFont(Font.font(24));
+
+        VBox container = new VBox(35);
+        container.setAlignment(Pos.CENTER_RIGHT);
+        container.setPadding(new Insets(10));
+        container.getChildren().addAll(btnCancel);
+
+        outer.getChildren().addAll(title,hBox, container);
         return outer;
     }
     private void showStartMenu() {
