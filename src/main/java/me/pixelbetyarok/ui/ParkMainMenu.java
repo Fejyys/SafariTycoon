@@ -4,10 +4,7 @@ import com.almasb.fxgl.app.scene.MenuType;
 import com.almasb.fxgl.dsl.FXGL;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -75,13 +72,22 @@ public class ParkMainMenu extends FXGLMenu {
         vBox.setAlignment(Pos.CENTER);
         vBox.setPrefSize(1280,720);
 
-        Label title = new Label("Start a new game:");
+        Label title = new Label("Select a name for the save:");
         title.setFont(Font.font(32));
 
         TextField saveName = new TextField();
         saveName.setPrefSize(550,55);
         saveName.setMaxWidth(550);
         saveName.setFont(Font.font(20));
+
+        final Label difficultyLabel = new Label("Choose a difficulty:");
+        difficultyLabel.setFont(Font.font(32));
+
+        final ComboBox difficulties = new ComboBox();
+        difficulties.getItems().addAll("Easy","Medium","Hard");
+        difficulties.setValue("Easy");
+        difficulties.setPrefSize(550,55);
+        difficulties.setMaxWidth(550);
 
         Button btnStart = new Button("Start Game");
         btnStart.setFont(Font.font(24));
@@ -98,7 +104,7 @@ public class ParkMainMenu extends FXGLMenu {
         hBox.setAlignment(Pos.CENTER);
 
         hBox.getChildren().addAll(btnStart,btnCancel);
-        vBox.getChildren().addAll(title, saveName, hBox);
+        vBox.getChildren().addAll(title, saveName, difficultyLabel, difficulties, hBox);
         vBox.setVisible(false);
         return vBox;
     }
