@@ -93,5 +93,7 @@ public class Tile implements Serializable, Purchasable {
         return resource;
     }
 
+    public Terrain getTerrain(){ return terrain; }
+
     // endregion
 }

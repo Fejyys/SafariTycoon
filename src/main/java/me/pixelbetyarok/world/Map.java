@@ -1,12 +1,12 @@
 package me.pixelbetyarok.world;
 
-import java.util.List;
+import java.util.ArrayList;
 import me.pixelbetyarok.interfaces.Serializable;
 
 public class Map implements Serializable {
 
     // region fields
-    private List<List<Tile>> tiles;
+    private ArrayList<ArrayList<Tile>> tiles;
     // endregion
 
     // region functions
@@ -26,7 +26,7 @@ public class Map implements Serializable {
     // endregion
 
     // region Getters and Setters
-    public List<List<Tile>> getTiles() {
+    public ArrayList<ArrayList<Tile>> getTiles() {
         return tiles;
     }
     // endregion
