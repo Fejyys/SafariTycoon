@@ -27,18 +27,21 @@ public class Pixelbetyarok extends GameApplication {
     }
 
     @Override
-    protected void initUI() {
+    protected void initUI()
+    {
         super.initUI();
-        try {
+        try
+        {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/assets/game-ui.fxml"));
             FXGL.getGameScene().addUINode(loader.load());
         }
         catch (IOException e)
         {
-            System.err.println("An IO error has occured: " + e.getMessage());
+            System.err.println("An IO error has occurred: " + e.getMessage());
             e.printStackTrace();
+
         }
-        }
+    }
 
     public static void main(String[] args) {
         launch(args);
