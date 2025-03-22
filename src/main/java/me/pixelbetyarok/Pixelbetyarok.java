@@ -4,9 +4,11 @@ import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.app.GameSettings;
 import com.almasb.fxgl.dsl.FXGL;
 import javafx.fxml.FXMLLoader;
+import me.pixelbetyarok.core.MapGenerator;
 import me.pixelbetyarok.ui.ParkSceneFactory;
-
+import me.pixelbetyarok.world.Map;
 import java.io.IOException;
+import java.util.Random;
 
 public class Pixelbetyarok extends GameApplication {
 
@@ -24,6 +26,11 @@ public class Pixelbetyarok extends GameApplication {
     @Override
     protected void initGame() {
         super.initGame();
+
+        Random random = new Random();
+        long seed = random.nextLong();
+
+        Map map = MapGenerator.generateMap(seed, 20, 15); // TODO: dynamic params
     }
 
     @Override
@@ -46,5 +53,4 @@ public class Pixelbetyarok extends GameApplication {
     public static void main(String[] args) {
         launch(args);
     }
-
 }
