@@ -3,9 +3,7 @@ package me.pixelbetyarok;
 import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.app.GameSettings;
 import com.almasb.fxgl.dsl.FXGL;
-import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import me.pixelbetyarok.ui.GameMenuController;
 import me.pixelbetyarok.ui.ParkSceneFactory;
 
 import java.io.IOException;
@@ -21,7 +19,6 @@ public class Pixelbetyarok extends GameApplication {
         gameSettings.setIntroEnabled(false);
         gameSettings.setMainMenuEnabled(true);
         gameSettings.setSceneFactory(new ParkSceneFactory());
-        FXMLLoader loader = new FXMLLoader();
     }
 
     @Override
@@ -38,7 +35,8 @@ public class Pixelbetyarok extends GameApplication {
         }
         catch (IOException e)
         {
-         e.printStackTrace();
+            System.err.println("An IO error has occured: " + e.getMessage());
+            e.printStackTrace();
         }
         }
 
