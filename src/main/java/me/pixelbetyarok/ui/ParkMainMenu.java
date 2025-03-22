@@ -52,4 +52,8 @@ public class ParkMainMenu extends FXGLMenu {
     {
         fireNewGame();
     }
+    public void quit()
+    {
+        fireExit();
+    }
 }
