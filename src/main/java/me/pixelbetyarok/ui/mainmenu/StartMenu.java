@@ -37,8 +37,7 @@ public class StartMenu extends Pane{
 
         final Label difficultyLabel = new Label("Choose a difficulty:");
         difficultyLabel.setFont(Font.font(32));
-
-        final ComboBox difficulties = new ComboBox();
+        final ComboBox<String> difficulties = new ComboBox<>();
         difficulties.getItems().addAll("Easy","Medium","Hard");
         difficulties.setValue("Easy");
         difficulties.setPrefSize(550,55);

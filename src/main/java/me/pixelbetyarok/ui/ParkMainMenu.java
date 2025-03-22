@@ -1,14 +1,7 @@
 package me.pixelbetyarok.ui;
 import com.almasb.fxgl.app.scene.FXGLMenu;
 import com.almasb.fxgl.app.scene.MenuType;
-import com.almasb.fxgl.dsl.FXGL;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
-import javafx.scene.control.*;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
-import javafx.scene.text.Font;
 import me.pixelbetyarok.ui.mainmenu.LoadMenu;
 import me.pixelbetyarok.ui.mainmenu.MainMenu;
 import me.pixelbetyarok.ui.mainmenu.StartMenu;
@@ -21,7 +14,6 @@ public class ParkMainMenu extends FXGLMenu {
     public ParkMainMenu(MenuType type) {
         super(type);
         mainMenu = new MainMenu(this);
-        mainMenu.setVisible(true);
         startMenu = new StartMenu(this);
         loadMenu = new LoadMenu(this);
         tutorialMenu = new TutorialMenu(this);
