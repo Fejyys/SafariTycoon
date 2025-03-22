@@ -19,7 +19,6 @@ public class TutorialMenu extends Pane {
 
         VBox outer = new VBox(35);
         outer.setBackground(new Background(new BackgroundFill(Color.BEIGE, CornerRadii.EMPTY, Insets.EMPTY)));
-        outer.setVisible(false);
         outer.setAlignment(Pos.CENTER);
         outer.setPrefSize(1280,720);
 
