@@ -24,6 +24,7 @@ public class ParkPauseMenu extends FXGLMenu {
         vBox.setPrefSize(1280,720);
 
         Label title = new Label("Szafari");
+        title.setFont(Font.font(32));
 
         Button btnStart = new Button("Resume Game");
         btnStart.setFont(Font.font(24));
@@ -45,7 +46,7 @@ public class ParkPauseMenu extends FXGLMenu {
         hBox.setAlignment(Pos.CENTER);
 
         hBox.getChildren().addAll(btnExit);
-        vBox.getChildren().addAll(btnStart, btnLoad, hBox);
+        vBox.getChildren().addAll(title,btnStart, btnLoad, hBox);
         getContentRoot().getChildren().addAll(overlay,vBox);
 
     }
