@@ -70,6 +70,8 @@ public class StartMenu extends Pane{
         }
         else
         {
+            saveName.setText("");
+            root.showMainMenu();
             nameError.setVisible(false);
             root.startNewGame();
         }
