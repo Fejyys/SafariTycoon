@@ -35,7 +35,7 @@ public class Pixelbetyarok extends GameApplication {
         }
         catch (IOException e)
         {
-            System.err.println("An IO error has occured: " + e.getMessage());
+            System.err.println("An IO error has occurred: " + e.getMessage());
             e.printStackTrace();
         }
         }

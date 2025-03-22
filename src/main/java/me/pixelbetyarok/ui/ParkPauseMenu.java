@@ -1,0 +1,59 @@
+package me.pixelbetyarok.ui;
+
+import com.almasb.fxgl.app.scene.FXGLMenu;
+import com.almasb.fxgl.app.scene.MenuType;
+import com.almasb.fxgl.dsl.FXGL;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
+
+public class ParkPauseMenu extends FXGLMenu {
+    public ParkPauseMenu(MenuType menuType)
+    {
+        super(menuType);
+        Rectangle overlay = new Rectangle(0,0,1280,720);
+        overlay.setFill(Color.BLACK);
+        overlay.setOpacity(0.5);
+        VBox vBox = new VBox(35);
+        vBox.setOpacity(0.8);
+        vBox.setAlignment(Pos.CENTER);
+        vBox.setPrefSize(1280,720);
+
+        Label title = new Label("Szafari");
+        title.setFont(Font.font(32));
+
+        Button btnStart = new Button("Resume Game");
+        btnStart.setFont(Font.font(24));
+        btnStart.setPrefSize(550,55);
+        btnStart.setOnAction(e -> fireResume());
+
+        Button btnLoad = new Button("Save Game");
+        btnLoad.setPrefSize(550,55);
+        btnLoad.setOnAction(e -> saveGame());
+        btnLoad.setFont(Font.font(24));
+
+        // TODO: Once game initialization exists, this should properly cease all game functions and return to main menu.
+        Button btnExit = new Button("Exit Game");
+        btnExit.setOnAction(e -> FXGL.getGameController().gotoMainMenu());
+        btnExit.setPrefSize(265,55);
+        btnExit.setFont(Font.font(24));
+
+        HBox hBox = new HBox(20);
+        hBox.setAlignment(Pos.CENTER);
+
+        hBox.getChildren().addAll(btnExit);
+        vBox.getChildren().addAll(title,btnStart, btnLoad, hBox);
+        getContentRoot().getChildren().addAll(overlay,vBox);
+
+    }
+    //TODO: Serialization
+    public void saveGame()
+    {
+
+    }
+
+}

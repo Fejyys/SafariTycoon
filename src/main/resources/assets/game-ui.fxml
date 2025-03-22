@@ -312,7 +312,7 @@
                      <Font size="18.0"/>
                   </font>
                </Label>
-               <Button mnemonicParsing="false" prefHeight="60.0" prefWidth="150.0" text="MENU">
+               <Button mnemonicParsing="false" prefHeight="60.0" prefWidth="150.0" text="MENU" fx:id="menubutton">
                   <font>
                      <Font size="24.0"/>
                   </font>
