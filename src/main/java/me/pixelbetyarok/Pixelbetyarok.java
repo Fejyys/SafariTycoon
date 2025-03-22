@@ -2,7 +2,13 @@ package me.pixelbetyarok;
 
 import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.app.GameSettings;
+import com.almasb.fxgl.dsl.FXGL;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import me.pixelbetyarok.ui.GameMenuController;
 import me.pixelbetyarok.ui.ParkSceneFactory;
+
+import java.io.IOException;
 
 public class Pixelbetyarok extends GameApplication {
 
@@ -15,7 +21,26 @@ public class Pixelbetyarok extends GameApplication {
         gameSettings.setIntroEnabled(false);
         gameSettings.setMainMenuEnabled(true);
         gameSettings.setSceneFactory(new ParkSceneFactory());
+        FXMLLoader loader = new FXMLLoader();
     }
+
+    @Override
+    protected void initGame() {
+        super.initGame();
+    }
+
+    @Override
+    protected void initUI() {
+        super.initUI();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/assets/game-ui.fxml"));
+            FXGL.getGameScene().addUINode(loader.load());
+        }
+        catch (IOException e)
+        {
+         e.printStackTrace();
+        }
+        }
 
     public static void main(String[] args) {
         launch(args);
