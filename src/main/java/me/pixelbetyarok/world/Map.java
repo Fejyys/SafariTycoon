@@ -5,6 +5,10 @@ import me.pixelbetyarok.interfaces.Serializable;
 
 public class Map implements Serializable {
 
+    public Map(ArrayList<ArrayList<Tile>> tiles) {
+        this.tiles = tiles;
+    }
+
     // region fields
     private ArrayList<ArrayList<Tile>> tiles;
     // endregion
