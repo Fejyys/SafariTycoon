@@ -1,5 +1,7 @@
 package me.pixelbetyarok.world;
 
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
 import me.pixelbetyarok.interfaces.Purchasable;
 import me.pixelbetyarok.interfaces.Serializable;
 
@@ -94,6 +96,13 @@ public class Tile implements Serializable, Purchasable {
     }
 
     public Terrain getTerrain(){ return terrain; }
+
+    public StackPane getView() {
+        StackPane pane = new StackPane();
+        pane.getChildren().add(new ImageView(terrain.getTextureImage()));
+        pane.getChildren().add(new ImageView(nature.getTextureImage()));
+        return pane;
+    }
 
     // endregion
 }
