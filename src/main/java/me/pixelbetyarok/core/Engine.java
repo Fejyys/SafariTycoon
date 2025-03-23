@@ -1,10 +1,13 @@
 package me.pixelbetyarok.core;
 
+import javafx.scene.layout.GridPane;
 import me.pixelbetyarok.interfaces.Serializable;
 import me.pixelbetyarok.world.Map;
 
 public class Engine implements Serializable { // TODO: rename?
 
+    public static final int WIDTH = 1280;
+    public static final int HEIGHT = 720;
     // region fields
     private int entranceFee; // TODO: implement entrance fee
     private int money;
@@ -19,9 +22,22 @@ public class Engine implements Serializable { // TODO: rename?
     // endregion
 
     // Constructor
-    public Engine() {
+    private Engine(long seed) {
+        map = MapGenerator.generateMap(seed, 32, 18);
         this.DIFFICULTY = null;
         // TODO: implement constructor
+    }
+
+    private static Engine instance;
+    public static Engine createInstance(long seed) {
+        if(instance == null)
+            instance = new Engine(seed);
+        return instance;
+    }
+    public static Engine getInstance() {
+        if(instance == null)
+            throw new IllegalStateException("Engine has not been created");
+        return instance;
     }
 
     // region functions
@@ -94,6 +110,10 @@ public class Engine implements Serializable { // TODO: rename?
 
     public void setSpeed(GameSpeed speed) {
         this.speed = speed;
+    }
+
+    public Map getMap() {
+        return map;
     }
     // endregion
 }
