@@ -13,15 +13,14 @@ public class MinimapSampler {
     public static ArrayList<ArrayList<Terrain>> terrains(Map map, int width, int height) {
         ArrayList<ArrayList<Terrain>> terrains = new ArrayList<>();
         for (int y = 0; y < height; y++) {
-            ArrayList<Tile> tileRow = map.getTiles().get(y);  // Directly access the row by y
+            ArrayList<Tile> tileRow = map.getTiles().get(y);
             ArrayList<Terrain> row = new ArrayList<>();
             for (int x = 0; x < width; x++) {
-                row.add(tileRow.get(x).getTerrain());  // Directly access the tile by x
-                System.out.print(tileRow.get(x).getTerrain() + " ");
+                row.add(tileRow.get(x).getTerrain());
             }
             terrains.add(row);
         }
-        System.out.println();  // Newline after printing one row of tiles
+
         return terrains;
     }
 
@@ -29,15 +28,14 @@ public class MinimapSampler {
     public static ArrayList<ArrayList<Nature>> natures(Map map, int width, int height) {
         ArrayList<ArrayList<Nature>> natures = new ArrayList<>();
         for (int y = 0; y < height; y++) {
-            ArrayList<Tile> tileRow = map.getTiles().get(y);  // Directly access the row by y
+            ArrayList<Tile> tileRow = map.getTiles().get(y);
             ArrayList<Nature> row = new ArrayList<>();
             for (int x = 0; x < width; x++) {
-                row.add(tileRow.get(x).getNature());  // Directly access the tile by x
-                System.out.print(tileRow.get(x).getNature() + " ");
+                row.add(tileRow.get(x).getNature());
             }
             natures.add(row);
         }
-        System.out.println();  // Newline after printing one row of tiles
+
         return natures;
     }
 }
