@@ -3,12 +3,30 @@ package me.pixelbetyarok;
 import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.app.GameSettings;
 import com.almasb.fxgl.dsl.FXGL;
+import com.almasb.fxgl.input.Input;
+import com.almasb.fxgl.input.UserAction;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.input.KeyCode;
+import javafx.scene.layout.GridPane;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.ui.ParkSceneFactory;
+import me.pixelbetyarok.world.Point;
+import me.pixelbetyarok.world.Tile;
+
 import java.io.IOException;
+import java.util.HashSet;
+
+import static com.almasb.fxgl.dsl.FXGLForKtKt.getInput;
 
 public class Pixelbetyarok extends GameApplication {
+
+    private static final int MAP_PADDING = 200;
+    private static final int MAP_MOVEMENT_SPEED = 20;
+
+    private Point mapViewportOffset = new Point(0, 0);
+    private final HashSet<KeyCode> keysPressed = new HashSet<>();
+    private GridPane mapGridPane;
 
     @Override
     protected void initSettings(GameSettings gameSettings) {
@@ -33,7 +51,9 @@ public class Pixelbetyarok extends GameApplication {
         try
         {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/assets/game-ui.fxml"));
-            FXGL.getGameScene().addUINode(loader.load());
+            Node gameUI = loader.load();
+            mapGridPane = (GridPane) gameUI.lookup("#mapGridPane");
+            FXGL.getGameScene().addUINode(gameUI);
         }
         catch (IOException e)
         {
@@ -41,6 +61,57 @@ public class Pixelbetyarok extends GameApplication {
             e.printStackTrace();
 
         }
+    }
+
+    @Override
+    protected void initInput() {
+        Input input = getInput();
+        for(KeyCode keyCode : new KeyCode[] {
+            KeyCode.UP, KeyCode.LEFT, KeyCode.DOWN, KeyCode.RIGHT,
+            KeyCode.W, KeyCode.A, KeyCode.S, KeyCode.D,
+        }) {
+            input.addAction(new UserAction("KeyPress" + keyCode.getName()) {
+                @Override
+                protected void onActionBegin() {
+                    keysPressed.add(keyCode);
+                }
+
+                @Override
+                protected void onActionEnd() {
+                    keysPressed.remove(keyCode);
+                }
+            }, keyCode);
+        }
+    }
+
+    @Override
+    protected void onUpdate(double tpf) {
+        int dx = 0, dy = 0;
+        boolean up = keysPressed.contains(KeyCode.UP) || keysPressed.contains(KeyCode.W);
+        boolean left = keysPressed.contains(KeyCode.LEFT) || keysPressed.contains(KeyCode.A);
+        boolean down = keysPressed.contains(KeyCode.DOWN) || keysPressed.contains(KeyCode.S);
+        boolean right = keysPressed.contains(KeyCode.RIGHT) || keysPressed.contains(KeyCode.D);
+        if(up && !down) dy = -MAP_MOVEMENT_SPEED;
+        else if(down && !up) dy = MAP_MOVEMENT_SPEED;
+        if(left && !right) dx = -MAP_MOVEMENT_SPEED;
+        else if(right && !left) dx = MAP_MOVEMENT_SPEED;
+        mapGridPane.applyCss();
+        mapGridPane.requestLayout();
+        if(mapGridPane.getLayoutBounds().getWidth() < 1 || mapGridPane.getLayoutBounds().getHeight() < 1) return;
+        int mapGridPaneWidth = Engine.getInstance().getMap().getTiles().getFirst().size() * Tile.SIZE;
+        int mapGridPaneHeight = Engine.getInstance().getMap().getTiles().size() * Tile.SIZE;
+        mapViewportOffset.setX(Math.clamp(
+            mapViewportOffset.getX() + dx,
+            -MAP_PADDING,
+            mapGridPaneWidth - Engine.WIDTH + MAP_PADDING
+        ));
+        mapViewportOffset.setY(Math.clamp(
+            mapViewportOffset.getY() + dy,
+            -MAP_PADDING,
+            mapGridPaneHeight - Engine.HEIGHT + MAP_PADDING
+        ));
+        mapGridPane.setTranslateX(-mapViewportOffset.getX());
+        mapGridPane.setTranslateY(-mapViewportOffset.getY());
     }
 
     public static void main(String[] args) {
