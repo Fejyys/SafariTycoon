@@ -14,7 +14,7 @@ import java.util.ArrayList;
 
 public class Minimap {
 
-    private static final int TILE_SIZE = 356/Engine.MAP_WIDTH; // Size for the minimap tiles
+    private static final int TILE_SIZE = 356/Engine.MAP_WIDTH;
     private HashMap<TerrainNatureKey, Color> terrainNatureColors;
 
     public Minimap() {
@@ -43,11 +43,9 @@ public class Minimap {
         terrainNatureColors.put(new TerrainNatureKey(Terrain.MOUNTAIN, Nature.WATER), Color.TEAL);
     }
 
-    // Render the minimap based on the map data
     public GridPane renderMinimap(Map map) {
         GridPane minimapPane = new GridPane();
 
-        // Get the terrain and nature information from the MinimapSampler
         ArrayList<ArrayList<Terrain>> terrainData = MinimapSampler.terrains(map, Engine.MAP_WIDTH, Engine.MAP_HEIGHT);
         ArrayList<ArrayList<Nature>> natureData = MinimapSampler.natures(map, Engine.MAP_WIDTH, Engine.MAP_HEIGHT);
 
@@ -58,9 +56,7 @@ public class Minimap {
                 Rectangle rect = new Rectangle(TILE_SIZE, TILE_SIZE);
                 TerrainNatureKey key = new TerrainNatureKey(terrain, nature);
                 rect.setFill(terrainNatureColors.get(key));
-
-                // Position the tile on the minimap
-                minimapPane.add(rect, x, y); // Use add() with grid positioning
+                minimapPane.add(rect, x, y);
 
             }
         }
