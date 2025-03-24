@@ -46,10 +46,9 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="me.pixelbetyarok.ui.GameMenuController">
+<VBox prefHeight="400.0" prefWidth="640.0" style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="me.pixelbetyarok.ui.GameMenuController">
    <AnchorPane maxHeight="720.0" maxWidth="1280.0" minHeight="720.0" minWidth="1280.0" prefHeight="720.0" prefWidth="1280.0" VBox.vgrow="ALWAYS">
       <GridPane id="mapGridPane" fx:id="mapGridPane" style="-fx-background-color: black;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
       </GridPane>
@@ -301,7 +300,7 @@
          <left>
             <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: Beige;" BorderPane.alignment="CENTER">
                <children>
-                  <TextArea blendMode="DARKEN" prefHeight="200.0" prefWidth="200.0" text="Objective:&#10;&#10;-XX Carnivores (current)&#10;&#10;-YY Herbivores (current)&#10;&#10;-ZZ% Satisfaction (current)" />
+                  <TextArea blendMode="DARKEN" editable="false" prefHeight="200.0" prefWidth="200.0" text="Objective:&#10;&#10;-XX Carnivores (current)&#10;&#10;-YY Herbivores (current)&#10;&#10;-ZZ% Satisfaction (current)" />
                </children>
             </Pane>
          </left>
