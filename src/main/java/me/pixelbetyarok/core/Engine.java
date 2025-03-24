@@ -10,8 +10,8 @@ public class Engine implements Serializable { // TODO: rename?
     public static final int HEIGHT = 720;
     // region fields
     private int entranceFee; // TODO: implement entrance fee
-    private int money;
     private int time;
+    private Money money;
     private int visitors;
     private int herbivoresCount;
     private int carnivoresCount;
@@ -25,6 +25,7 @@ public class Engine implements Serializable { // TODO: rename?
     private Engine(long seed) {
         map = MapGenerator.generateMap(seed, 32, 18);
         this.DIFFICULTY = null;
+        money = new Money(0);
         // TODO: implement constructor
     }
 
@@ -59,13 +60,6 @@ public class Engine implements Serializable { // TODO: rename?
     // endregion
 
     // region Getters and Setters
-    public int getMoney() {
-        return money;
-    }
-
-    public void setMoney(int money) {
-        this.money = money;
-    }
 
     // gameover/win screenre ha ki akarjuk irni?
     public int getTime() {
