@@ -7,6 +7,7 @@ import me.pixelbetyarok.interfaces.Serializable;
 
 public class Tile implements Serializable, Purchasable {
     // region fields
+    public static final int SIZE = 64;
     private int resource;
     private final int posX;
     private final int posY;
