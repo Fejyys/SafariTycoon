@@ -17,6 +17,8 @@ public class GameMenuController implements UIController
     public Button menubutton;
     @FXML
     public GridPane mapGridPane;
+    @FXML
+    public GridPane minimapGridPane;
 
     // TODO: Fill out FXML IDs, link buttons to their functions and create empty methods for their actions.
     public void initialize()
@@ -35,6 +37,16 @@ public class GameMenuController implements UIController
                 mapGridPane.addRow(rowIdx, row.get(x).getView());
             }
         }
+
+        minimapGridPane.setHgap(0);
+        minimapGridPane.setVgap(0);
+        minimapGridPane.setPrefSize(356, 200);
+        minimapGridPane.setMinSize(356, 200);
+        minimapGridPane.setMaxSize(356, 200);
+        minimapGridPane.setAlignment(Pos.TOP_RIGHT);
+        Minimap minimap = new Minimap();
+        GridPane minimapPane = minimap.renderMinimap(Engine.getInstance().getMap());
+        minimapGridPane.getChildren().add(minimapPane);
     }
     @Override
     public void init() {

@@ -8,6 +8,8 @@ public class Engine implements Serializable { // TODO: rename?
 
     public static final int WIDTH = 1280;
     public static final int HEIGHT = 720;
+    public static final int MAP_WIDTH = 32;
+    public static final int MAP_HEIGHT = 18;
     // region fields
     private int entranceFee; // TODO: implement entrance fee
     private int time;
@@ -23,7 +25,7 @@ public class Engine implements Serializable { // TODO: rename?
 
     // Constructor
     private Engine(long seed) {
-        map = MapGenerator.generateMap(seed, 32, 18);
+        map = MapGenerator.generateMap(seed, MAP_WIDTH, MAP_HEIGHT);
         this.DIFFICULTY = null;
         money = new Money(0);
         // TODO: implement constructor

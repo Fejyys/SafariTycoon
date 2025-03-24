@@ -295,7 +295,8 @@
       </BorderPane>
       <BorderPane prefHeight="200.0" prefWidth="1280.0">
          <right>
-            <Circle fill="WHITE" radius="100.0" stroke="BLACK" strokeType="INSIDE" BorderPane.alignment="CENTER" />
+            <GridPane id="minimapGridPane" fx:id="minimapGridPane" style="-fx-background-color: black;">
+            </GridPane>
          </right>
          <left>
             <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: Beige;" BorderPane.alignment="CENTER">
