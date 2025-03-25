@@ -3,6 +3,7 @@ package me.pixelbetyarok.ui;
 import com.almasb.fxgl.dsl.FXGL;
 import com.almasb.fxgl.ui.UIController;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
@@ -13,12 +14,20 @@ import java.util.ArrayList;
 
 public class GameMenuController implements UIController
 {
+    public static GameMenuController instance;
+
+    public GameMenuController() {
+        instance = this;
+    }
+
     @FXML
     public Button menubutton;
     @FXML
     public GridPane mapGridPane;
     @FXML
     public GridPane minimapGridPane;
+    @FXML
+    private Label moneyLabel;
 
     // TODO: Fill out FXML IDs, link buttons to their functions and create empty methods for their actions.
     public void initialize()
@@ -47,7 +56,22 @@ public class GameMenuController implements UIController
         Minimap minimap = new Minimap();
         GridPane minimapPane = minimap.renderMinimap(Engine.getInstance().getMap());
         minimapGridPane.getChildren().add(minimapPane);
+
+        updateMoneyDisplay(); //Initial update of Money
+
+        //For further update, use:
+        /*
+        Engine.getInstance().getMoney().changeMoney(100);
+        GameMenuController.instance.updateMoneyDisplay();
+         */
+
     }
+
+    public void updateMoneyDisplay() {
+        int money = Engine.getInstance().getMoney().getMoney();
+        moneyLabel.setText(String.format("%,d $", money));
+    }
+
     @Override
     public void init() {
     }

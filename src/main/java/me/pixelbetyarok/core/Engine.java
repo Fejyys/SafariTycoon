@@ -13,7 +13,6 @@ public class Engine implements Serializable { // TODO: rename?
     // region fields
     private int entranceFee; // TODO: implement entrance fee
     private int time;
-    private Money money;
     private int visitors;
     private int herbivoresCount;
     private int carnivoresCount;
@@ -21,13 +20,21 @@ public class Engine implements Serializable { // TODO: rename?
     private GameSpeed speed;
     private Map map;
     private final Difficulty DIFFICULTY;
+    private Money money;
+
+    //For further Money update, use:
+        /*
+        Engine.getInstance().getMoney().changeMoney(100);
+        GameMenuController.instance.updateMoneyDisplay();
+         */
+
     // endregion
 
     // Constructor
     private Engine(long seed) {
         map = MapGenerator.generateMap(seed, MAP_WIDTH, MAP_HEIGHT);
         this.DIFFICULTY = null;
-        money = new Money(0);
+        money = new Money(9876);
         // TODO: implement constructor
     }
 
@@ -62,6 +69,10 @@ public class Engine implements Serializable { // TODO: rename?
     // endregion
 
     // region Getters and Setters
+
+    public Money getMoney() {
+        return money;
+    }
 
     // gameover/win screenre ha ki akarjuk irni?
     public int getTime() {
