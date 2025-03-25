@@ -13,6 +13,7 @@ import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.ui.ParkSceneFactory;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
+import me.pixelbetyarok.ui.GameMenuController;
 
 import java.io.IOException;
 import java.util.HashSet;
@@ -54,6 +55,10 @@ public class Pixelbetyarok extends GameApplication {
             Node gameUI = loader.load();
             mapGridPane = (GridPane) gameUI.lookup("#mapGridPane");
             FXGL.getGameScene().addUINode(gameUI);
+
+            // EZ ÍGY JÓ?
+            GameMenuController.instance.updateMoneyDisplay();
+            // EDDIG
         }
         catch (IOException e)
         {

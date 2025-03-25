@@ -262,7 +262,7 @@
                <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
                   <Image url="@placeholder-17-48.png" />
                </ImageView>
-               <Label alignment="CENTER" style="&#10;" text="XXXX XXX $$$" textAlignment="CENTER" textFill="#9f9f9f">
+               <Label fx:id="moneyLabel" alignment="CENTER" text="XXX XXX $$$" textAlignment="CENTER" textFill="#9f9f9f">
                   <font>
                      <Font size="18.0" />
                   </font>
