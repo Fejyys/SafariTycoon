@@ -129,7 +129,6 @@ public class MapGenerator {
         switch (side) {
             case 0:
                 entranceX = random.nextInt(width);
-                entranceY = 0;
                 exitX = random.nextInt(width);
                 exitY = height - 1;
                 break;
@@ -137,10 +136,8 @@ public class MapGenerator {
                 entranceX = random.nextInt(width);
                 entranceY = height - 1;
                 exitX = random.nextInt(width);
-                exitY = 0;
                 break;
             case 2:
-                entranceX = 0;
                 entranceY = random.nextInt(height);
                 exitX = width - 1;
                 exitY = random.nextInt(height);
@@ -148,7 +145,6 @@ public class MapGenerator {
             case 3:
                 entranceX = width - 1;
                 entranceY = random.nextInt(height);
-                exitX = 0;
                 exitY = random.nextInt(height);
                 break;
         }
