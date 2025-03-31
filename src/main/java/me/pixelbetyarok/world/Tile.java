@@ -16,6 +16,7 @@ public class Tile implements Serializable, Purchasable {
     private final double viewRange;
     private Nature nature;
     private final Terrain terrain;
+    private boolean modifiable = true;
     // endregion
 
     // region constructors
@@ -107,5 +108,6 @@ public class Tile implements Serializable, Purchasable {
 
     public double getHeight() { return height; }
 
+    public void setUnmodifiable() { this.modifiable = false; }
     // endregion
 }
