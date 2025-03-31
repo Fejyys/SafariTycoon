@@ -57,6 +57,7 @@ class Map {
 class MapGenerator {
   - NOISEMAP_OFFSET_SCALE: double
   - NOISEMAP_SCALE: double
+  - DIRECTIONS : ArrayList<Point>
   + generateMap(long, int, int): Map
 }
 class Minimap {
