@@ -1,52 +1,86 @@
 @startuml SafariComponents
 
+skinparam componentStyle rectangle
+skinparam interfaceStyle uml2
+
 component Core {
-    component Engine 
+    component Engine
+    component Money
+    component Difficulty
+    component GameSpeed
 }
 
 component World {
     portin wp
-    component Map 
+    component Map
     component Tile
+    component Terrain
+    component Nature
     component Point
+    component MapGenerator
+    component Minimap
 }
 wp .. Tile
 
 component Entities {
     portin ep
-    component Jeep 
+    component Jeep
     component Tourist
     component Poacher
-    component Ranger 
+    component Ranger
     component Group {
-        component Animal 
-    } 
+        component Animal
+    }
 }
 ep .. Jeep
 ep .. Ranger
 ep .. Animal
 
+component UI {
+    component GameMenuController
+    component ParkMainMenu
+    component LoadMenu
+    component MainMenu
+    component StartMenu
+    component TutorialMenu
+    component ParkPauseMenu
+    component ParkSceneFactory
+}
+
 interface Serializable
 interface Purchasable
 
 Engine --> Map
+Engine --> Money
+Engine --> GameSpeed
+Engine --> Difficulty
 
 Map --> Tile
+Tile --> Terrain
+Tile --> Nature
+MapGenerator --> Map
+MapGenerator --> Tile
+MapGenerator --> Point
+Minimap --> Map
 
-Animal -- Point
-Group -- Point
+Group --> Point
 Animal --> Tile
-Tourist -- Jeep
 Jeep --> Tile
+Tourist --> Jeep
+Poacher --> Animal
 Ranger --> Animal
 Ranger --> Poacher
 
-Poacher --> Animal
+GameMenuController --> Minimap
+ParkMainMenu --> LoadMenu
+ParkMainMenu --> StartMenu
+ParkMainMenu --> TutorialMenu
+ParkSceneFactory --> ParkMainMenu
+ParkSceneFactory --> ParkPauseMenu
 
 Serializable .. Core
 Serializable .. World
 Serializable .. Entities
-
 Purchasable .. ep
 Purchasable .. wp
 

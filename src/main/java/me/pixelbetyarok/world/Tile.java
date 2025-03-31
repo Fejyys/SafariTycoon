@@ -105,5 +105,7 @@ public class Tile implements Serializable, Purchasable {
         return pane;
     }
 
+    public double getHeight() { return height; }
+
     // endregion
 }

@@ -40,7 +40,7 @@ public class MapGenerator {
             for (int x = 0; x < width; x++) {
                 double terrainSample = (FXGLMath.noise2D(x * NOISEMAP_SCALE + terrainOffsetX, y * NOISEMAP_SCALE + terrainOffsetY) + 1) / 2;
                 double natureSample = (FXGLMath.noise2D(x * NOISEMAP_SCALE + natureOffsetX, y * NOISEMAP_SCALE + natureOffsetY) + 1) / 2;
-                if(0.91 < natureSample && natureSample < 0.92) {
+                if(0.91 < natureSample && natureSample < 0.95) {
                     sources.add(new Point(x, y));
                 }
                 Terrain terrain = getTileTerrain(terrainSample);
@@ -56,6 +56,64 @@ public class MapGenerator {
     }
 
     private static void simulateRivers(ArrayList<ArrayList<Tile>> tiles, ArrayList<Point> sources) {
-        // TODO: implement river simulation
+        int height = tiles.size();
+        int width = tiles.getFirst().size();
+
+        int[][] directions = {
+                {0, -1},
+                {1, 0},
+                {0, 1},
+                {-1, 0}
+        };
+
+        for (Point source : sources) {
+            int x = source.getX();
+            int y = source.getY();
+
+            double riverWidth = 1.0;
+
+            while (true) {
+                Tile current = tiles.get(y).get(x);
+
+                int halfWidth = (int) Math.floor(riverWidth / 2);
+                for (int dy = -halfWidth; dy <= halfWidth; dy++) {
+                    for (int dx = -halfWidth; dx <= halfWidth; dx++) {
+                        int nx = x + dx;
+                        int ny = y + dy;
+                        if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
+                            tiles.get(ny).get(nx).setNature(Nature.WATER);
+                        }
+                    }
+                }
+
+                double currentHeight = current.getHeight();
+                int nextX = x;
+                int nextY = y;
+                double maxDrop = 0;
+
+                for (int[] dir : directions) {
+                    int nx = x + dir[0];
+                    int ny = y + dir[1];
+
+                    if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
+                        Tile neighbor = tiles.get(ny).get(nx);
+                        double drop = currentHeight - neighbor.getHeight();
+                        if (drop > maxDrop) {
+                            maxDrop = drop;
+                            nextX = nx;
+                            nextY = ny;
+                        }
+                    }
+                }
+
+                if (maxDrop <= 0 || (nextX == x && nextY == y)) {
+                    break;
+                }
+
+                riverWidth = Math.min(riverWidth + 0.15, 5.0);
+                x = nextX;
+                y = nextY;
+            }
+        }
     }
 }
