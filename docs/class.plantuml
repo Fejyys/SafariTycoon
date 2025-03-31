@@ -1,188 +1,254 @@
-@startuml Safari
-
+@startuml
+enum Difficulty{
+  + EASY:
+  + MEDIUM:
+  + HARD:
+  + values(): Difficulty[]
+  + valueOf(String): Difficulty
+}
 class Engine {
-    - entranceFee : int
-    - money : int
-    - time : int
-    - visitors : int
-    - herbivores : int
-    - carnivores : int
-    - timeWin : Integer
-    - speed : GameSpeed
-    - map : Map
-    - {static} difficulty : Difficulty
-
-    - gameOverCondition()
+  + WIDTH: int
+  + MAP_WIDTH: int
+  + MAP_HEIGHT: int
+  - carnivoresCount: int
+  - entranceFee: int
+  - timeWin: Integer
+  - DIFFICULTY: Difficulty
+  - money: Money
+  - speed: GameSpeed
+  - visitors: int
+  - herbivoresCount: int
+  + HEIGHT: int
+  - time: int
+  - map: Map
 }
-
-Engine "1" *-- "1" Map
-Engine "1" *-- "1" Difficulty
-Engine "1" *-- "1" GameSpeed
-
-enum GameSpeed {
-    PAUSE
-    SLOW
-    NORMAL
-    FAST
-}
-
-enum Difficulty {
-    EASY
-    MEDIUM
-    HARD
-}
-
-class Map {
-    - tiles : List<List<Tile>>    
-}
-
-Map "*" *-- "1" Tile
-
-class Tile {
-    - terrain : Terrain
-    - nature : Nature
-    - resource : int
-    - movementSpeed : double
-    - viewRange : double 
-    - posX : int
-    - posY : int
-}
-
-Tile *-- Terrain
-Tile *-- Nature
-Tile "*" -- "*" Jeep : Can travel on
-
-enum Terrain {
-    PLAIN
-    HILL
-    MOUNTAIN
-}
-
-enum Nature {
-    EMPTY
-    GRASS
-    BUSH
-    TREE
-    ROAD
-    WATER
-}
-
-class Jeep {
-    - passengers : int
-    - maxPassengers : 4
-    - moveToExit()
-    - moveToEntrance()
-}
-
-Jeep "4" o-- "1" Tourist : Travels in
-
-interface Serializable {
-    + serialize()
-    + deserialize()
-}
-Serializable <|.. Entity
-Serializable <|.. Engine
-Serializable <|.. Group
-
-interface Purchasable {
-    + buy()
-    + sell()
-}
-Purchasable <|.. Jeep
-Purchasable <|.. Ranger
-Purchasable <|.. Animal
-Purchasable <|.. Tile
-
 abstract Entity {
-    - pathfinding()
+  - pathfinding(): void
 }
-
-Entity <|-- Tourist
-Entity <|-- Poacher
-Entity <|-- Ranger
-Entity <|-- Animal
-
-class Tourist {
-    - satisfaction : int
+class GameMenuController {
+  + menubutton: Button
+  + mapGridPane: GridPane
+  + minimapGridPane: GridPane
+  + init(): void
+  + initialize(): void
 }
-
+enum GameSpeed{
+  + PAUSE
+  + HOUR
+  + DAY
+  + WEEK
+}
+class Jeep {
+  - passengers: int
+  - maxPassengers: int
+  - moveToEntrance(): void
+  + buy(): void
+  + deserialize(String): void
+  + serialize(): String
+  - moveToExit(): void
+  + sell(): void
+}
+class Map {
+  - tiles: ArrayList<ArrayList<Tile>>
+  + serialize(): String
+  + deserialize(String): void
+  + getTiles(): ArrayList<ArrayList<Tile>>
+}
+class MapGenerator {
+  - NOISEMAP_OFFSET_SCALE: double
+  - NOISEMAP_SCALE: double
+  - DIRECTIONS : ArrayList<Point>
+  + generateMap(long, int, int): Map
+}
+class Minimap {
+  - TILE_SIZE: int
+  + renderMinimap(Map): GridPane
+}
+class MinimapSampler {
+  + natures(Map, int, int): ArrayList<ArrayList<Nature>>
+  + terrains(Map, int, int): ArrayList<ArrayList<Terrain>>
+}
+class Money {
+  - money: int
+}
+enum Nature{
+  + GRASS
+  + BUSH
+  + TREE
+  + WATER
+  + ROAD
+  + EMPTY
+  - textureImage : Image
+}
+class ParkMainMenu {
+  - loadMenu: Pane
+  - mainMenu: Pane
+  - startMenu: Pane
+  - tutorialMenu: Pane
+  + hide(): void
+  + showStartMenu(): void
+  + showTutorialMenu(): void
+  + quit(): void
+  + startNewGame(): void
+  + showLoadMenu(): void
+  + showMainMenu(): void
+}
 class Poacher {
-    - visibility : boolean
-    - hunt(a : Animal)
+  - visible: boolean
+  - hunt(Animal): void
 }
-
-Poacher --> Animal : Hunts
-
-class Ranger {
-    - viewRange : int
-    - salary : int
-
-    - patrol()
-    - leaveIfNoSalary()
-}
-
-Ranger --> Animal : Hunts
-Ranger --> Poacher : Kills
-
 class Point {
-    - x : int
-    - y : int
+  - y: int
+  - x: int
 }
-
-Point -- Group
-Point -- Animal
-
-class Group {
-    - center : Point
-    - members : List<Animal>
-    - foodMemory : Stack<Tile>
-    - waterMemory : Stack<Tile>
-
-    - moveInGroup()
+interface Purchasable {
+  + buy(): void
+  + sell(): void
 }
-
-Group "1" *-- "*" Animal
-
+class Ranger {
+  - salary: int
+  - patrol(): void
+  - leaveIfNoSalary(): void
+}
+interface Serializable {
+  + deserialize(String): void
+  + serialize(): String
+}
+enum Terrain{
+  + PLAIN
+  + HILL
+  + MOUNTAIN
+  - textureImage: Image
+}
+class Tile {
+  - height: double
+  - resource: int
+  - nature: Nature
+  - posX: int
+  - posY: int
+  - movementSpeed: double
+  - terrain: Terrain
+  - viewRange: double
+  + SIZE: int
+}
+class Tourist {
+  - satisfaction: int
+}
 abstract Animal {
-    - age : int
-    - maxAge : int
-    - hunger : int
-    - thirst : int
-    - group : Group
-    - location : Point
-
-    # move() 
-    # rest()
-    # drink()
-    # breed()
+  - hunger: int
+  - age: int
+  - location: Point
+  - maxAge: int
+  - thirst: int
+  - group: Group
+  + drink(): void
+  + move(): void
+  + rest(): void
+  + getAge(): int
+  + breed(): void
 }
-
-Animal <|-- Herbivore
-Animal <|-- Carnivore
-Animal --> Tile : Eat/Drink
-
-abstract Herbivore {
-    - eat(t : Tile)
-}
-
-Herbivore <|-- Zebra
-Herbivore <|-- Giraffe
-Herbivore <|-- Elephant
-
-class Zebra
-class Elephant
-class Giraffe
-
 abstract Carnivore {
-    - hunt(h : Herbivore)
+  - hunt(Herbivore): void
 }
-Carnivore --> Herbivore : Eats
-Carnivore <|-- Gepard
-Carnivore <|-- Lion
-Carnivore <|-- Hyena
-
+class Elephant
 class Gepard
-class Lion
+class Giraffe
+class Group {
+  - center: Point
+  - waterMemory: Stack<Tile>
+  - animals: List<Animal>
+  - foodMemory: Stack<Tile>
+  - moveInGroup(): void
+}
+abstract Herbivore {
+  - eat(Tile): void
+}
 class Hyena
+class Lion
+class Zebra
+class LoadMenu {
+  ~ container: VBox
+  - selectedFile: File
+  - remSelection(): void
+}
+class MainMenu
+class Minimap {
+  - TILE_SIZE: int
+  - terrainNatureColors: HashMap<TerrainNatureKey, Color>
+  + renderMinimap(Map): GridPane
+}
+class ParkPauseMenu {
+  + saveGame(): void
+}
+class ParkSceneFactory {
+  + newMainMenu(): FXGLMenu
+  + newGameMenu(): FXGLMenu
+}
+class StartMenu {
+  ~ saveName: TextField
+  ~ root: ParkMainMenu
+  ~ nameError: Label
+  - startGame(): void
+}
+class TerrainNatureKey {
+  - terrain: Terrain
+  - nature: Nature
+  + hashCode(): int
+  + equals(Object): boolean
+}
+class TutorialMenu {
+  ~ root: ParkMainMenu
+}
 
+GameMenuController  ..>  Minimap            : "«create»"
+Minimap            "1" *--> "terrainNatureColors\n*" TerrainNatureKey
+ParkMainMenu        ..>  LoadMenu           : "«create»"
+ParkMainMenu        ..>  MainMenu           : "«create»"
+ParkMainMenu        ..>  StartMenu          : "«create»"
+ParkMainMenu        ..>  TutorialMenu       : "«create»"
+ParkSceneFactory    ..>  ParkMainMenu       : "«create»"
+ParkSceneFactory    ..>  ParkPauseMenu      : "«create»"
+Animal     --^  Entity
+Animal     --> Group
+Animal    --> Tile : "Eat/Drink"
+Animal     ..^  Serializable
+Animal     ..^  Purchasable
+Point      -- Group
+Point      -- Animal
+Carnivore  --^  Animal
+Elephant   --^  Herbivore
+Gepard     --^  Carnivore
+Giraffe    --^  Herbivore
+Herbivore  --^  Animal
+Hyena      --^  Carnivore
+Lion       --^  Carnivore
+Zebra      --^  Herbivore
+Engine             "1" *--> "DIFFICULTY\n1" Difficulty
+Engine             "1" *--> "speed\n1" GameSpeed
+Engine             "1" *--> "map\n1" Map
+Engine             "1" *--> "money\n1" Money
+Engine              ..^  Serializable
+Entity              ..^  Serializable
+Jeep                ..^  Purchasable
+Jeep                ..^  Serializable
+Jeep                --^  Tile
+Map                 ..^  Serializable
+MapGenerator        ..>  Map                : "«create»"
+MapGenerator        ..>  Point              : "«create»"
+MapGenerator        ..>  Tile               : "«create»"
+MinimapSampler      --^  Minimap
+Poacher             --^  Entity
+Poacher             --> Animal : "poaches"
+Ranger              --> Animal : "hunts"
+Ranger              --> Poacher : "kills    "
+Ranger              --^  Entity
+Ranger              ..^  Purchasable
+TerrainNatureKey   "1" *--> "nature\n1" Nature
+TerrainNatureKey   "1" *--> "terrain\n1" Terrain
+Tile               "1" *--> "nature\n1" Nature
+Tile                ..^  Purchasable
+Tile                ..^  Serializable
+Tile               "1" *--> "terrain\n1" Terrain
+Tourist             --^  Entity
+Tourist            --> Jeep
 @enduml
