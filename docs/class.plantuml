@@ -62,6 +62,7 @@ class MapGenerator {
 }
 class Minimap {
   - TILE_SIZE: int
+  - modifiable : boolean
   + renderMinimap(Map): GridPane
 }
 class MinimapSampler {
