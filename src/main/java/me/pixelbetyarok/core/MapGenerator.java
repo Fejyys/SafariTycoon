@@ -4,12 +4,19 @@ import com.almasb.fxgl.core.math.FXGLMath;
 import me.pixelbetyarok.world.*;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 
 public class MapGenerator {
 
     private static final double NOISEMAP_OFFSET_SCALE = 100;
     private static final double NOISEMAP_SCALE = 0.1;
+    private static final ArrayList<Point> DIRECTION = new ArrayList<>(Arrays.asList(
+            new Point(0, -1),
+            new Point(1, 0),
+            new Point(0, 1),
+            new Point(-1, 0)
+    ));
 
     private MapGenerator() {}
 
@@ -59,13 +66,6 @@ public class MapGenerator {
         int height = tiles.size();
         int width = tiles.getFirst().size();
 
-        int[][] directions = {
-                {0, -1},
-                {1, 0},
-                {0, 1},
-                {-1, 0}
-        };
-
         for (Point source : sources) {
             int x = source.getX();
             int y = source.getY();
@@ -75,7 +75,7 @@ public class MapGenerator {
             while (true) {
                 Tile current = tiles.get(y).get(x);
 
-                int halfWidth = (int) Math.floor(riverWidth / 2);
+                int halfWidth = (int) riverWidth / 2;
                 for (int dy = -halfWidth; dy <= halfWidth; dy++) {
                     for (int dx = -halfWidth; dx <= halfWidth; dx++) {
                         int nx = x + dx;
@@ -91,9 +91,9 @@ public class MapGenerator {
                 int nextY = y;
                 double maxDrop = 0;
 
-                for (int[] dir : directions) {
-                    int nx = x + dir[0];
-                    int ny = y + dir[1];
+                for (Point dir : DIRECTION) {
+                    int nx = x + dir.getX();
+                    int ny = y + dir.getY();
 
                     if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
                         Tile neighbor = tiles.get(ny).get(nx);
