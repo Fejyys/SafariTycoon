@@ -59,6 +59,7 @@ public class MapGenerator {
             tiles.add(row);
         }
         simulateRivers(tiles, sources);
+        generateEntranceExit(tiles);
         return new Map(tiles);
     }
 
@@ -116,4 +117,46 @@ public class MapGenerator {
             }
         }
     }
+
+    private static void generateEntranceExit(ArrayList<ArrayList<Tile>> tiles) {
+        Random random = new Random();
+        int height = tiles.size();
+        int width = tiles.getFirst().size();
+
+        int side = random.nextInt(4);
+        int entranceX = 0, entranceY = 0, exitX = 0, exitY = 0;
+
+        switch (side) {
+            case 0:
+                entranceX = random.nextInt(width);
+                entranceY = 0;
+                exitX = random.nextInt(width);
+                exitY = height - 1;
+                break;
+            case 1:
+                entranceX = random.nextInt(width);
+                entranceY = height - 1;
+                exitX = random.nextInt(width);
+                exitY = 0;
+                break;
+            case 2:
+                entranceX = 0;
+                entranceY = random.nextInt(height);
+                exitX = width - 1;
+                exitY = random.nextInt(height);
+                break;
+            case 3:
+                entranceX = width - 1;
+                entranceY = random.nextInt(height);
+                exitX = 0;
+                exitY = random.nextInt(height);
+                break;
+        }
+
+        tiles.get(entranceY).get(entranceX).setNature(Nature.ROAD);
+        tiles.get(entranceY).get(entranceX).setUnmodifiable();
+        tiles.get(exitY).get(exitX).setNature(Nature.ROAD);
+        tiles.get(exitY).get(exitX).setUnmodifiable();
+    }
+
 }
