@@ -56,9 +56,7 @@ public class Pixelbetyarok extends GameApplication {
             mapGridPane = (GridPane) gameUI.lookup("#mapGridPane");
             FXGL.getGameScene().addUINode(gameUI);
 
-            // EZ ÍGY JÓ?
             GameMenuController.instance.updateMoneyDisplay();
-            // EDDIG
         }
         catch (IOException e)
         {

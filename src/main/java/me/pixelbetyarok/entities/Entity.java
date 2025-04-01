@@ -1,11 +1,11 @@
 package me.pixelbetyarok.entities;
 
 import me.pixelbetyarok.core.Engine;
-import me.pixelbetyarok.core.GameSpeed;
 import me.pixelbetyarok.interfaces.Serializable;
 import me.pixelbetyarok.world.Map;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
+import me.pixelbetyarok.world.Tile;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -25,6 +25,8 @@ public abstract class Entity implements Serializable {
     private Point position;
     private ArrayList<Point> path;
     private Point target;
+
+    private double baseSpeed;
 
     // endregion
 
@@ -113,6 +115,30 @@ public abstract class Entity implements Serializable {
             this.hCost = hCost;
             this.fCost = gCost + hCost;
         }
+    }
+
+    public void setTarget(Point target) {
+        this.target = target;
+        this.path = findPath(target);
+    }
+
+    public void updateMovement() {
+        if (path == null || path.isEmpty()) { return; }
+
+        double dx = target.getX() - position.getX();
+        double dy = target.getY() - position.getY();
+        double distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance < 0.1) {
+            position.setX(target.getX());
+            position.setY(target.getY());
+            return;
+        }
+
+        double effectiveSpeed = baseSpeed *
+                Engine.getInstance().getMap().getTiles().get((int)(position.getX() / Tile.SIZE)).get((int)(position.getY() / Tile.SIZE)).getMovementSpeed() *
+                Engine.getInstance().getGameSpeed().getModifier();
+        position.setX((int) (position.getX() + (dx / distance) * effectiveSpeed));
+        position.setY((int) (position.getY() + (dy / distance) * effectiveSpeed));
     }
     // endregion
 }

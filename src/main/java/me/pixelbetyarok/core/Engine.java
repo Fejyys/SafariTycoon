@@ -122,5 +122,7 @@ public class Engine implements Serializable { // TODO: rename?
     public Map getMap() {
         return map;
     }
+
+    public GameSpeed getGameSpeed() { return speed; }
     // endregion
 }
