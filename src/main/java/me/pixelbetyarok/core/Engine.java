@@ -11,6 +11,9 @@ public class Engine implements Serializable { // TODO: rename?
     public static final int HEIGHT = 720;
     public static final int MAP_WIDTH = 32;
     public static final int MAP_HEIGHT = 18;
+    public static final int MINIMAP_WIDTH = 356;
+    public static final int MINIMAP_HEIGHT = 202;
+    // region fields
     private int entranceFee; // TODO: implement entrance fee
     private int time;
     private int visitors;

@@ -28,6 +28,8 @@ public class Pixelbetyarok extends GameApplication {
     private Point mapViewportOffset = new Point(0, 0);
     private final HashSet<KeyCode> keysPressed = new HashSet<>();
     private GridPane mapGridPane;
+    private GridPane minimapGridPane;
+    private GridPane minimapView;
 
     @Override
     protected void initSettings(GameSettings gameSettings) {
@@ -54,6 +56,8 @@ public class Pixelbetyarok extends GameApplication {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/assets/game-ui.fxml"));
             Node gameUI = loader.load();
             mapGridPane = (GridPane) gameUI.lookup("#mapGridPane");
+            minimapGridPane = (GridPane) gameUI.lookup("#minimapGridPane");
+            minimapView = (GridPane) gameUI.lookup("#minimapView");
             FXGL.getGameScene().addUINode(gameUI);
 
             GameMenuController.instance.updateMoneyDisplay();
@@ -98,8 +102,16 @@ public class Pixelbetyarok extends GameApplication {
         else if(down && !up) dy = MAP_MOVEMENT_SPEED;
         if(left && !right) dx = -MAP_MOVEMENT_SPEED;
         else if(right && !left) dx = MAP_MOVEMENT_SPEED;
+
         mapGridPane.applyCss();
         mapGridPane.requestLayout();
+
+        minimapGridPane.applyCss();
+        minimapGridPane.requestLayout();
+
+        minimapView.applyCss();
+        minimapView.requestLayout();
+
         if(mapGridPane.getLayoutBounds().getWidth() < 1 || mapGridPane.getLayoutBounds().getHeight() < 1) return;
         int mapGridPaneWidth = Engine.getInstance().getMap().getTiles().getFirst().size() * Tile.SIZE;
         int mapGridPaneHeight = Engine.getInstance().getMap().getTiles().size() * Tile.SIZE;
@@ -115,6 +127,23 @@ public class Pixelbetyarok extends GameApplication {
         ));
         mapGridPane.setTranslateX(-mapViewportOffset.getX());
         mapGridPane.setTranslateY(-mapViewportOffset.getY());
+
+        int minimapViewX = (int) (mapViewportOffset.getX()/5);
+        if (mapViewportOffset.getX() <= 0){
+            minimapViewX = 0;
+        } else if (mapViewportOffset.getX()/5 + 220 > Engine.MINIMAP_WIDTH) {
+            minimapViewX = Engine.MINIMAP_WIDTH - 220;
+        }
+
+        int minimapViewY = (int) (mapViewportOffset.getY()/5);
+        if (mapViewportOffset.getY() <= 0){
+            minimapViewY = 0;
+        } else if (mapViewportOffset.getY()/5 + 125 > Engine.MINIMAP_HEIGHT) {
+            minimapViewY = Engine.MINIMAP_HEIGHT - 127;
+        }
+
+        minimapView.setTranslateX(minimapViewX);
+        minimapView.setTranslateY(minimapViewY);
     }
 
     public static void main(String[] args) {
