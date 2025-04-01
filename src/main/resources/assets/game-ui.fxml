@@ -305,5 +305,11 @@
             </Pane>
          </left>
       </BorderPane>
+      <BorderPane prefHeight="200.0" prefWidth="1280.0">
+         <right>
+            <GridPane id="minimapView" fx:id="minimapView" style="-fx-background-color: transparent;">
+            </GridPane>
+         </right>
+      </BorderPane>
    </AnchorPane>
 </VBox>

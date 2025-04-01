@@ -7,6 +7,8 @@ import javafx.scene.control.Label;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.world.Tile;
 
@@ -26,6 +28,8 @@ public class GameMenuController implements UIController
     public GridPane mapGridPane;
     @FXML
     public GridPane minimapGridPane;
+    @FXML
+    public GridPane minimapView;
     @FXML
     private Label moneyLabel;
 
@@ -49,13 +53,27 @@ public class GameMenuController implements UIController
 
         minimapGridPane.setHgap(0);
         minimapGridPane.setVgap(0);
-        minimapGridPane.setPrefSize(356, 202);
-        minimapGridPane.setMinSize(356, 202);
-        minimapGridPane.setMaxSize(356, 202);
+        minimapGridPane.setPrefSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapGridPane.setMinSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapGridPane.setMaxSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
         minimapGridPane.setAlignment(Pos.TOP_RIGHT);
         Minimap minimap = new Minimap();
         GridPane minimapPane = minimap.renderMinimap(Engine.getInstance().getMap());
         minimapGridPane.getChildren().add(minimapPane);
+
+        minimapView.setHgap(0);
+        minimapView.setVgap(0);
+        minimapView.setPrefSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapView.setMinSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapView.setMaxSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapView.setAlignment(Pos.TOP_LEFT);
+        Rectangle rectangle = new Rectangle();
+        rectangle.setWidth(220);
+        rectangle.setHeight(125);
+        rectangle.setStroke(Color.RED);
+        rectangle.setStrokeWidth(2);
+        rectangle.setFill(Color.TRANSPARENT);
+        minimapView.getChildren().add(rectangle);
 
         updateMoneyDisplay(); //Initial update of Money
 
