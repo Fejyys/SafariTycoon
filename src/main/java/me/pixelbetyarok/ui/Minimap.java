@@ -24,19 +24,19 @@ public class Minimap {
 
     // Initialize color mapping for terrain-nature combinations
     private void initializeColorMap() {
-        terrainNatureColors.put(new TerrainNatureKey(Terrain.PLAIN, Nature.EMPTY), Color.WHITE);
+        terrainNatureColors.put(new TerrainNatureKey(Terrain.PLAIN, Nature.EMPTY), Color.LIGHTGREY);
         terrainNatureColors.put(new TerrainNatureKey(Terrain.PLAIN, Nature.GRASS), Color.GREEN);
-        terrainNatureColors.put(new TerrainNatureKey(Terrain.PLAIN, Nature.BUSH), Color.DARKGREEN);
+        terrainNatureColors.put(new TerrainNatureKey(Terrain.PLAIN, Nature.BUSH), Color.LIGHTGREEN);
         terrainNatureColors.put(new TerrainNatureKey(Terrain.PLAIN, Nature.TREE), Color.FORESTGREEN);
         terrainNatureColors.put(new TerrainNatureKey(Terrain.PLAIN, Nature.WATER), Color.BLUE);
 
-        terrainNatureColors.put(new TerrainNatureKey(Terrain.HILL, Nature.EMPTY), Color.LIGHTYELLOW);
+        terrainNatureColors.put(new TerrainNatureKey(Terrain.HILL, Nature.EMPTY), Color.LIGHTGOLDENRODYELLOW);
         terrainNatureColors.put(new TerrainNatureKey(Terrain.HILL, Nature.GRASS), Color.YELLOW);
-        terrainNatureColors.put(new TerrainNatureKey(Terrain.HILL, Nature.BUSH), Color.DARKOLIVEGREEN);
+        terrainNatureColors.put(new TerrainNatureKey(Terrain.HILL, Nature.BUSH), Color.GREEN);
         terrainNatureColors.put(new TerrainNatureKey(Terrain.HILL, Nature.TREE), Color.DARKGREEN);
         terrainNatureColors.put(new TerrainNatureKey(Terrain.HILL, Nature.WATER), Color.CYAN);
 
-        terrainNatureColors.put(new TerrainNatureKey(Terrain.MOUNTAIN, Nature.EMPTY), Color.GRAY);
+        terrainNatureColors.put(new TerrainNatureKey(Terrain.MOUNTAIN, Nature.EMPTY), Color.DARKGREY);
         terrainNatureColors.put(new TerrainNatureKey(Terrain.MOUNTAIN, Nature.GRASS), Color.SADDLEBROWN);
         terrainNatureColors.put(new TerrainNatureKey(Terrain.MOUNTAIN, Nature.BUSH), Color.OLIVEDRAB);
         terrainNatureColors.put(new TerrainNatureKey(Terrain.MOUNTAIN, Nature.TREE), Color.DARKOLIVEGREEN);
