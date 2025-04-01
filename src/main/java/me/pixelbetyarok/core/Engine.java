@@ -6,11 +6,11 @@ import me.pixelbetyarok.world.Map;
 
 public class Engine implements Serializable { // TODO: rename?
 
+    // region fields
     public static final int WIDTH = 1280;
     public static final int HEIGHT = 720;
     public static final int MAP_WIDTH = 32;
     public static final int MAP_HEIGHT = 18;
-    // region fields
     private int entranceFee; // TODO: implement entrance fee
     private int time;
     private int visitors;
