@@ -134,7 +134,7 @@ public abstract class Entity implements Serializable {
         }
 
         double effectiveSpeed = baseSpeed *
-                Engine.getInstance().getMap().getTiles().get((int)(position.getX() / Tile.SIZE)).get((int)(position.getY() / Tile.SIZE)).getMovementSpeed() *
+                Engine.getInstance().getMap().getTiles().get(position.getX() / Tile.SIZE).get(position.getY() / Tile.SIZE).getMovementSpeed() *
                 Engine.getInstance().getGameSpeed().getModifier();
         position.setX((int) (position.getX() + (dx / distance) * effectiveSpeed));
         position.setY((int) (position.getY() + (dy / distance) * effectiveSpeed));
