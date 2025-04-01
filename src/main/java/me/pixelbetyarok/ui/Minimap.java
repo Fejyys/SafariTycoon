@@ -4,17 +4,15 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import me.pixelbetyarok.core.Engine;
-import me.pixelbetyarok.core.minimap.MinimapSampler;
 import me.pixelbetyarok.world.Map;
 import me.pixelbetyarok.world.Terrain;
 import me.pixelbetyarok.world.Nature;
 
 import java.util.HashMap;
-import java.util.ArrayList;
 
 public class Minimap {
 
-    private static final int TILE_SIZE = 356/Engine.MAP_WIDTH;
+    private static final double TILE_SIZE = 200/Engine.MAP_HEIGHT;
     private HashMap<TerrainNatureKey, Color> terrainNatureColors;
 
     public Minimap() {
@@ -46,13 +44,10 @@ public class Minimap {
     public GridPane renderMinimap(Map map) {
         GridPane minimapPane = new GridPane();
 
-        ArrayList<ArrayList<Terrain>> terrainData = MinimapSampler.terrains(map, Engine.MAP_WIDTH, Engine.MAP_HEIGHT);
-        ArrayList<ArrayList<Nature>> natureData = MinimapSampler.natures(map, Engine.MAP_WIDTH, Engine.MAP_HEIGHT);
-
-        for (int y = 0; y < terrainData.size(); y++) {
-            for (int x = 0; x < terrainData.get(y).size(); x++) {
-                Terrain terrain = terrainData.get(y).get(x);
-                Nature nature = natureData.get(y).get(x);
+        for (int y = 0; y < Engine.MAP_HEIGHT; y++) {
+            for (int x = 0; x < Engine.MAP_WIDTH; x++) {
+                Terrain terrain = map.getTiles().get(y).get(x).getTerrain();
+                Nature nature = map.getTiles().get(y).get(x).getNature();
                 Rectangle rect = new Rectangle(TILE_SIZE, TILE_SIZE);
                 TerrainNatureKey key = new TerrainNatureKey(terrain, nature);
                 rect.setFill(terrainNatureColors.get(key));

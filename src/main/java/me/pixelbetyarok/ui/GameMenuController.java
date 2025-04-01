@@ -49,9 +49,9 @@ public class GameMenuController implements UIController
 
         minimapGridPane.setHgap(0);
         minimapGridPane.setVgap(0);
-        minimapGridPane.setPrefSize(356, 200);
-        minimapGridPane.setMinSize(356, 200);
-        minimapGridPane.setMaxSize(356, 200);
+        minimapGridPane.setPrefSize(356, 202);
+        minimapGridPane.setMinSize(356, 202);
+        minimapGridPane.setMaxSize(356, 202);
         minimapGridPane.setAlignment(Pos.TOP_RIGHT);
         Minimap minimap = new Minimap();
         GridPane minimapPane = minimap.renderMinimap(Engine.getInstance().getMap());
