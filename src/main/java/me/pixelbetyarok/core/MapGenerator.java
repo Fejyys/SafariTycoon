@@ -154,5 +154,4 @@ public class MapGenerator {
         tiles.get(exitY).get(exitX).setNature(Nature.ROAD);
         tiles.get(exitY).get(exitX).setUnmodifiable();
     }
-
 }

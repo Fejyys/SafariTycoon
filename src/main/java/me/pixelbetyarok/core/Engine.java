@@ -6,6 +6,7 @@ import me.pixelbetyarok.world.Map;
 
 public class Engine implements Serializable { // TODO: rename?
 
+    // region fields
     public static final int WIDTH = 1280;
     public static final int HEIGHT = 720;
     public static final int MAP_WIDTH = 32;
@@ -124,5 +125,7 @@ public class Engine implements Serializable { // TODO: rename?
     public Map getMap() {
         return map;
     }
+
+    public GameSpeed getGameSpeed() { return speed; }
     // endregion
 }

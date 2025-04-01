@@ -3,13 +3,13 @@ enum Difficulty{
   + EASY:
   + MEDIUM:
   + HARD:
-  + values(): Difficulty[]
-  + valueOf(String): Difficulty
 }
 class Engine {
   + WIDTH: int
   + MAP_WIDTH: int
   + MAP_HEIGHT: int
+  + MINIMAP_WIDTH : int
+  + MINIMAP_HEIGHT : int
   - carnivoresCount: int
   - entranceFee: int
   - timeWin: Integer
@@ -23,12 +23,13 @@ class Engine {
   - map: Map
 }
 abstract Entity {
-  - pathfinding(): void
+  + updateMovement() : void
 }
 class GameMenuController {
   + menubutton: Button
   + mapGridPane: GridPane
   + minimapGridPane: GridPane
+  + minimapView : GridPane
   + init(): void
   + initialize(): void
 }
@@ -37,19 +38,21 @@ enum GameSpeed{
   + HOUR
   + DAY
   + WEEK
+  + getModifier() : double
 }
 class Jeep {
   - passengers: int
   - maxPassengers: int
   - moveToEntrance(): void
-  + buy(): void
-  + deserialize(String): void
-  + serialize(): String
   - moveToExit(): void
+  + serialize(): String
+  + deserialize(String): void
+  + buy(): void
   + sell(): void
 }
 class Map {
   - tiles: ArrayList<ArrayList<Tile>>
+  - modifiable
   + serialize(): String
   + deserialize(String): void
   + getTiles(): ArrayList<ArrayList<Tile>>
@@ -62,12 +65,7 @@ class MapGenerator {
 }
 class Minimap {
   - TILE_SIZE: int
-  - modifiable : boolean
   + renderMinimap(Map): GridPane
-}
-class MinimapSampler {
-  + natures(Map, int, int): ArrayList<ArrayList<Nature>>
-  + terrains(Map, int, int): ArrayList<ArrayList<Terrain>>
 }
 class Money {
   - money: int
@@ -237,7 +235,6 @@ Map                 ..^  Serializable
 MapGenerator        ..>  Map                : "«create»"
 MapGenerator        ..>  Point              : "«create»"
 MapGenerator        ..>  Tile               : "«create»"
-MinimapSampler      --^  Minimap
 Poacher             --^  Entity
 Poacher             --> Animal : "poaches"
 Ranger              --> Animal : "hunts"
