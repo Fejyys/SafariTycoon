@@ -27,7 +27,6 @@ public abstract class Entity implements Serializable {
     private Point target;
 
     private double baseSpeed;
-
     // endregion
 
     // region functions
