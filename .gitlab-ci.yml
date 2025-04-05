@@ -13,7 +13,7 @@ before_script:
 build-job:      
   stage: build
   script:
-    mvn --batch --errors clean compile
+    mvn --batch-mode --errors clean compile
     
 
 #unit-test-job:   
