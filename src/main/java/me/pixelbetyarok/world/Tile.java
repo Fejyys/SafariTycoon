@@ -18,6 +18,7 @@ public class Tile implements Serializable, Purchasable {
     private final Terrain terrain;
     private boolean modifiable = true;
     // endregion
+    private StackPane view = new StackPane();
 
     // region constructors
     public Tile(int posX, int posY, double height, Terrain terrain, Nature nature) {
@@ -26,6 +27,8 @@ public class Tile implements Serializable, Purchasable {
         this.height = height;
         this.terrain = terrain;
         this.nature = nature;
+        view.getChildren().add(new ImageView(terrain.getTextureImage()));
+        view.getChildren().add(new ImageView(nature.getTextureImage()));
 
         this.movementSpeed = switch (this.terrain) {
             case PLAIN -> 1.0;
@@ -100,10 +103,14 @@ public class Tile implements Serializable, Purchasable {
     public Terrain getTerrain(){ return terrain; }
 
     public StackPane getView() {
-        StackPane pane = new StackPane();
-        pane.getChildren().add(new ImageView(terrain.getTextureImage()));
-        pane.getChildren().add(new ImageView(nature.getTextureImage()));
-        return pane;
+        return view;
+    }
+
+    public void updateView()
+    {
+        view.getChildren().removeAll();
+        view.getChildren().add(new ImageView(terrain.getTextureImage()));
+        view.getChildren().add(new ImageView(nature.getTextureImage()));
     }
 
     public double getHeight() { return height; }
