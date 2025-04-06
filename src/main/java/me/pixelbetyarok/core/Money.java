@@ -23,6 +23,6 @@ public class Money {
     //Functions
 
     public boolean moreThanOrEqual(int money) {
-        return this.money <= money;
+        return this.money >= money;
     }
 }
