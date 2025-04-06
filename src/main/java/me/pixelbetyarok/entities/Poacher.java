@@ -1,15 +1,19 @@
 package me.pixelbetyarok.entities;
 
 import me.pixelbetyarok.entities.animal.Animal;
+import me.pixelbetyarok.world.Point;
 
-public class Poacher extends Entity {
+public class Poacher extends EntityLogic {
     // region fields
     private boolean visible;
+
     // TODO: Add fields
     // endregion
 
     // region Constructor
-    // TODO: Add constructor
+    public Poacher(Point position) {
+        super(position);
+    }
     // endregion
 
     // region functions
@@ -28,6 +32,11 @@ public class Poacher extends Entity {
     @Override
     public void deserialize(String data) {
         // TODO: Implement deserialize
+    }
+
+    @Override
+    public void update(double tpf) {
+
     }
     // endregion
     

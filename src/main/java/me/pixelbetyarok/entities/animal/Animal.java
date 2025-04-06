@@ -1,11 +1,11 @@
 package me.pixelbetyarok.entities.animal;
 
 
-import me.pixelbetyarok.entities.Entity;
+import me.pixelbetyarok.entities.EntityLogic;
 import me.pixelbetyarok.interfaces.Purchasable;
 import me.pixelbetyarok.world.Point;
 
-public abstract class Animal extends Entity implements Purchasable {
+public abstract class Animal extends EntityLogic implements Purchasable {
     // region fields
     private int age;
     private int maxAge;
@@ -13,10 +13,13 @@ public abstract class Animal extends Entity implements Purchasable {
     private int thirst;
     private Group group;
     private Point location;
+
     // endregion
 
     // region Constructor
-    // TODO: Add constructor
+    public Animal(Point position) {
+        super(position);
+    }
     // endregion
 
     // region functions

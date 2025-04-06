@@ -2,15 +2,20 @@ package me.pixelbetyarok.entities;
 
 import me.pixelbetyarok.interfaces.Purchasable;
 import me.pixelbetyarok.interfaces.Serializable;
+import me.pixelbetyarok.world.Point;
 
-public class Jeep implements Serializable, Purchasable {
+public class Jeep extends EntityLogic implements Serializable, Purchasable {
     // region fields
     private int passengers;
     private int maxPassengers;
+
+    public Jeep(Point position) {
+        super(position);
+    }
+
     // endregion
 
     // region Constructor
-    // TODO: Add constructor
     // endregion
 
     // region functions
@@ -44,7 +49,12 @@ public class Jeep implements Serializable, Purchasable {
     @Override
     public void sell() {
         // TODO: implement sell
-    }    
+    }
+
+    @Override
+    public void update(double tpf) {
+
+    }
     // endregion
 
     // region Getters and Setters

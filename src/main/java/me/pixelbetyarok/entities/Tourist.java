@@ -1,12 +1,16 @@
 package me.pixelbetyarok.entities;
 
-public class Tourist extends Entity {
+import me.pixelbetyarok.world.Point;
+
+public class Tourist extends EntityLogic {
     // region fields
     private int satisfaction;
     // endregion
 
     // region Constructor
-    // TODO: Add constructor
+    public Tourist(Point position) {
+        super(position);
+    }
     // endregion
 
     // region functions
@@ -23,6 +27,11 @@ public class Tourist extends Entity {
     @Override
     public void deserialize(String data) {
         // TODO: Implement deserialize
+    }
+
+    @Override
+    public void update(double tpf) {
+
     }
     // endregion
 

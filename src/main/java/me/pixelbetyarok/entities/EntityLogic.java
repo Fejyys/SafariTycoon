@@ -1,5 +1,6 @@
 package me.pixelbetyarok.entities;
 
+import com.almasb.fxgl.entity.Entity;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.interfaces.Serializable;
 import me.pixelbetyarok.world.Map;
@@ -14,7 +15,7 @@ import java.util.HashSet;
 import java.util.PriorityQueue;
 import java.util.Collections;
 
-public abstract class Entity implements Serializable {
+public abstract class EntityLogic implements Serializable {
     // region fields
     private static final ArrayList<Point> DIRECTION = new ArrayList<>(Arrays.asList(
             new Point(0, -1),
@@ -22,14 +23,31 @@ public abstract class Entity implements Serializable {
             new Point(0, 1),
             new Point(-1, 0)
     ));
-    private Point position;
+    protected Point position;
     private ArrayList<Point> path;
     private Point target;
 
     private double baseSpeed;
+    protected Entity entity;
+    // endregion
+
+    // region constructor
+    public EntityLogic() {}
+
+    public EntityLogic(Point position) {
+        this.position = position;
+        this.path = new ArrayList<>();
+        this.target = null;
+    }
     // endregion
 
     // region functions
+    public abstract void update(double tpf);
+
+    public void bindEntity(Entity entity) {
+        this.entity = entity;
+    }
+
     private ArrayList<Point> findPath(Point target) {
         Map map = Engine.getInstance().getMap();
         int width = map.getTiles().size();

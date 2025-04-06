@@ -1,15 +1,18 @@
 package me.pixelbetyarok.entities;
 
 import me.pixelbetyarok.interfaces.Purchasable;
+import me.pixelbetyarok.world.Point;
 
-public class Ranger extends Entity implements Purchasable {
+public class Ranger extends EntityLogic implements Purchasable {
     // region fields
     private int salary;
     // TODO: Add fields
     // endregion
 
     // region Constructor
-    // TODO: Add constructor
+    public Ranger(Point position) {
+        super(position);
+    }
     // endregion
 
     // region functions
@@ -44,7 +47,12 @@ public class Ranger extends Entity implements Purchasable {
     @Override
     public void sell() {
         // TODO: implement sell
-    }    
+    }
+
+    @Override
+    public void update(double tpf) {
+
+    }
     // endregion
 
     // region Getters and Setters
