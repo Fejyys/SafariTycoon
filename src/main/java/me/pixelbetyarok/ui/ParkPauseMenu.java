@@ -3,6 +3,7 @@ package me.pixelbetyarok.ui;
 import com.almasb.fxgl.app.scene.FXGLMenu;
 import com.almasb.fxgl.app.scene.MenuType;
 import com.almasb.fxgl.dsl.FXGL;
+import com.google.gson.Gson;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -10,6 +11,9 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
+import me.pixelbetyarok.core.Engine;
+
+import java.io.*;
 
 public class ParkPauseMenu extends FXGLMenu {
     public ParkPauseMenu(MenuType menuType)
@@ -53,7 +57,13 @@ public class ParkPauseMenu extends FXGLMenu {
     //TODO: Serialization
     public void saveGame()
     {
-
+        File savesDirectory = new File(System.getProperty("user.home") + "/.pixelbetyarok/");
+        File saveFile = new File(savesDirectory, Engine.getInstance().getGameName() + ".json");
+        try (FileWriter fileWriter = new FileWriter(saveFile)) {
+            new Gson().toJson(Engine.getInstance(), fileWriter);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }
