@@ -95,10 +95,7 @@ public class Engine implements Serializable { // TODO: rename?
                         money.changeMoney(-500);
                     }
                 }
-                case Nature.EMPTY ->
-                {
-                    tile.setNature(Nature.EMPTY);
-                }
+                case Nature.EMPTY -> tile.setNature(Nature.EMPTY);
 
             }
         }

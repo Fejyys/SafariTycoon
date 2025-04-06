@@ -4,7 +4,6 @@ import com.almasb.fxgl.dsl.FXGL;
 import com.almasb.fxgl.ui.UIController;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
-import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.geometry.Pos;
 import javafx.scene.input.MouseEvent;
@@ -70,7 +69,7 @@ public class GameMenuController implements UIController
         for(int y = 0, rowIdx = 0; y < tiles.size(); y++, rowIdx++) {
             ArrayList<Tile> row = tiles.get(y);
             for (Tile tile : row) {
-                tile.getView().addEventHandler(MouseEvent.MOUSE_CLICKED, e -> handleTileClick(e, tile));
+                tile.getView().addEventHandler(MouseEvent.MOUSE_CLICKED, e -> handleTileClick(tile));
                 mapGridPane.addRow(rowIdx, tile.getView());
             }
         }
@@ -112,7 +111,7 @@ public class GameMenuController implements UIController
         setUpMapInteraction();
     }
 
-    private void handleTileClick(MouseEvent e, Tile tile)
+    private void handleTileClick(Tile tile)
     {
         switch(cursorBehaviour)
         {
