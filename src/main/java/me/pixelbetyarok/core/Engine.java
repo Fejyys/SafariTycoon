@@ -3,6 +3,8 @@ package me.pixelbetyarok.core;
 import javafx.scene.layout.GridPane;
 import me.pixelbetyarok.interfaces.Serializable;
 import me.pixelbetyarok.world.Map;
+import me.pixelbetyarok.world.Nature;
+import me.pixelbetyarok.world.Tile;
 
 public class Engine implements Serializable { // TODO: rename?
 
@@ -51,6 +53,55 @@ public class Engine implements Serializable { // TODO: rename?
         if(instance == null)
             throw new IllegalStateException("Engine has not been created");
         return instance;
+    }
+
+    public void buyLand(Tile tile, Nature nature)
+    {
+        if(tile.getNature() != nature) {
+            switch (nature) {
+                case Nature.GRASS -> {
+                    if (money.moreThanOrEqual(300)) {
+                        tile.setNature(Nature.GRASS);
+                        money.changeMoney(-300);
+                    }
+                }
+                case Nature.BUSH -> {
+                    if (money.moreThanOrEqual(450)) {
+                        tile.setNature(Nature.BUSH);
+                        money.changeMoney(-450);
+                    }
+                }
+                case Nature.TREE ->
+                {
+                    if(money.moreThanOrEqual(600))
+                    {
+                        tile.setNature(Nature.TREE);
+                        money.changeMoney(-600);
+                    }
+                }
+                case Nature.ROAD ->
+                {
+                    if(money.moreThanOrEqual(100))
+                    {
+                        tile.setNature(Nature.ROAD);
+                        money.changeMoney(-100);
+                    }
+                }
+                case Nature.WATER ->
+                {
+                    if(money.moreThanOrEqual(500))
+                    {
+                        tile.setNature(Nature.WATER);
+                        money.changeMoney(-500);
+                    }
+                }
+                case Nature.EMPTY ->
+                {
+                    tile.setNature(Nature.EMPTY);
+                }
+
+            }
+        }
     }
 
     // region functions

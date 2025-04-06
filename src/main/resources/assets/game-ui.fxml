@@ -67,9 +67,9 @@
                </Button>
                <MenuButton maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" popupSide="TOP" prefHeight="48.0" prefWidth="48.0">
                   <items>
-                     <MenuItem mnemonicParsing="false">
+                     <MenuItem fx:id="grassButton"  mnemonicParsing="false">
                         <graphic>
-                           <Button fx:id="grassButton" userData="Grass" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
+                           <Button userData="Grass"  maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                               <graphic>
                                  <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
                                     <Image url="@placeholder-17-48.png" />
@@ -78,9 +78,9 @@
                            </Button>
                         </graphic>
                      </MenuItem>
-                     <MenuItem mnemonicParsing="false">
+                     <MenuItem fx:id="bushButton"  mnemonicParsing="false">
                         <graphic>
-                           <Button fx:id="bushButton" userData="Bush" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
+                           <Button userData="Bush" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                               <graphic>
                                  <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
                                     <Image url="@placeholder-17-48.png" />
@@ -89,9 +89,9 @@
                            </Button>
                         </graphic>
                      </MenuItem>
-                     <MenuItem mnemonicParsing="false">
+                     <MenuItem fx:id="treeButton"  mnemonicParsing="false">
                         <graphic>
-                           <Button fx:id="treeButton" userData="Tree" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
+                           <Button userData="Tree" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                               <graphic>
                                  <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
                                     <Image url="@placeholder-17-48.png" />
