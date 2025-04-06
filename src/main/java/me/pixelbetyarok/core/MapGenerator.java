@@ -83,6 +83,7 @@ public class MapGenerator {
                         int ny = y + dy;
                         if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
                             tiles.get(ny).get(nx).setNature(Nature.WATER);
+                            current.updateView();
                         }
                     }
                 }
