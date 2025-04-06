@@ -50,7 +50,7 @@ public class GameMenuController implements UIController
     @FXML
     private Button removeButton;
     private Button  selectedButton;
-    private CursorOption cursorBehaviour = CursorOption.None;
+    private CursorOption cursorBehaviour = CursorOption.NONE;
 
     // TODO: Fill out FXML IDs, link buttons to their functions and create empty methods for their actions.
     public void initialize()
@@ -115,15 +115,15 @@ public class GameMenuController implements UIController
     {
         switch(cursorBehaviour)
         {
-            case CursorOption.None -> {
+            case CursorOption.NONE -> {
                 return;
             }
-            case CursorOption.Grass -> Engine.getInstance().buyLand(tile,Nature.GRASS);
-            case CursorOption.Bush -> Engine.getInstance().buyLand(tile,Nature.BUSH);
-            case CursorOption.Water -> Engine.getInstance().buyLand(tile,Nature.WATER);
-            case CursorOption.Tree -> Engine.getInstance().buyLand(tile,Nature.TREE);
-            case CursorOption.Road -> Engine.getInstance().buyLand(tile,Nature.ROAD);
-            case CursorOption.Remove -> Engine.getInstance().buyLand(tile,Nature.EMPTY);
+            case CursorOption.GRASS -> Engine.getInstance().buyLand(tile,Nature.GRASS);
+            case CursorOption.BUSH -> Engine.getInstance().buyLand(tile,Nature.BUSH);
+            case CursorOption.WATER -> Engine.getInstance().buyLand(tile,Nature.WATER);
+            case CursorOption.TREE -> Engine.getInstance().buyLand(tile,Nature.TREE);
+            case CursorOption.ROAD -> Engine.getInstance().buyLand(tile,Nature.ROAD);
+            case CursorOption.REMOVE -> Engine.getInstance().buyLand(tile,Nature.EMPTY);
             default ->
             {
              // handleEntitySpawn()
@@ -158,7 +158,7 @@ public class GameMenuController implements UIController
                 {
                     selectedButton.setBackground(new Background(new BackgroundFill(Color.LIGHTGRAY, new CornerRadii(5), Insets.EMPTY)));
                     selectedButton = null;
-                    cursorBehaviour = CursorOption.None;
+                    cursorBehaviour = CursorOption.NONE;
                 }
                 else
                 {

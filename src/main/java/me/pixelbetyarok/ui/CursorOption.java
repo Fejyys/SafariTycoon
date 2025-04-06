@@ -2,24 +2,24 @@ package me.pixelbetyarok.ui;
 
 public enum CursorOption
 {
-    Road,
-    Grass,
-    Bush,
-    Tree,
-    Water,
-    Remove,
-    None;
+    ROAD,
+    GRASS,
+    BUSH,
+    TREE,
+    WATER,
+    REMOVE,
+    NONE;
 
     public static CursorOption toCursorOption(final String value)
     {
         return switch (value) {
-            case "Road" -> Road;
-            case "Grass" -> Grass;
-            case "Bush" -> Bush;
-            case "Tree" -> Tree;
-            case "Water" -> Water;
-            case "Remove" -> Remove;
-            default -> None;
+            case "Road" -> ROAD;
+            case "Grass" -> GRASS;
+            case "Bush" -> BUSH;
+            case "Tree" -> TREE;
+            case "Water" -> WATER;
+            case "Remove" -> REMOVE;
+            default -> NONE;
         };
     }
 }
