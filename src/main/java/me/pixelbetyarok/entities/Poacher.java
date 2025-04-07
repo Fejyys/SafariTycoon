@@ -13,11 +13,17 @@ public class Poacher extends EntityLogic {
     public Poacher(Point position) {
         super(position);
     }
+
     // endregion
 
     // region functions
     private void hunt(Animal animal) {
         // TODO: Implement hunt
+    }
+
+    @Override
+    public void update(double tpf) {
+
     }
     // endregion
     

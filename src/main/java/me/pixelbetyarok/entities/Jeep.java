@@ -23,6 +23,11 @@ public class Jeep extends EntityLogic implements Purchasable {
     private void moveToExit() {
         // TODO: Implement moveToExit
     }
+
+    @Override
+    public void update(double tpf) {
+
+    }
     // endregion
     
     // region Purchasable
@@ -34,11 +39,6 @@ public class Jeep extends EntityLogic implements Purchasable {
     @Override
     public void sell() {
         // TODO: implement sell
-    }
-
-    @Override
-    public void update(double tpf) {
-
     }
     // endregion
 

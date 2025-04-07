@@ -14,7 +14,10 @@ public class Tourist extends EntityLogic {
     // endregion
 
     // region functions
-    // TODO: Add functions
+    @Override
+    public void update(double tpf) {
+
+    }
     // endregion
 
     // region Getters and Setters
