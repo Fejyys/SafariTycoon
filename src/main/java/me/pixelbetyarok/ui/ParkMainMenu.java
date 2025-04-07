@@ -12,7 +12,8 @@ import java.util.Random;
 
 public class ParkMainMenu extends FXGLMenu {
 
-    private final Pane mainMenu,startMenu, tutorialMenu,loadMenu;
+    private final LoadMenu loadMenu;
+    private final Pane mainMenu,startMenu, tutorialMenu;
 
     public ParkMainMenu(MenuType type) {
         super(type);
@@ -36,6 +37,7 @@ public class ParkMainMenu extends FXGLMenu {
     }
     public void showLoadMenu()
     {
+        loadMenu.refresh();
         show(loadMenu);
     }
     public void showTutorialMenu()
@@ -51,9 +53,13 @@ public class ParkMainMenu extends FXGLMenu {
         hide();
         e.setVisible(true);
     }
-    public void startNewGame()
+    public void startNewGame(String gameName)
     {
-        Engine.createInstance((new Random()).nextLong());
+        Engine.createInstance(gameName, (new Random()).nextLong());
+        fireNewGame();
+    }
+    public void loadGame(Engine engine) {
+        Engine.setInstance(engine);
         fireNewGame();
     }
     public void quit()

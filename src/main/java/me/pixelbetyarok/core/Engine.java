@@ -1,12 +1,10 @@
 package me.pixelbetyarok.core;
 
-import javafx.scene.layout.GridPane;
-import me.pixelbetyarok.interfaces.Serializable;
 import me.pixelbetyarok.world.Map;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Tile;
 
-public class Engine implements Serializable { // TODO: rename?
+public class Engine { // TODO: rename?
 
     // region fields
     public static final int WIDTH = 1280;
@@ -16,6 +14,7 @@ public class Engine implements Serializable { // TODO: rename?
     public static final int MINIMAP_WIDTH = 356;
     public static final int MINIMAP_HEIGHT = 202;
     // region fields
+    private String gameName;
     private int entranceFee; // TODO: implement entrance fee
     private int time;
     private int visitors;
@@ -26,6 +25,7 @@ public class Engine implements Serializable { // TODO: rename?
     private Map map;
     private final Difficulty DIFFICULTY;
     private Money money;
+    private long seed;
 
     //For further Money update, use:
         /*
@@ -37,6 +37,7 @@ public class Engine implements Serializable { // TODO: rename?
 
     // Constructor
     private Engine(long seed) {
+        this.seed = seed;
         map = MapGenerator.generateMap(seed, MAP_WIDTH, MAP_HEIGHT);
         this.DIFFICULTY = null;
         money = new Money(9876);
@@ -44,15 +45,17 @@ public class Engine implements Serializable { // TODO: rename?
     }
 
     private static Engine instance;
-    public static Engine createInstance(long seed) {
-        if(instance == null)
-            instance = new Engine(seed);
-        return instance;
+    public static void createInstance(String gameName, long seed) {
+        instance = new Engine(seed);
+        instance.gameName = gameName;
     }
     public static Engine getInstance() {
         if(instance == null)
             throw new IllegalStateException("Engine has not been created");
         return instance;
+    }
+    public static void setInstance(Engine instance) {
+        Engine.instance = instance;
     }
 
     public void buyLand(Tile tile, Nature nature)
@@ -109,17 +112,11 @@ public class Engine implements Serializable { // TODO: rename?
 
     // endregion
 
-    // region Serializable
-    public String serialize() {
-        return "Engine"; // TODO: implement serialization
-    }
-
-    public void deserialize(String data) {
-        // TODO: implement deserialization
-    }
-    // endregion
-
     // region Getters and Setters
+
+    public String getGameName() {
+        return gameName;
+    }
 
     public Money getMoney() {
         return money;
@@ -175,5 +172,9 @@ public class Engine implements Serializable { // TODO: rename?
     }
 
     public GameSpeed getGameSpeed() { return speed; }
+
+    public long getSeed() {
+        return seed;
+    }
     // endregion
 }

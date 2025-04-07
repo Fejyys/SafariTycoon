@@ -3,9 +3,8 @@ package me.pixelbetyarok.world;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import me.pixelbetyarok.interfaces.Purchasable;
-import me.pixelbetyarok.interfaces.Serializable;
 
-public class Tile implements Serializable, Purchasable {
+public class Tile implements Purchasable {
     // region fields
     public static final int SIZE = 64;
     private int resource;
@@ -54,18 +53,6 @@ public class Tile implements Serializable, Purchasable {
     // endregion
 
     // region functions
-    // endregion
-
-    // region Serializable
-    @Override
-    public String serialize() {
-        return "Tile"; // TODO: Implement serialization
-    }
-
-    @Override
-    public void deserialize(String data) {
-        // TODO: Implement deserialization
-    }
     // endregion
 
     // region Purchasable

@@ -17,19 +17,6 @@ public class Poacher extends Entity {
         // TODO: Implement hunt
     }
     // endregion
-
-
-    // region Serializable
-    @Override
-    public String serialize() {
-        return "Poacher"; // TODO: Implement serialize
-    }
-
-    @Override
-    public void deserialize(String data) {
-        // TODO: Implement deserialize
-    }
-    // endregion
     
     // region Getters and Setters
     // endregion

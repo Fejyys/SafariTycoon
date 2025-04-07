@@ -1,26 +1,25 @@
 package me.pixelbetyarok.ui.mainmenu;
 
+import com.google.gson.Gson;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.ui.ParkMainMenu;
 
-import java.io.File;
+import java.io.*;
 import java.util.*;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 public class LoadMenu extends Pane {
+    private Button selectedLoadButton;
     private File selectedFile;
-    final VBox container;
-    public LoadMenu(ParkMainMenu root)
-    {
+    private final VBox savesContainer;
+    public LoadMenu(ParkMainMenu root) {
         super();
         VBox vBox = new VBox(35);
         vBox.setBackground(new Background(new BackgroundFill(Color.BEIGE, CornerRadii.EMPTY, Insets.EMPTY)));
@@ -30,53 +29,25 @@ public class LoadMenu extends Pane {
         Label title = new Label("Load a game:");
         title.setFont(Font.font(32));
 
-        container = new VBox(10);
-        container.setAlignment(Pos.CENTER);
-        container.setPadding(new Insets(10));
+        savesContainer = new VBox(10);
+        savesContainer.setAlignment(Pos.CENTER);
+        savesContainer.setPadding(new Insets(10));
 
-        ScrollPane scrollPane = new ScrollPane(container);
+        ScrollPane scrollPane = new ScrollPane(savesContainer);
         scrollPane.setFitToWidth(true);
         scrollPane.setMaxSize(550,300);
-        List<String> files;
-        try {
-        files =  Stream.of(Objects.requireNonNull(new File("src/main/saves").listFiles())).filter(f -> !f.isDirectory()).map(File::getName).collect(Collectors.toList());
-        for (String s : files)
-        {
-            Button item = new Button(s);
-            item.setBackground(new Background(new BackgroundFill(Color.LIGHTGRAY, CornerRadii.EMPTY, Insets.EMPTY)));
-            item.setFont(Font.font(18));
-            item.setPrefSize(550,55);
-            container.getChildren().add(item);
-        }
-        for(Node n : container.getChildren())
-        {
-            if(n instanceof Button)
-            {
-                ((Button) n).setOnAction(e ->
-                {
-                    remSelection();
-                    selectedFile = new File("src/main/saves/" + ((Button) n).getText());
-                    ((Button) n).setBackground(new Background(new BackgroundFill(Color.DARKGRAY, CornerRadii.EMPTY, Insets.EMPTY)));
-
-                });
-            }
-        }
-        }
-        catch(NullPointerException e)
-        {
-            System.err.println("A NullPointerException has occurred: No saves folder found.");
-            e.printStackTrace();
-            root.quit();
-        }
-
-
 
         Button btnStart = new Button("Load selected save");
         btnStart.setFont(Font.font(24));
         btnStart.setPrefSize(265,55);
-        // TODO: File management
-        // btnStart.setOnAction(e -> fireLoad());
-
+        btnStart.setOnAction(e -> {
+            if(selectedFile == null) return;
+            try(FileReader fileReader = new FileReader(selectedFile)) {
+                root.loadGame(new Gson().fromJson(fileReader, Engine.class));
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+        });
 
         Button btnCancel = new Button("Cancel");
         btnCancel.setOnAction(e -> root.showMainMenu());
@@ -91,15 +62,32 @@ public class LoadMenu extends Pane {
         this.getChildren().addAll(vBox);
         this.setVisible(false);
     }
-    private void remSelection()
-    {
-        for(Node n : container.getChildren())
-        {
-            if(n instanceof Button)
-            {
-                selectedFile = new File("");
-                ((Button) n).setBackground(new Background(new BackgroundFill(Color.LIGHTGRAY, CornerRadii.EMPTY, Insets.EMPTY)));
+    public void refresh() {
+        selectedLoadButton = null;
+        selectedFile = null;
+        savesContainer.getChildren().clear();
+        File savesDirectory = new File(System.getProperty("user.home") + "/.pixelbetyarok/saves/");
+        if(!savesDirectory.mkdirs()) {
+            for(File file : Objects.requireNonNull(savesDirectory.listFiles())) {
+                if(!file.isFile() || !file.getName().endsWith(".json")) continue;
+                String saveName = file.getName().substring(0, file.getName().length() - ".json".length()).split("_", 2)[1];
+                Button loadButton = new Button(saveName);
+                loadButton.setOnAction(event -> {
+                    if(selectedLoadButton != null) {
+                        selectedLoadButton.setBackground(new Background(new BackgroundFill(Color.LIGHTGRAY, CornerRadii.EMPTY, Insets.EMPTY)));
+                    }
+                    selectedLoadButton = loadButton;
+                    selectedLoadButton.setBackground(new Background(new BackgroundFill(Color.DARKGRAY, CornerRadii.EMPTY, Insets.EMPTY)));
+                    selectedFile = file;
+                });
+                loadButton.setBackground(new Background(new BackgroundFill(Color.LIGHTGRAY, CornerRadii.EMPTY, Insets.EMPTY)));
+                loadButton.setFont(Font.font(18));
+                loadButton.setPrefSize(550,55);
+                savesContainer.getChildren().add(loadButton);
             }
+        }
+        if(savesContainer.getChildren().isEmpty()) {
+            savesContainer.getChildren().add(new Label("No save files found"));
         }
     }
 }
