@@ -1,9 +1,8 @@
 package me.pixelbetyarok.entities;
 
 import me.pixelbetyarok.interfaces.Purchasable;
-import me.pixelbetyarok.interfaces.Serializable;
 
-public class Jeep implements Serializable, Purchasable {
+public class Jeep implements Purchasable {
     // region fields
     private int passengers;
     private int maxPassengers;
@@ -20,18 +19,6 @@ public class Jeep implements Serializable, Purchasable {
 
     private void moveToExit() {
         // TODO: Implement moveToExit
-    }
-    // endregion
-
-    // region Serializable
-    @Override
-    public String serialize() {
-        return "Jeep"; // TODO: Implement serialize
-    }
-
-    @Override
-    public void deserialize(String data) {
-        // TODO: Implement deserialize
     }
     // endregion
     

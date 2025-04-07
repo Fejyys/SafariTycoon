@@ -1,9 +1,8 @@
 package me.pixelbetyarok.core;
 
-import me.pixelbetyarok.interfaces.Serializable;
 import me.pixelbetyarok.world.Map;
 
-public class Engine implements Serializable { // TODO: rename?
+public class Engine { // TODO: rename?
 
     // region fields
     public static final int WIDTH = 1280;
@@ -65,18 +64,7 @@ public class Engine implements Serializable { // TODO: rename?
 
     // endregion
 
-    // region Serializable
-    public String serialize() {
-        return "Engine"; // TODO: implement serialization
-    }
-
-    public void deserialize(String data) {
-        // TODO: implement deserialization
-    }
-    // endregion
-
     // region Getters and Setters
-
 
     public String getGameName() {
         return gameName;

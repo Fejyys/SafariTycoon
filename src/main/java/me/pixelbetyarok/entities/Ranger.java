@@ -21,19 +21,6 @@ public class Ranger extends Entity implements Purchasable {
         // TODO: Implement leaveIfNoSalary
     }
     // endregion
-
-
-    // region Serializable
-    @Override
-    public String serialize() {
-        return "Ranger"; // TODO: Implement serialize
-    }
-
-    @Override
-    public void deserialize(String data) {
-        // TODO: Implement deserialize
-    }
-    // endregion
     
     // region Purchasable
     @Override
