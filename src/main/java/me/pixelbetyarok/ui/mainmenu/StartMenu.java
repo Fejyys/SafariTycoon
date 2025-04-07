@@ -70,10 +70,11 @@ public class StartMenu extends Pane{
         }
         else
         {
+            String gameName = saveName.getText();
             saveName.setText("");
             root.showMainMenu();
             nameError.setVisible(false);
-            root.startNewGame();
+            root.startNewGame(gameName);
         }
     }
 }

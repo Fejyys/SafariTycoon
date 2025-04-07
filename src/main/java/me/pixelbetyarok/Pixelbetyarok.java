@@ -97,6 +97,8 @@ public class Pixelbetyarok extends GameApplication {
 
     @Override
     protected void onUpdate(double tpf) {
+        if(mapGridPane == null || minimapGridPane == null) return;
+
         int dx = 0, dy = 0;
         boolean up = keysPressed.contains(KeyCode.UP) || keysPressed.contains(KeyCode.W);
         boolean left = keysPressed.contains(KeyCode.LEFT) || keysPressed.contains(KeyCode.A);

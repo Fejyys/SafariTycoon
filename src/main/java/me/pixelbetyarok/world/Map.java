@@ -1,9 +1,8 @@
 package me.pixelbetyarok.world;
 
 import java.util.ArrayList;
-import me.pixelbetyarok.interfaces.Serializable;
 
-public class Map implements Serializable {
+public class Map {
 
     public Map(ArrayList<ArrayList<Tile>> tiles) {
         this.tiles = tiles;
@@ -15,18 +14,6 @@ public class Map implements Serializable {
 
     // region functions
     // TODO: Add functions?
-    // endregion
-
-    // region Serializable
-    @Override
-    public String serialize() {
-        return "Map"; //TODO: Implement serialization
-    }  
-
-    @Override
-    public void deserialize(String data) {
-        // TODO: Implement deserialization
-    }
     // endregion
 
     // region Getters and Setters

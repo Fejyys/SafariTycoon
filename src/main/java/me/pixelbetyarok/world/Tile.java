@@ -3,9 +3,8 @@ package me.pixelbetyarok.world;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import me.pixelbetyarok.interfaces.Purchasable;
-import me.pixelbetyarok.interfaces.Serializable;
 
-public class Tile implements Serializable, Purchasable {
+public class Tile implements Purchasable {
     // region fields
     public static final int SIZE = 64;
     private int resource;
@@ -18,7 +17,7 @@ public class Tile implements Serializable, Purchasable {
     private final Terrain terrain;
     private boolean modifiable = true;
     // endregion
-    private StackPane view = new StackPane();
+    private transient StackPane view = new StackPane();
 
     // region constructors
     public Tile(int posX, int posY, double height, Terrain terrain, Nature nature) {
@@ -35,7 +34,7 @@ public class Tile implements Serializable, Purchasable {
             case HILL -> 0.75;
             case MOUNTAIN -> 0.25;
         };
-    
+
         this.viewRange = switch (this.terrain) {
             case PLAIN -> 1.0;
             case HILL -> 1.25;
@@ -50,22 +49,12 @@ public class Tile implements Serializable, Purchasable {
             case ROAD -> 0;
             case WATER -> 0;
         };
+
+        updateView();
     }
     // endregion
 
     // region functions
-    // endregion
-
-    // region Serializable
-    @Override
-    public String serialize() {
-        return "Tile"; // TODO: Implement serialization
-    }
-
-    @Override
-    public void deserialize(String data) {
-        // TODO: Implement deserialization
-    }
     // endregion
 
     // region Purchasable
@@ -108,6 +97,7 @@ public class Tile implements Serializable, Purchasable {
 
     public void updateView()
     {
+        if(view == null) view = new StackPane();
         view.getChildren().removeAll();
         view.getChildren().add(new ImageView(terrain.getTextureImage()));
         view.getChildren().add(new ImageView(nature.getTextureImage()));

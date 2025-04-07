@@ -109,10 +109,6 @@ class Ranger {
   - patrol(): void
   - leaveIfNoSalary(): void
 }
-interface Serializable {
-  + deserialize(String): void
-  + serialize(): String
-}
 enum Terrain{
   + PLAIN
   + HILL
@@ -210,7 +206,6 @@ ParkSceneFactory    ..>  ParkPauseMenu      : "«create»"
 Animal     --^  Entity
 Animal     --> Group
 Animal    --> Tile : "Eat/Drink"
-Animal     ..^  Serializable
 Animal     ..^  Purchasable
 Point      -- Group
 Point      -- Animal
@@ -226,12 +221,8 @@ Engine             "1" *--> "DIFFICULTY\n1" Difficulty
 Engine             "1" *--> "speed\n1" GameSpeed
 Engine             "1" *--> "map\n1" Map
 Engine             "1" *--> "money\n1" Money
-Engine              ..^  Serializable
-Entity              ..^  Serializable
 Jeep                ..^  Purchasable
-Jeep                ..^  Serializable
 Jeep                --^  Tile
-Map                 ..^  Serializable
 MapGenerator        ..>  Map                : "«create»"
 MapGenerator        ..>  Point              : "«create»"
 MapGenerator        ..>  Tile               : "«create»"
@@ -245,7 +236,6 @@ TerrainNatureKey   "1" *--> "nature\n1" Nature
 TerrainNatureKey   "1" *--> "terrain\n1" Terrain
 Tile               "1" *--> "nature\n1" Nature
 Tile                ..^  Purchasable
-Tile                ..^  Serializable
 Tile               "1" *--> "terrain\n1" Terrain
 Tourist             --^  Entity
 Tourist            --> Jeep

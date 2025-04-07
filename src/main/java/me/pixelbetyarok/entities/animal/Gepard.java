@@ -16,18 +16,6 @@ public class Gepard extends Carnivore {
     // region functions
     // TODO: Add functions
     // endregion
-
-    // region Serializable
-    @Override
-    public String serialize() {
-        return "Gepard"; // TODO: Implement serialize
-    }
-
-    @Override
-    public void deserialize(String data) {
-        // TODO: Implement deserialize
-    }
-    // endregion
     
     // region Purchasable
     @Override

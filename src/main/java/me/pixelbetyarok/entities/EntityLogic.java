@@ -2,7 +2,6 @@ package me.pixelbetyarok.entities;
 
 import com.almasb.fxgl.entity.Entity;
 import me.pixelbetyarok.core.Engine;
-import me.pixelbetyarok.interfaces.Serializable;
 import me.pixelbetyarok.world.Map;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
@@ -15,7 +14,7 @@ import java.util.HashSet;
 import java.util.PriorityQueue;
 import java.util.Collections;
 
-public abstract class EntityLogic implements Serializable {
+public abstract class EntityLogic {
     // region fields
     private static final ArrayList<Point> DIRECTION = new ArrayList<>(Arrays.asList(
             new Point(0, -1),

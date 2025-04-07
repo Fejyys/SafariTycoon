@@ -13,8 +13,6 @@ public class Point {
     }
     // endregion
 
-    // TODO Serializable?
-
     // region Getters and Setters
     public int getX() {
         return x;
