@@ -57,7 +57,7 @@ public class ParkPauseMenu extends FXGLMenu {
     //TODO: Serialization
     public void saveGame()
     {
-        File savesDirectory = new File(System.getProperty("user.home") + "/.pixelbetyarok/");
+        File savesDirectory = new File(System.getProperty("user.home") + "/.pixelbetyarok/saves/");
         File saveFile = new File(savesDirectory, Engine.getInstance().getGameName() + ".json");
         try (FileWriter fileWriter = new FileWriter(saveFile)) {
             new Gson().toJson(Engine.getInstance(), fileWriter);

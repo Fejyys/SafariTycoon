@@ -66,7 +66,7 @@ public class LoadMenu extends Pane {
         selectedLoadButton = null;
         selectedFile = null;
         savesContainer.getChildren().clear();
-        File savesDirectory = new File(System.getProperty("user.home") + "/.pixelbetyarok/");
+        File savesDirectory = new File(System.getProperty("user.home") + "/.pixelbetyarok/saves/");
         if(!savesDirectory.mkdir()) {
             for(File file : Objects.requireNonNull(savesDirectory.listFiles())) {
                 if(!file.isFile() || !file.getName().endsWith(".json")) continue;
