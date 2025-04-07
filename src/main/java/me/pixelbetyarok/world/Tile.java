@@ -17,7 +17,7 @@ public class Tile implements Purchasable {
     private final Terrain terrain;
     private boolean modifiable = true;
     // endregion
-    private StackPane view = new StackPane();
+    private transient StackPane view = new StackPane();
 
     // region constructors
     public Tile(int posX, int posY, double height, Terrain terrain, Nature nature) {
@@ -34,7 +34,7 @@ public class Tile implements Purchasable {
             case HILL -> 0.75;
             case MOUNTAIN -> 0.25;
         };
-    
+
         this.viewRange = switch (this.terrain) {
             case PLAIN -> 1.0;
             case HILL -> 1.25;
@@ -49,6 +49,8 @@ public class Tile implements Purchasable {
             case ROAD -> 0;
             case WATER -> 0;
         };
+
+        updateView();
     }
     // endregion
 
@@ -95,6 +97,7 @@ public class Tile implements Purchasable {
 
     public void updateView()
     {
+        if(view == null) view = new StackPane();
         view.getChildren().removeAll();
         view.getChildren().add(new ImageView(terrain.getTextureImage()));
         view.getChildren().add(new ImageView(nature.getTextureImage()));

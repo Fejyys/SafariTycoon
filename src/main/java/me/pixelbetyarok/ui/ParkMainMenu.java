@@ -7,7 +7,9 @@ import me.pixelbetyarok.ui.mainmenu.LoadMenu;
 import me.pixelbetyarok.ui.mainmenu.MainMenu;
 import me.pixelbetyarok.ui.mainmenu.StartMenu;
 import me.pixelbetyarok.ui.mainmenu.TutorialMenu;
+import me.pixelbetyarok.world.Tile;
 
+import java.util.ArrayList;
 import java.util.Random;
 
 public class ParkMainMenu extends FXGLMenu {
@@ -60,6 +62,11 @@ public class ParkMainMenu extends FXGLMenu {
     }
     public void loadGame(Engine engine) {
         Engine.setInstance(engine);
+        for (ArrayList<Tile> row : Engine.getInstance().getMap().getTiles()) {
+            for (Tile tile : row) {
+                tile.updateView();
+            }
+        }
         fireNewGame();
     }
     public void quit()
