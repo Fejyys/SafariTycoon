@@ -1,16 +1,23 @@
 package me.pixelbetyarok.entities.animal;
 
+import me.pixelbetyarok.world.Point;
+
 public class Elephant extends Herbivore {
     // region fields
     // TODO: Add fields
     // endregion
 
     // region Constructor
-    // TODO: Add constructor
+    public Elephant(Point position) {
+        super(position);
+    }
     // endregion
 
     // region functions
-    // TODO: Add functions
+    @Override
+    public void update(double tpf) {
+
+    }
     // endregion
     
     // region Purchasable
@@ -22,7 +29,7 @@ public class Elephant extends Herbivore {
     @Override
     public void sell() {
         // TODO: implement sell
-    }    
+    }
     // endregion
 
     // region Getters and Setters
