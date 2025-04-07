@@ -67,10 +67,11 @@ public class LoadMenu extends Pane {
         selectedFile = null;
         savesContainer.getChildren().clear();
         File savesDirectory = new File(System.getProperty("user.home") + "/.pixelbetyarok/saves/");
-        if(!savesDirectory.mkdir()) {
+        if(!savesDirectory.mkdirs()) {
             for(File file : Objects.requireNonNull(savesDirectory.listFiles())) {
                 if(!file.isFile() || !file.getName().endsWith(".json")) continue;
-                Button loadButton = new Button(file.getName().substring(0, file.getName().length() - ".json".length()));
+                String saveName = file.getName().substring(0, file.getName().length() - ".json".length()).split("_", 2)[1];
+                Button loadButton = new Button(saveName);
                 loadButton.setOnAction(event -> {
                     if(selectedLoadButton != null) {
                         selectedLoadButton.setBackground(new Background(new BackgroundFill(Color.LIGHTGRAY, CornerRadii.EMPTY, Insets.EMPTY)));
@@ -84,7 +85,8 @@ public class LoadMenu extends Pane {
                 loadButton.setPrefSize(550,55);
                 savesContainer.getChildren().add(loadButton);
             }
-        } else {
+        }
+        if(savesContainer.getChildren().isEmpty()) {
             savesContainer.getChildren().add(new Label("No save files found"));
         }
     }

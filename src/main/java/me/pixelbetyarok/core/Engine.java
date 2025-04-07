@@ -24,6 +24,7 @@ public class Engine implements Serializable { // TODO: rename?
     private Map map;
     private final Difficulty DIFFICULTY;
     private Money money;
+    private long seed;
 
     //For further Money update, use:
         /*
@@ -35,6 +36,7 @@ public class Engine implements Serializable { // TODO: rename?
 
     // Constructor
     private Engine(long seed) {
+        this.seed = seed;
         map = MapGenerator.generateMap(seed, MAP_WIDTH, MAP_HEIGHT);
         this.DIFFICULTY = null;
         money = new Money(9876);
@@ -134,5 +136,9 @@ public class Engine implements Serializable { // TODO: rename?
     }
 
     public GameSpeed getGameSpeed() { return speed; }
+
+    public long getSeed() {
+        return seed;
+    }
     // endregion
 }
