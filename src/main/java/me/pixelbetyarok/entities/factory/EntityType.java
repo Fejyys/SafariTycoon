@@ -6,5 +6,4 @@ public enum EntityType {
     JEEP,
     POACHER,
     RANGER,
-    TOURIST
 }

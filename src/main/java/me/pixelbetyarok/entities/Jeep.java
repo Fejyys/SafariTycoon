@@ -7,9 +7,11 @@ import javafx.scene.shape.Rectangle;
 import me.pixelbetyarok.interfaces.Purchasable;
 import me.pixelbetyarok.world.Point;
 
+import java.util.ArrayList;
+
 public class Jeep extends EntityLogic implements Purchasable {
     // region fields
-    private Entity passengers;
+    private ArrayList<Entity> passengers;
     private int maxPassengers;
     // endregion
 
@@ -29,10 +31,11 @@ public class Jeep extends EntityLogic implements Purchasable {
     }
 
     public void spawnTourist() {
-        this.passengers = FXGL.entityBuilder()
+        this.passengers.add(FXGL.entityBuilder()
                 .at(this.position.getX(), this.position.getY())
                 .view(new Rectangle(20, 20, Color.BEIGE))
-                .buildAndAttach();
+                .buildAndAttach()
+        );
     }
 
     @Override
