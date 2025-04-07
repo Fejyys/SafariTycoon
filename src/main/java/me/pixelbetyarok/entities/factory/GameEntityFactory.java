@@ -92,17 +92,6 @@ public class GameEntityFactory implements EntityFactory {
                 .build();
     }
 
-    @Spawns("tourist")
-    public Entity newTourist(SpawnData data) {
-        Tourist logic = new Tourist(new Point((int) data.getX(), (int) data.getY()));
-
-        return entityBuilder(data)
-                .type(EntityType.TOURIST)
-                .viewWithBBox(new Rectangle(40, 40, Color.RED)) // TODO: Add image
-                .with(new GameEntityComponent(logic))
-                .build();
-    }
-
     @Spawns("ranger")
     public Entity newRanger(SpawnData data) {
         Ranger logic = new Ranger(new Point((int) data.getX(), (int) data.getY()));

@@ -8,8 +8,8 @@ public class Tourist extends EntityLogic {
     // endregion
 
     // region Constructor
-    public Tourist(Point position) {
-        super(position);
+    public Tourist() {
+        super();
     }
     // endregion
 

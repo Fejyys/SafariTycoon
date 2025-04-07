@@ -1,11 +1,15 @@
 package me.pixelbetyarok.entities;
 
+import com.almasb.fxgl.dsl.FXGL;
+import com.almasb.fxgl.entity.Entity;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 import me.pixelbetyarok.interfaces.Purchasable;
 import me.pixelbetyarok.world.Point;
 
 public class Jeep extends EntityLogic implements Purchasable {
     // region fields
-    private int passengers;
+    private Entity passengers;
     private int maxPassengers;
     // endregion
 
@@ -22,6 +26,13 @@ public class Jeep extends EntityLogic implements Purchasable {
 
     private void moveToExit() {
         // TODO: Implement moveToExit
+    }
+
+    public void spawnTourist() {
+        this.passengers = FXGL.entityBuilder()
+                .at(this.position.getX(), this.position.getY())
+                .view(new Rectangle(20, 20, Color.BEIGE))
+                .buildAndAttach();
     }
 
     @Override
