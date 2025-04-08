@@ -65,7 +65,7 @@ public class Engine { // TODO: rename?
 
     public void update(double tpf) {
         for(Entity herbivore : herbivores) herbivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
-        for(Entity herbivore : herbivores) herbivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
+        for(Entity carnivore : carnivores) carnivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
     }
 
     public void buyLand(Tile tile, Nature nature) {
