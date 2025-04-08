@@ -80,13 +80,6 @@ public abstract class EntityLogic {
     }
 
     protected void move(double tpf) {
-        System.err.println("i'm trying to move :DD");
-        if (pathToTarget == null || pathToTarget.isEmpty()) {
-            System.err.println("I failed :(");
-            return;
-        }
-        System.err.println("yay i have a target");
-
         Point next = pathToTarget.getFirst();
         Point currentTile = getTilePosition();
 
