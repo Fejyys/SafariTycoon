@@ -10,6 +10,7 @@ public class Elephant extends Herbivore {
     public Elephant(Point position) {
         super(position);
         baseSpeed = 10.0;
+        setTarget(new Point(10,10));
     }
     // endregion
 
