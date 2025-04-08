@@ -261,24 +261,8 @@
             </HBox>
          </right>
       </BorderPane>
-      <BorderPane prefHeight="200.0" prefWidth="1280.0">
-         <top>
-            <VBox alignment="TOP_CENTER" fillWidth="false" maxHeight="50.0" maxWidth="469.0" prefHeight="50.0" prefWidth="469.0" BorderPane.alignment="CENTER">
-               <HBox alignment="TOP_CENTER" prefHeight="27.0" prefWidth="210.0" spacing="2.0" style="-fx-border-color: black; -fx-padding: 2; -fx-background-color: beige;">
-                  <Button mnemonicParsing="false" text="⏸" />
-                  <Button mnemonicParsing="false" text="⏵" />
-                  <Button mnemonicParsing="false" text="⏵⏵" />
-                  <Button mnemonicParsing="false" text="⏵⏵⏵" />
-               </HBox>
-               <Label alignment="TOP_CENTER" prefHeight="18.0" prefWidth="141.0" style="-fx-border-color: black; -fx-background-color: beige;" text="YYYY-MM-DD-HH">
-                  <font>
-                     <Font size="16.0" />
-                  </font>
-               </Label>
-            </VBox>
-         </top>
-      </BorderPane>
-      <BorderPane prefHeight="200.0" prefWidth="1280.0">
+
+      <BorderPane prefHeight="200.0" prefWidth="1280.0" mouseTransparent="true">
          <right>
          <GridPane id="minimapGridPane" fx:id="minimapGridPane" style="-fx-background-color: transparent;" maxWidth="200" maxHeight="200">
             </GridPane>
@@ -292,6 +276,23 @@
          </left>
       </BorderPane>
       <BorderPane prefHeight="200.0" prefWidth="1280.0">
+         <top>
+            <VBox alignment="TOP_CENTER" fillWidth="false" maxHeight="50.0" maxWidth="469.0" prefHeight="50.0" prefWidth="469.0" BorderPane.alignment="CENTER">
+               <HBox alignment="TOP_CENTER" prefHeight="27.0" prefWidth="210.0" spacing="2.0" style="-fx-border-color: black; -fx-padding: 2; -fx-background-color: beige;">
+                  <Button userData="PAUSE" onAction="#changeSpeed" mnemonicParsing="false" text="⏸" />
+                  <Button userData="HOUR" onAction="#changeSpeed" mnemonicParsing="false" text="⏵" />
+                  <Button userData="DAY" onAction="#changeSpeed" mnemonicParsing="false" text="⏵⏵" />
+                  <Button userData="WEEK" onAction="#changeSpeed" mnemonicParsing="false" text="⏵⏵⏵" />
+               </HBox>
+               <Label fx:id="timeLabel" alignment="TOP_CENTER" prefHeight="18.0" prefWidth="141.0" style="-fx-border-color: black; -fx-background-color: beige;" text="YYYY-MM-DD-HH">
+                  <font>
+                     <Font size="16.0" />
+                  </font>
+               </Label>
+            </VBox>
+         </top>
+      </BorderPane>
+      <BorderPane prefHeight="200.0" prefWidth="1280.0" mouseTransparent="true">
          <right>
             <GridPane id="minimapView" fx:id="minimapView" style="-fx-background-color: transparent;">
             </GridPane>
