@@ -47,6 +47,7 @@ public class Engine { // TODO: rename?
         money = new Money(9876);
         herbivores = new ArrayList<>();
         carnivores = new ArrayList<>();
+        speed = GameSpeed.HOUR;
     }
 
     private static Engine instance;
