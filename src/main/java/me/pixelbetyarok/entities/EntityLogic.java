@@ -80,6 +80,8 @@ public abstract class EntityLogic {
     }
 
     protected void move(double tpf) {
+        if(pathToTarget == null || pathToTarget.isEmpty()) setTarget(new Point(10,10));
+
         Point next = pathToTarget.getFirst();
         Point currentTile = getTilePosition();
 
