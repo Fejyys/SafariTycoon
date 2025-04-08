@@ -86,10 +86,16 @@ public abstract class EntityLogic {
         }
 
         double effectiveSpeed = baseSpeed *
-                Engine.getInstance().getMap().getTiles().get(position.getX() / Tile.SIZE).get(position.getY() / Tile.SIZE).getMovementSpeed() *
+                Engine.getInstance().getMap().getTiles().get(tilePosition.getY()).get(tilePosition.getX()).getMovementSpeed() *
                 Engine.getInstance().getGameSpeed().getModifier();
         position.setX((int) (position.getX() + (dx / distance) * effectiveSpeed));
         position.setY((int) (position.getY() + (dy / distance) * effectiveSpeed));
+        this.entity.setX(position.getX());
+        this.entity.setY(position.getY());
+    }
+
+    public Point getTilePosition() {
+        return new Point(this.position.getX() / Tile.SIZE, this.position.getY() / Tile.SIZE);
     }
     // endregion
 }

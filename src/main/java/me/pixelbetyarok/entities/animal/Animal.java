@@ -12,7 +12,6 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     private int hunger;
     private int thirst;
     private Group group;
-    private Point location;
 
     // endregion
 
