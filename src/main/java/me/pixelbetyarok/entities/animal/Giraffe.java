@@ -1,12 +1,16 @@
 package me.pixelbetyarok.entities.animal;
 
+import me.pixelbetyarok.world.Point;
+
 public class Giraffe extends Herbivore {
     // region fields
     // TODO: Add fields
     // endregion
 
     // region Constructor
-    // TODO: Add constructor
+    public Giraffe(Point position) {
+        super(position);
+    }
     // endregion
 
     // region functions
@@ -22,7 +26,8 @@ public class Giraffe extends Herbivore {
     @Override
     public void sell() {
         // TODO: implement sell
-    }    
+    }
+
     // endregion
 
     // region Getters and Setters

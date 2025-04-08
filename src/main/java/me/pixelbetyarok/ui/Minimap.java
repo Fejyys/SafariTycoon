@@ -39,6 +39,10 @@ public class Minimap {
         terrainNatureColors.put(new TerrainNatureKey(Terrain.MOUNTAIN, Nature.BUSH), Color.OLIVEDRAB);
         terrainNatureColors.put(new TerrainNatureKey(Terrain.MOUNTAIN, Nature.TREE), Color.DARKOLIVEGREEN);
         terrainNatureColors.put(new TerrainNatureKey(Terrain.MOUNTAIN, Nature.WATER), Color.TEAL);
+
+        terrainNatureColors.put(new TerrainNatureKey(Terrain.MOUNTAIN, Nature.ROAD), Color.BLACK);
+        terrainNatureColors.put(new TerrainNatureKey(Terrain.HILL, Nature.ROAD), Color.BLACK);
+        terrainNatureColors.put(new TerrainNatureKey(Terrain.PLAIN, Nature.ROAD), Color.BLACK);
     }
 
     public GridPane renderMinimap(Map map) {

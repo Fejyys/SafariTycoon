@@ -4,13 +4,17 @@ import java.util.ArrayList;
 
 public class Map {
 
+    // region fields
+    private ArrayList<ArrayList<Tile>> tiles;
+    private Tile entrance, exit;
+    // endregion
+
+    // region constructor
     public Map(ArrayList<ArrayList<Tile>> tiles) {
         this.tiles = tiles;
     }
-
-    // region fields
-    private ArrayList<ArrayList<Tile>> tiles;
     // endregion
+
 
     // region functions
     // TODO: Add functions?
@@ -19,6 +23,22 @@ public class Map {
     // region Getters and Setters
     public ArrayList<ArrayList<Tile>> getTiles() {
         return tiles;
+    }
+
+    public Tile getEntrance() {
+        return entrance;
+    }
+
+    public void setEntrance(Tile entrance) {
+        this.entrance = entrance;
+    }
+
+    public Tile getExit() {
+        return exit;
+    }
+
+    public void setExit(Tile exit) {
+        this.exit = exit;
     }
     // endregion
 }

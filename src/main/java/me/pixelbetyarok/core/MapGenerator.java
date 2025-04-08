@@ -59,8 +59,11 @@ public class MapGenerator {
             tiles.add(row);
         }
         simulateRivers(tiles, sources);
-        generateEntranceExit(tiles);
-        return new Map(tiles);
+        ArrayList<Tile> entranceExit = generateEntranceExit(tiles);
+        Map map = new Map(tiles);
+        map.setEntrance(entranceExit.getFirst());
+        map.setExit(entranceExit.getLast());
+        return map;
     }
 
     private static void simulateRivers(ArrayList<ArrayList<Tile>> tiles, ArrayList<Point> sources) {
@@ -83,6 +86,7 @@ public class MapGenerator {
                         int ny = y + dy;
                         if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
                             tiles.get(ny).get(nx).setNature(Nature.WATER);
+                            current.updateView();
                         }
                     }
                 }
@@ -118,7 +122,7 @@ public class MapGenerator {
         }
     }
 
-    private static void generateEntranceExit(ArrayList<ArrayList<Tile>> tiles) {
+    private static ArrayList<Tile> generateEntranceExit(ArrayList<ArrayList<Tile>> tiles) {
         Random random = new Random();
         int height = tiles.size();
         int width = tiles.getFirst().size();
@@ -151,7 +155,14 @@ public class MapGenerator {
 
         tiles.get(entranceY).get(entranceX).setNature(Nature.ROAD);
         tiles.get(entranceY).get(entranceX).setUnmodifiable();
+        tiles.get(entranceY).get(entranceX).updateView();
         tiles.get(exitY).get(exitX).setNature(Nature.ROAD);
         tiles.get(exitY).get(exitX).setUnmodifiable();
+        tiles.get(exitY).get(exitX).updateView();
+
+        return new ArrayList<>(Arrays.asList(
+                tiles.get(entranceY).get(entranceX),
+                tiles.get(exitY).get(exitX)
+        ));
     }
 }

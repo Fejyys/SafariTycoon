@@ -1,12 +1,16 @@
 package me.pixelbetyarok.entities.animal;
 
+import me.pixelbetyarok.world.Point;
+
 public class Gepard extends Carnivore {
     // region fields
     // TODO: Add fields
     // endregion
 
     // region Constructor
-    // TODO: Add constructor
+    public Gepard(Point position) {
+        super(position);
+    }
     // endregion
 
     // region functions
@@ -22,7 +26,9 @@ public class Gepard extends Carnivore {
     @Override
     public void sell() {
         // TODO: implement sell
-    }    
+    }
+
+
     // endregion
 
     // region Getters and Setters
