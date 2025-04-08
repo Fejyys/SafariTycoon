@@ -93,7 +93,9 @@ public class Pixelbetyarok extends GameApplication {
 
     @Override
     protected void onUpdate(double tpf) {
-        if(mapGridPane == null || minimapGridPane == null) return;
+        if(mapGridPane != null && minimapGridPane != null)
+        {
+
 
         int dx = 0, dy = 0;
         boolean up = keysPressed.contains(KeyCode.UP) || keysPressed.contains(KeyCode.W);
@@ -146,6 +148,8 @@ public class Pixelbetyarok extends GameApplication {
 
         minimapView.setTranslateX(minimapViewX);
         minimapView.setTranslateY(minimapViewY);
+        Engine.getInstance().onUpdate(tpf);
+        }
     }
 
     public static void main(String[] args) {
