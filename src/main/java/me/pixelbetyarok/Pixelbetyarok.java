@@ -32,7 +32,11 @@ public class Pixelbetyarok extends GameApplication {
     private final HashSet<KeyCode> keysPressed = new HashSet<>();
     private GridPane mapGridPane;
     private GridPane minimapGridPane;
-    private GridPane minimapView;
+    private GridPane minimapViewLeft;
+    private GridPane minimapViewRight;
+    private GridPane minimapViewTop;
+    private GridPane minimapViewBottom;
+
 
     public static Pixelbetyarok getInstance() {
         return instance;
@@ -71,7 +75,10 @@ public class Pixelbetyarok extends GameApplication {
             Node gameUI = loader.load();
             mapGridPane = (GridPane) gameUI.lookup("#mapGridPane");
             minimapGridPane = (GridPane) gameUI.lookup("#minimapGridPane");
-            minimapView = (GridPane) gameUI.lookup("#minimapView");
+            minimapViewLeft = (GridPane) gameUI.lookup("#minimapViewLeft");
+            minimapViewRight = (GridPane) gameUI.lookup("#minimapViewRight");
+            minimapViewTop = (GridPane) gameUI.lookup("#minimapViewTop");
+            minimapViewBottom = (GridPane) gameUI.lookup("#minimapViewBottom");
             gameUI.setViewOrder(10);
             FXGL.getGameScene().getContentRoot().getChildren().add(gameUI); //TODO: separate ui and map
             // Engine.getInstance().addHerbivore(spawn("elephant", 10, 10));
@@ -129,9 +136,6 @@ public class Pixelbetyarok extends GameApplication {
         minimapGridPane.applyCss();
         minimapGridPane.requestLayout();
 
-        minimapView.applyCss();
-        minimapView.requestLayout();
-
         if(mapGridPane.getLayoutBounds().getWidth() < 1 || mapGridPane.getLayoutBounds().getHeight() < 1) return;
         int mapGridPaneWidth = Engine.getInstance().getMap().getTiles().getFirst().size() * Tile.SIZE;
         int mapGridPaneHeight = Engine.getInstance().getMap().getTiles().size() * Tile.SIZE;
@@ -148,22 +152,40 @@ public class Pixelbetyarok extends GameApplication {
         mapGridPane.setTranslateX(-mapViewportOffset.getX());
         mapGridPane.setTranslateY(-mapViewportOffset.getY());
 
-        int minimapViewX = (int) (mapViewportOffset.getX()/5);
-        if (mapViewportOffset.getX() <= 0){
-            minimapViewX = 0;
-        } else if (mapViewportOffset.getX()/5 + 220 > Engine.MINIMAP_WIDTH) {
-            minimapViewX = Engine.MINIMAP_WIDTH - 220;
-        }
 
-        int minimapViewY = (int) (mapViewportOffset.getY()/5);
-        if (mapViewportOffset.getY() <= 0){
-            minimapViewY = 0;
-        } else if (mapViewportOffset.getY()/5 + 125 > Engine.MINIMAP_HEIGHT) {
-            minimapViewY = Engine.MINIMAP_HEIGHT - 127;
-        }
+            minimapViewLeft.setTranslateX(mapViewportOffset.getX()/5.9 + 4);
+            minimapViewLeft.setTranslateY(mapViewportOffset.getY()/5.9);
 
-        minimapView.setTranslateX(minimapViewX);
-        minimapView.setTranslateY(minimapViewY);
+            minimapViewBottom.setTranslateY(mapViewportOffset.getY()/5.9 + 125);
+
+            minimapViewRight.setTranslateX(mapViewportOffset.getX()/5.9 + 224);
+            minimapViewRight.setTranslateY(mapViewportOffset.getY()/5.9);
+
+            minimapViewTop.setTranslateY(mapViewportOffset.getY()/5.9);
+
+            if (mapViewportOffset.getX() < 0){
+                minimapViewLeft.setOpacity(0);
+                GameMenuController.instance.topLine.setEndX(220 + mapViewportOffset.getX()/5.9);
+                GameMenuController.instance.bottomLine.setEndX(220 + mapViewportOffset.getX()/5.9);
+            } else {
+                minimapViewLeft.setOpacity(1);
+                minimapViewBottom.setTranslateX(mapViewportOffset.getX()/5.9 + 4);
+                minimapViewTop.setTranslateX(mapViewportOffset.getX()/5.9 + 4);
+                GameMenuController.instance.topLine.setEndX(220);
+                GameMenuController.instance.bottomLine.setEndX(220);
+            }
+
+            if (mapViewportOffset.getY() > 425){
+                minimapViewBottom.setOpacity(0);
+                GameMenuController.instance.rightLine.setEndY(196 - mapViewportOffset.getY()/5.9);
+                GameMenuController.instance.leftLine.setEndY(196 - mapViewportOffset.getY()/5.9);
+            } else {
+                minimapViewBottom.setOpacity(1);
+                GameMenuController.instance.rightLine.setEndY(125);
+                GameMenuController.instance.leftLine.setEndY(125);
+            }
+
+
         Engine.getInstance().onUpdate(tpf);
         }
     }
