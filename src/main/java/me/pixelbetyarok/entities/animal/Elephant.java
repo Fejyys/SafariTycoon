@@ -14,10 +14,6 @@ public class Elephant extends Herbivore {
     // endregion
 
     // region functions
-    @Override
-    public void update(double tpf) {
-
-    }
     // endregion
     
     // region Purchasable

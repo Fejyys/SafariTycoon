@@ -23,10 +23,6 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     // endregion
 
     // region functions
-    public void move() {
-        // TODO: Implement move
-    }
-
     public void rest() {
         // TODO: Implement rest
     }

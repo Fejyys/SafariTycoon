@@ -15,10 +15,6 @@ public class Lion extends Carnivore {
     // endregion
 
     // region functions
-    @Override
-    public void update(double tpf) {
-
-    }
     // endregion
     
     // region Purchasable

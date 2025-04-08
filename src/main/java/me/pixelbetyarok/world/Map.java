@@ -6,8 +6,7 @@ public class Map {
 
     // region fields
     private ArrayList<ArrayList<Tile>> tiles;
-    private Tile entrance;
-    private Tile exit;
+    private Tile entrance, exit;
     // endregion
 
     // region constructor

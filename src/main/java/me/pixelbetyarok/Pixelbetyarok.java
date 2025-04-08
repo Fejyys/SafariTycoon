@@ -19,8 +19,7 @@ import me.pixelbetyarok.ui.GameMenuController;
 import java.io.IOException;
 import java.util.HashSet;
 
-import static com.almasb.fxgl.dsl.FXGLForKtKt.getInput;
-import static com.almasb.fxgl.dsl.FXGLForKtKt.getGameWorld;
+import static com.almasb.fxgl.dsl.FXGLForKtKt.*;
 
 public class Pixelbetyarok extends GameApplication {
 
@@ -62,7 +61,9 @@ public class Pixelbetyarok extends GameApplication {
             mapGridPane = (GridPane) gameUI.lookup("#mapGridPane");
             minimapGridPane = (GridPane) gameUI.lookup("#minimapGridPane");
             minimapView = (GridPane) gameUI.lookup("#minimapView");
-            FXGL.getGameScene().addUINode(gameUI);
+            gameUI.setViewOrder(10);
+            FXGL.getGameScene().getContentRoot().getChildren().add(gameUI); //TODO: separate ui and map
+            Engine.getInstance().addHerbivore(spawn("elephant", 10, 10));
 
             GameMenuController.instance.updateMoneyDisplay();
         }
