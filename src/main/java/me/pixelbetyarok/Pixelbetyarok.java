@@ -74,7 +74,7 @@ public class Pixelbetyarok extends GameApplication {
             minimapView = (GridPane) gameUI.lookup("#minimapView");
             gameUI.setViewOrder(10);
             FXGL.getGameScene().getContentRoot().getChildren().add(gameUI); //TODO: separate ui and map
-            Engine.getInstance().addHerbivore(spawn("elephant", 10, 10));
+            // Engine.getInstance().addHerbivore(spawn("elephant", 10, 10));
 
             GameMenuController.instance.updateMoneyDisplay();
         }
@@ -109,7 +109,9 @@ public class Pixelbetyarok extends GameApplication {
 
     @Override
     protected void onUpdate(double tpf) {
-        if(mapGridPane == null || minimapGridPane == null) return;
+        if(mapGridPane != null && minimapGridPane != null)
+        {
+
 
         int dx = 0, dy = 0;
         boolean up = keysPressed.contains(KeyCode.UP) || keysPressed.contains(KeyCode.W);
@@ -162,6 +164,8 @@ public class Pixelbetyarok extends GameApplication {
 
         minimapView.setTranslateX(minimapViewX);
         minimapView.setTranslateY(minimapViewY);
+        Engine.getInstance().onUpdate(tpf);
+        }
     }
 
     public static void main(String[] args) {

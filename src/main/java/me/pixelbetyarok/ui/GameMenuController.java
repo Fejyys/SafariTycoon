@@ -2,6 +2,7 @@ package me.pixelbetyarok.ui;
 
 import com.almasb.fxgl.dsl.FXGL;
 import com.almasb.fxgl.ui.UIController;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
@@ -11,15 +12,19 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import me.pixelbetyarok.core.Engine;
+import me.pixelbetyarok.core.GameSpeed;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Tile;
+
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.GregorianCalendar;
 
 public class GameMenuController implements UIController
 {
     public static GameMenuController instance;
-
-
+    @FXML
+    private Label timeLabel;
     public GameMenuController() {
         instance = this;
     }
@@ -34,9 +39,9 @@ public class GameMenuController implements UIController
     @FXML
     private Label moneyLabel;
 
-
+    private final SimpleDateFormat timeLabelFormat = new SimpleDateFormat("yyyy-MM-dd HH:00");
     ArrayList<Button> bottomGameButtons = new ArrayList<>(); // For the single buttons at the bottom of the screen
-    ArrayList<MenuItem> bottomMenuItems = new ArrayList<>(); // For the buttons inside of the menubuttons
+    ArrayList<MenuItem> bottomMenuItems = new ArrayList<>(); // For the buttons inside the menu buttons
     @FXML
     private Button roadButton;
     @FXML
@@ -51,6 +56,8 @@ public class GameMenuController implements UIController
     private Button removeButton;
     private Button  selectedButton;
     private CursorOption cursorBehaviour = CursorOption.NONE;
+
+
 
     // TODO: Fill out FXML IDs, link buttons to their functions and create empty methods for their actions.
     public void initialize()
@@ -186,6 +193,11 @@ public class GameMenuController implements UIController
 
 
     }
+    public void updateTime(GregorianCalendar newCalendar) {
+
+        timeLabel.setText(timeLabelFormat.format(newCalendar.getTime()));
+    }
+
     public void updateMoneyDisplay() {
         int money = Engine.getInstance().getMoney().getMoney();
         moneyLabel.setText(String.format("%,d $", money));
@@ -193,5 +205,12 @@ public class GameMenuController implements UIController
 
     @Override
     public void init() {
+    }
+    @FXML
+    public void changeSpeed(ActionEvent actionEvent)
+    {
+
+        Button clickedButton = (Button) actionEvent.getSource();
+        Engine.getInstance().setSpeed(GameSpeed.fromString(clickedButton.getUserData().toString()));
     }
 }
