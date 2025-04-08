@@ -14,4 +14,23 @@ public enum GameSpeed {
             case WEEK -> 4.0;
         };
     }
+
+    public double getTimeModifier() {
+        return switch (this) {
+            case PAUSE -> 0;
+            case HOUR -> 0.25;
+            case DAY -> 6;
+            case WEEK -> 42;
+        };
+    }
+    public static GameSpeed fromString(String speed)
+    {
+        return switch (speed) {
+            case "PAUSE" -> PAUSE;
+            case "HOUR" -> HOUR;
+            case "DAY" -> DAY;
+            case "WEEK" -> WEEK;
+            default -> null;
+        };
+    }
 }
