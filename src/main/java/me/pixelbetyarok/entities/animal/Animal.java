@@ -12,7 +12,6 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     private int hunger;
     private int thirst;
     private Group group;
-    private Point location;
 
     // endregion
 
@@ -23,10 +22,6 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     // endregion
 
     // region functions
-    public void move() {
-        // TODO: Implement move
-    }
-
     public void rest() {
         // TODO: Implement rest
     }

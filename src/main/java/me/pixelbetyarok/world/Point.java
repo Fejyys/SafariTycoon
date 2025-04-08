@@ -30,4 +30,10 @@ public class Point {
         this.y = y;
     }
     // endregion
+
+
+    @Override
+    public String toString() {
+        return "Point{" +  "x=" + x + ", y=" + y + "}";
+    }
 }

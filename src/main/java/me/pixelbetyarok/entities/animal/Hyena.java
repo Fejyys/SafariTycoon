@@ -28,10 +28,6 @@ public class Hyena extends Carnivore {
         // TODO: implement sell
     }
 
-    @Override
-    public void update(double tpf) {
-
-    }
     // endregion
 
     // region Getters and Setters

@@ -1,32 +1,26 @@
 package me.pixelbetyarok.entities;
 
+import com.almasb.fxgl.core.collection.grid.NeighborDirection;
 import com.almasb.fxgl.entity.Entity;
+import com.almasb.fxgl.pathfinding.CellState;
+import com.almasb.fxgl.pathfinding.astar.AStarCell;
+import com.almasb.fxgl.pathfinding.astar.AStarGrid;
+import com.almasb.fxgl.pathfinding.astar.AStarPathfinder;
 import me.pixelbetyarok.core.Engine;
-import me.pixelbetyarok.world.Map;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.PriorityQueue;
-import java.util.Collections;
+import java.util.List;
 
 public abstract class EntityLogic {
     // region fields
-    private static final ArrayList<Point> DIRECTION = new ArrayList<>(Arrays.asList(
-            new Point(0, -1),
-            new Point(1, 0),
-            new Point(0, 1),
-            new Point(-1, 0)
-    ));
     protected Point position;
-    private ArrayList<Point> path;
-    private Point target;
+    protected ArrayList<Point> pathToTarget;
+    protected Point target;
 
-    private double baseSpeed;
+    protected double baseSpeed;
     protected Entity entity;
     // endregion
 
@@ -35,126 +29,101 @@ public abstract class EntityLogic {
 
     public EntityLogic(Point position) {
         this.position = position;
-        this.path = new ArrayList<>();
+        this.pathToTarget = new ArrayList<>();
         this.target = null;
     }
     // endregion
 
     // region functions
-    public abstract void update(double tpf);
+    public void update(double tpf) {
+        move(tpf);
+    }
 
     public void bindEntity(Entity entity) {
         this.entity = entity;
     }
 
-    private ArrayList<Point> findPath(Point target) {
-        Map map = Engine.getInstance().getMap();
-        int width = map.getTiles().size();
-        int height = map.getTiles().getFirst().size();
+    public void setTarget(Point target) {
+        this.target = target;
+        if (target != null)
+            pathToTarget = findPathTo(target);
+    }
 
-        HashSet<Point> closed = new HashSet<>();
-        PriorityQueue<Node> open = new PriorityQueue<>();
+    protected ArrayList<Point> findPathTo(Point target) {
+        ArrayList<ArrayList<Tile>> tiles = Engine.getInstance().getMap().getTiles();
+        int width = tiles.getFirst().size();
+        int height = tiles.size();
 
-        HashMap<Point, Point> cameFrom = new HashMap<>();
-
-        Point start = position;
-        Node startNode = new Node(start, 0, heuristic(start, target));
-        open.add(startNode);
-
-        while (!open.isEmpty()) {
-            Node current = open.poll();
-
-            if (current.point.equals(target)) { return reconstructPath(cameFrom, current.point); }
-
-            closed.add(current.point);
-
-            for (Point neighbor : getNeighbors(current.point, width, height)) {
-                if (closed.contains(neighbor)) { continue; }
-
-                if (map.getTiles().get(neighbor.getX()).get(neighbor.getY()).getNature() == Nature.WATER) { continue; }
-
-                double dg = current.gCost + 1;
-                Node neighborNode = new Node(neighbor, dg, heuristic(neighbor, target));
-
-                if (!containsBetterNode(open, neighborNode)) {
-                    cameFrom.put(neighbor, current.point);
-                    open.add(neighborNode);
-                }
+        AStarGrid grid = new AStarGrid(width, height);
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                Tile tile = tiles.get(y).get(x);
+                if (tile.getNature() == Nature.WATER)
+                    grid.set(x, y, new AStarCell(x, y, CellState.NOT_WALKABLE));
             }
         }
-        return new ArrayList<>();
-    }
+        AStarPathfinder<AStarCell> pathfinder = new AStarPathfinder<>(grid);
 
-    private double heuristic(Point a, Point b) {
-        return Math.abs(a.getX() - b.getX()) + Math.abs(a.getY() - b.getY());
-    }
-
-    private boolean containsBetterNode(PriorityQueue<Node> open, Node node) {
-        for (Node n : open) {
-            if (n.point.equals(node.point) && n.fCost <= node.fCost) return true;
-        }
-        return false;
-    }
-
-    private ArrayList<Point> getNeighbors(Point p, int width, int height) {
-        ArrayList<Point> neighbors = new ArrayList<>();
-
-        for (Point d : DIRECTION) {
-            int nx = p.getX() + d.getX();
-            int ny = p.getY() + d.getY();
-            if (nx >= 0 && ny >= 0 && nx < width && ny < height) {
-                neighbors.add(new Point(nx, ny));
-            }
-        }
-        return neighbors;
-    }
-
-    private ArrayList<Point> reconstructPath(HashMap<Point, Point> cameFrom, Point current) {
+        List<AStarCell> result = pathfinder.findPath(
+                position.getX() / Tile.SIZE,
+                position.getY() / Tile.SIZE,
+                target.getX(),
+                target.getY(),
+                NeighborDirection.EIGHT_DIRECTIONS
+        );
         ArrayList<Point> path = new ArrayList<>();
-        while (cameFrom.containsKey(current)) {
-            path.add(current);
-            current = cameFrom.get(current);
+        for (AStarCell cell : result) {
+            path.add(new Point(cell.getX(), cell.getY()));
         }
-        Collections.reverse(path);
+
         return path;
     }
 
-    private static class Node {
-        Point point;
-        double gCost;
-        double hCost;
-        double fCost;
+    protected void move(double tpf) {
+        Point next = pathToTarget.getFirst();
+        Point currentTile = getTilePosition();
 
-        Node(Point point, double gCost, double hCost) {
-            this.point = point;
-            this.gCost = gCost;
-            this.hCost = hCost;
-            this.fCost = gCost + hCost;
-        }
-    }
-
-    public void setTarget(Point target) {
-        this.target = target;
-        this.path = findPath(target);
-    }
-
-    public void updateMovement() {
-        if (path == null || path.isEmpty()) { return; }
-
-        double dx = target.getX() - position.getX();
-        double dy = target.getY() - position.getY();
+        double dx = next.getX() - currentTile.getX();
+        double dy = next.getY() - currentTile.getY();
         double distance = Math.sqrt(dx * dx + dy * dy);
+
+        boolean isDiagonal = dx != 0 && dy != 0;
+        double diagonalFactor = isDiagonal ? 1 / Math.sqrt(2) : 1.0;
+
         if (distance < 0.1) {
-            position.setX(target.getX());
-            position.setY(target.getY());
-            return;
+            pathToTarget.removeFirst();
+
+            if (pathToTarget.isEmpty()) {
+                position.setX(next.getX() * Tile.SIZE);
+                position.setY(next.getY() * Tile.SIZE);
+                return;
+            }
+
+            next = pathToTarget.getFirst();
+            dx = next.getX() - currentTile.getX();
+            dy = next.getY() - currentTile.getY();
+            distance = Math.sqrt(dx * dx + dy * dy);
         }
 
-        double effectiveSpeed = baseSpeed *
-                Engine.getInstance().getMap().getTiles().get(position.getX() / Tile.SIZE).get(position.getY() / Tile.SIZE).getMovementSpeed() *
+        double px = position.getX();
+        double py = position.getY();
+
+        double moveX = (dx / distance) * baseSpeed * diagonalFactor *
+                Engine.getInstance().getMap().getTiles().get(currentTile.getY()).get(currentTile.getX()).getMovementSpeed() *
                 Engine.getInstance().getGameSpeed().getModifier();
-        position.setX((int) (position.getX() + (dx / distance) * effectiveSpeed));
-        position.setY((int) (position.getY() + (dy / distance) * effectiveSpeed));
+
+        double moveY = (dy / distance) * baseSpeed * diagonalFactor *
+                Engine.getInstance().getMap().getTiles().get(currentTile.getY()).get(currentTile.getX()).getMovementSpeed() *
+                Engine.getInstance().getGameSpeed().getModifier();
+
+        position.setX((int) (px + moveX));
+        position.setY((int) (py + moveY));
+        this.entity.setX(position.getX());
+        this.entity.setY(position.getY());
+    }
+
+    public Point getTilePosition() {
+        return new Point(this.position.getX() / Tile.SIZE, this.position.getY() / Tile.SIZE);
     }
     // endregion
 }

@@ -1,8 +1,12 @@
 package me.pixelbetyarok.core;
 
+import com.almasb.fxgl.entity.Entity;
+import me.pixelbetyarok.entities.factory.GameEntityComponent;
 import me.pixelbetyarok.world.Map;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Tile;
+
+import java.util.ArrayList;
 
 public class Engine { // TODO: rename?
 
@@ -18,8 +22,8 @@ public class Engine { // TODO: rename?
     private int entranceFee; // TODO: implement entrance fee
     private int time;
     private int visitors;
-    private int herbivoresCount;
-    private int carnivoresCount;
+    private ArrayList<Entity> herbivores;
+    private ArrayList<Entity> carnivores;
     private Integer timeWin;
     private GameSpeed speed;
     private Map map;
@@ -41,7 +45,8 @@ public class Engine { // TODO: rename?
         map = MapGenerator.generateMap(seed, MAP_WIDTH, MAP_HEIGHT);
         this.DIFFICULTY = null;
         money = new Money(9876);
-        // TODO: implement constructor
+        herbivores = new ArrayList<>();
+        carnivores = new ArrayList<>();
     }
 
     private static Engine instance;
@@ -58,8 +63,12 @@ public class Engine { // TODO: rename?
         Engine.instance = instance;
     }
 
-    public void buyLand(Tile tile, Nature nature)
-    {
+    public void update(double tpf) {
+        for(Entity herbivore : herbivores) herbivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
+        for(Entity carnivore : carnivores) carnivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
+    }
+
+    public void buyLand(Tile tile, Nature nature) {
         if(tile.getNature() != nature) {
             switch (nature) {
                 case Nature.GRASS -> {
@@ -114,6 +123,26 @@ public class Engine { // TODO: rename?
 
     // region Getters and Setters
 
+    public ArrayList<Entity> getHerbivores() { return herbivores; }
+
+    public ArrayList<Entity> getCarnivores() { return carnivores; }
+
+    public void addHerbivore(Entity herbivore) {
+        herbivores.add(herbivore);
+    }
+
+    public boolean removeHerbivore(Entity herbivore) {
+        return herbivores.remove(herbivore);
+    }
+
+    public void addCarnivore(Entity carnivore) {
+        carnivores.add(carnivore);
+    }
+
+    public boolean removeCarnivore(Entity carnivore) {
+        return carnivores.remove(carnivore);
+    }
+
     public String getGameName() {
         return gameName;
     }
@@ -137,30 +166,6 @@ public class Engine { // TODO: rename?
 
     public void removeVisitor() {
         this.visitors--;
-    }
-
-    public int getHerbivoresCount() {
-        return herbivoresCount;
-    }
-
-    public void addHerbivore() {
-        this.herbivoresCount++;
-    }
-
-    public void removeHerbivore() {
-        this.herbivoresCount--;
-    }
-
-    public int getCarnivoresCount() {
-        return carnivoresCount;
-    }
-
-    public void addCarnivore() {
-        this.carnivoresCount++;
-    }
-
-    public void removeCarnivore() {
-        this.carnivoresCount--;
     }
 
     public void setSpeed(GameSpeed speed) {

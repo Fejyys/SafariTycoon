@@ -106,5 +106,13 @@ public class Tile implements Purchasable {
     public double getHeight() { return height; }
 
     public void setUnmodifiable() { this.modifiable = false; }
+
+    public int getPosX() {
+        return posX;
+    }
+
+    public int getPosY() {
+        return posY;
+    }
     // endregion
 }
