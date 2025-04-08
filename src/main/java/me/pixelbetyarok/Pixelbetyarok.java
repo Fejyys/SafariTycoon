@@ -23,17 +23,28 @@ import static com.almasb.fxgl.dsl.FXGLForKtKt.*;
 
 public class Pixelbetyarok extends GameApplication {
 
+    private static Pixelbetyarok instance;
+
     private static final int MAP_PADDING = 200;
     private static final int MAP_MOVEMENT_SPEED = 20;
 
-    private Point mapViewportOffset = new Point(0, 0);
+    private final Point mapViewportOffset = new Point(0, 0);
     private final HashSet<KeyCode> keysPressed = new HashSet<>();
     private GridPane mapGridPane;
     private GridPane minimapGridPane;
     private GridPane minimapView;
 
+    public static Pixelbetyarok getInstance() {
+        return instance;
+    }
+
+    public Point getMapViewportOffset() {
+        return mapViewportOffset;
+    }
+
     @Override
     protected void initSettings(GameSettings gameSettings) {
+        instance = this;
         gameSettings.setTitle("Szafari");
         gameSettings.setWidth(Engine.WIDTH);
         gameSettings.setHeight(Engine.HEIGHT);
