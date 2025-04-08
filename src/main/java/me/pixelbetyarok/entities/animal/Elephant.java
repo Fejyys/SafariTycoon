@@ -4,12 +4,12 @@ import me.pixelbetyarok.world.Point;
 
 public class Elephant extends Herbivore {
     // region fields
-    // TODO: Add fields
     // endregion
 
     // region Constructor
     public Elephant(Point position) {
         super(position);
+        baseSpeed = 10.0;
     }
     // endregion
 

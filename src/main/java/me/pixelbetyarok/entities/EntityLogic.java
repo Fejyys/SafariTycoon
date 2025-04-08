@@ -1,5 +1,6 @@
 package me.pixelbetyarok.entities;
 
+import com.almasb.fxgl.core.collection.grid.NeighborDirection;
 import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.pathfinding.CellState;
 import com.almasb.fxgl.pathfinding.astar.AStarCell;
@@ -16,8 +17,8 @@ import java.util.List;
 public abstract class EntityLogic {
     // region fields
     protected Point position;
-    private ArrayList<Point> pathToTarget;
-    private Point target;
+    protected ArrayList<Point> pathToTarget;
+    protected Point target;
 
     protected double baseSpeed;
     protected Entity entity;
@@ -48,7 +49,7 @@ public abstract class EntityLogic {
             pathToTarget = findPathTo(target);
     }
 
-    private ArrayList<Point> findPathTo(Point target) {
+    protected ArrayList<Point> findPathTo(Point target) {
         ArrayList<ArrayList<Tile>> tiles = Engine.getInstance().getMap().getTiles();
         int width = tiles.getFirst().size();
         int height = tiles.size();
@@ -63,8 +64,13 @@ public abstract class EntityLogic {
         }
         AStarPathfinder<AStarCell> pathfinder = new AStarPathfinder<>(grid);
 
-        List<AStarCell> result = pathfinder.findPath(position.getX() / Tile.SIZE, position.getY() / Tile.SIZE, target.getX(), target.getY());
-
+        List<AStarCell> result = pathfinder.findPath(
+                position.getX() / Tile.SIZE,
+                position.getY() / Tile.SIZE,
+                target.getX(),
+                target.getY(),
+                NeighborDirection.EIGHT_DIRECTIONS
+        );
         ArrayList<Point> path = new ArrayList<>();
         for (AStarCell cell : result) {
             path.add(new Point(cell.getX(), cell.getY()));
@@ -73,23 +79,52 @@ public abstract class EntityLogic {
         return path;
     }
 
-    public void move(double tpf) {
-
-        Point tilePosition = getTilePosition();
-        double dx = target.getX() - tilePosition.getX();
-        double dy = target.getY() - tilePosition.getY();
-        double distance = Math.sqrt(dx * dx + dy * dy);
-        if (distance < 0.1) {
-            position.setX(target.getX());
-            position.setY(target.getY());
+    protected void move(double tpf) {
+        System.err.println("i'm trying to move :DD");
+        if (pathToTarget == null || pathToTarget.isEmpty()) {
+            System.err.println("I failed :(");
             return;
         }
+        System.err.println("yay i have a target");
 
-        double effectiveSpeed = baseSpeed *
-                Engine.getInstance().getMap().getTiles().get(tilePosition.getY()).get(tilePosition.getX()).getMovementSpeed() *
+        Point next = pathToTarget.getFirst();
+        Point currentTile = getTilePosition();
+
+        double dx = next.getX() - currentTile.getX();
+        double dy = next.getY() - currentTile.getY();
+        double distance = Math.sqrt(dx * dx + dy * dy);
+
+        boolean isDiagonal = dx != 0 && dy != 0;
+        double diagonalFactor = isDiagonal ? 1 / Math.sqrt(2) : 1.0;
+
+        if (distance < 0.1) {
+            pathToTarget.removeFirst();
+
+            if (pathToTarget.isEmpty()) {
+                position.setX(next.getX() * Tile.SIZE);
+                position.setY(next.getY() * Tile.SIZE);
+                return;
+            }
+
+            next = pathToTarget.getFirst();
+            dx = next.getX() - currentTile.getX();
+            dy = next.getY() - currentTile.getY();
+            distance = Math.sqrt(dx * dx + dy * dy);
+        }
+
+        double px = position.getX();
+        double py = position.getY();
+
+        double moveX = (dx / distance) * baseSpeed * diagonalFactor *
+                Engine.getInstance().getMap().getTiles().get(currentTile.getY()).get(currentTile.getX()).getMovementSpeed() *
                 Engine.getInstance().getGameSpeed().getModifier();
-        position.setX((int) (position.getX() + (dx / distance) * effectiveSpeed));
-        position.setY((int) (position.getY() + (dy / distance) * effectiveSpeed));
+
+        double moveY = (dy / distance) * baseSpeed * diagonalFactor *
+                Engine.getInstance().getMap().getTiles().get(currentTile.getY()).get(currentTile.getX()).getMovementSpeed() *
+                Engine.getInstance().getGameSpeed().getModifier();
+
+        position.setX((int) (px + moveX));
+        position.setY((int) (py + moveY));
         this.entity.setX(position.getX());
         this.entity.setY(position.getY());
     }
