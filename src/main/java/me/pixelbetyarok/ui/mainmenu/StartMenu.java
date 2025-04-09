@@ -9,12 +9,14 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import me.pixelbetyarok.core.Difficulty;
 import me.pixelbetyarok.ui.ParkMainMenu;
 
 public class StartMenu extends Pane{
-    TextField saveName;
-    Label nameError;
-    ParkMainMenu root;
+    private final ComboBox<String> difficulties = new ComboBox<>();
+    private TextField saveName;
+    private Label nameError;
+    private ParkMainMenu root;
     public StartMenu(ParkMainMenu root)
     {
         super();
@@ -37,9 +39,8 @@ public class StartMenu extends Pane{
 
         final Label difficultyLabel = new Label("Choose a difficulty:");
         difficultyLabel.setFont(Font.font(32));
-        final ComboBox<String> difficulties = new ComboBox<>();
-        difficulties.getItems().addAll("Easy","Medium","Hard");
-        difficulties.setValue("Easy");
+        difficulties.getItems().addAll("EASY","MEDIUM","HARD");
+        difficulties.setValue("EASY");
         difficulties.setPrefSize(550,55);
         difficulties.setMaxWidth(550);
 
@@ -74,7 +75,7 @@ public class StartMenu extends Pane{
             saveName.setText("");
             root.showMainMenu();
             nameError.setVisible(false);
-            root.startNewGame(gameName);
+            root.startNewGame(gameName, Difficulty.fromString(difficulties.getValue()));
         }
     }
 }
