@@ -32,7 +32,7 @@ public class Engine { // TODO: rename?
     private Integer timeWin;
     private GameSpeed speed;
     private Map map;
-    private final Difficulty DIFFICULTY;
+    private Difficulty DIFFICULTY;
     private Money money;
     private long seed;
 
@@ -56,8 +56,9 @@ public class Engine { // TODO: rename?
     }
 
     private static Engine instance;
-    public static void createInstance(String gameName, long seed) {
+    public static void createInstance(String gameName,Difficulty difficulty, long seed) {
         instance = new Engine(seed);
+        instance.DIFFICULTY = difficulty;
         instance.gameName = gameName;
     }
     public static Engine getInstance() {
@@ -174,6 +175,10 @@ public class Engine { // TODO: rename?
         this.visitors--;
     }
 
+    public Difficulty getDifficulty()
+    {
+        return DIFFICULTY;
+    }
     public void setSpeed(GameSpeed speed) {
         this.speed = speed;
     }
@@ -191,8 +196,6 @@ public class Engine { // TODO: rename?
     public void onUpdate(double tpf)
     {
         if(speed == GameSpeed.PAUSE) return;
-        for(Entity herbivore : herbivores) herbivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
-        for(Entity carnivore : carnivores) carnivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
         double newTime = time + tpf*speed.getTimeModifier();
         Date oldDate = new Date((long) (time * 24 * 60 * 60 * 1000));
         Date newDate = new Date((long) (newTime * 24 * 60 * 60 * 1000));
@@ -200,18 +203,36 @@ public class Engine { // TODO: rename?
         oldCalendar.setTime(oldDate);
         GregorianCalendar newCalendar = new GregorianCalendar();
         newCalendar.setTime(newDate);
+        if(oldCalendar.get(Calendar.DAY_OF_YEAR) != newCalendar.get(Calendar.DAY_OF_YEAR))
+        {
+            ArrayList<Entity> deadHerbivores = new ArrayList<>();
+            ArrayList<Entity> deadCarnivores = new ArrayList<>();
+            for(Entity herbivore : herbivores) if(!herbivore.getComponent(GameEntityComponent.class).getLogic().handleNeeds()) deadHerbivores.add(herbivore);
+            for(Entity carnivore : carnivores) if(!carnivore.getComponent(GameEntityComponent.class).getLogic().handleNeeds()) deadCarnivores.add(carnivore);
+
+            for(Entity herbivore : deadHerbivores) {
+                herbivores.remove(herbivore);
+                herbivore.removeFromWorld();
+            }
+            for(Entity carnivore : deadCarnivores) {
+                carnivores.remove(carnivore);
+                carnivore.removeFromWorld();
+            }
+        }
         if(oldCalendar.get(Calendar.MONTH) != newCalendar.get(Calendar.MONTH))
         {
             //TODO: Handle wages
             //TODO: Randomize chance of poacher spawning and handle its spawn here.
         }
-        if(oldCalendar.get(Calendar.MONTH) < newCalendar.get(Calendar.MONTH))
+        if(oldCalendar.get(Calendar.YEAR) != newCalendar.get(Calendar.YEAR))
         {
-            //TODO: Handle aging of animals, for simplicity, they all age in this case;
+            //TODO: Handle aging of animals, for simplicity, they all age at once
         }
+        for(Entity herbivore : herbivores) herbivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
+        for(Entity carnivore : carnivores) carnivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
         time = newTime;
 
-        // TODO: Handle animal needs, entity movements, tourists spawning,
+        // TODO: Handle animal needs, entity movements, tourists spawning.
         GameMenuController.instance.updateTime(newCalendar);
     }
     // endregion

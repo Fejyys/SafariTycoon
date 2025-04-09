@@ -2,6 +2,7 @@ package me.pixelbetyarok.ui;
 import com.almasb.fxgl.app.scene.FXGLMenu;
 import com.almasb.fxgl.app.scene.MenuType;
 import javafx.scene.layout.*;
+import me.pixelbetyarok.core.Difficulty;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.ui.mainmenu.LoadMenu;
 import me.pixelbetyarok.ui.mainmenu.MainMenu;
@@ -55,9 +56,9 @@ public class ParkMainMenu extends FXGLMenu {
         hide();
         e.setVisible(true);
     }
-    public void startNewGame(String gameName)
+    public void startNewGame(String gameName, Difficulty difficulty)
     {
-        Engine.createInstance(gameName, (new Random()).nextLong());
+        Engine.createInstance(gameName,difficulty, (new Random()).nextLong());
         fireNewGame();
     }
     public void loadGame(Engine engine) {
