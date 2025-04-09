@@ -31,11 +31,11 @@ public class GameMenuController implements UIController
     @FXML
     private Button menubutton;
     @FXML
-    public GridPane mapGridPane;
+    private GridPane mapGridPane;
     @FXML
-    public GridPane minimapGridPane;
+    private GridPane minimapGridPane;
     @FXML
-    public GridPane minimapView;
+    private GridPane minimapView;
     @FXML
     private Label moneyLabel;
 

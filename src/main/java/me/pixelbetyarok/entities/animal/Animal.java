@@ -1,27 +1,38 @@
 package me.pixelbetyarok.entities.animal;
 
 
+import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.entities.EntityLogic;
 import me.pixelbetyarok.interfaces.Purchasable;
 import me.pixelbetyarok.world.Point;
 
 public abstract class Animal extends EntityLogic implements Purchasable {
     // region fields
-    private int age;
-    private int maxAge;
-    private int hunger;
-    private int thirst;
-    private Group group;
+    protected int age;
+    protected static int maxAge;
+    protected double hunger;
+    protected double thirst;
+    protected Group group;
 
     // endregion
 
     // region Constructor
-    public Animal(Point position) {
+    public Animal(Point position)
+    {
         super(position);
+        hunger = 200;
+        thirst = 200;
     }
     // endregion
 
     // region functions
+    @Override
+    public boolean handleNeeds()
+    {
+        thirst-= Engine.getInstance().getDifficulty().getModifier();
+        hunger-=Engine.getInstance().getDifficulty().getModifier();
+        return !(thirst <= 0) && !(hunger <= 0);
+    }
     public void rest() {
         // TODO: Implement rest
     }
