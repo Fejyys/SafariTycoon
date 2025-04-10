@@ -7,11 +7,7 @@ import me.pixelbetyarok.world.Map;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Tile;
 
-import java.util.Calendar;
-import java.util.Date;
-import java.util.GregorianCalendar;
-
-import java.util.ArrayList;
+import java.util.*;
 
 public class Engine { // TODO: rename?
 
@@ -203,21 +199,17 @@ public class Engine { // TODO: rename?
         oldCalendar.setTime(oldDate);
         GregorianCalendar newCalendar = new GregorianCalendar();
         newCalendar.setTime(newDate);
+
+        HashSet<Entity> deadHerbivores = new HashSet<>();
+        HashSet<Entity> deadCarnivores = new HashSet<>();
+
+
         if(oldCalendar.get(Calendar.DAY_OF_YEAR) != newCalendar.get(Calendar.DAY_OF_YEAR))
         {
-            ArrayList<Entity> deadHerbivores = new ArrayList<>();
-            ArrayList<Entity> deadCarnivores = new ArrayList<>();
             for(Entity herbivore : herbivores) if(!herbivore.getComponent(GameEntityComponent.class).getLogic().handleNeeds()) deadHerbivores.add(herbivore);
             for(Entity carnivore : carnivores) if(!carnivore.getComponent(GameEntityComponent.class).getLogic().handleNeeds()) deadCarnivores.add(carnivore);
 
-            for(Entity herbivore : deadHerbivores) {
-                herbivores.remove(herbivore);
-                herbivore.removeFromWorld();
-            }
-            for(Entity carnivore : deadCarnivores) {
-                carnivores.remove(carnivore);
-                carnivore.removeFromWorld();
-            }
+
         }
         if(oldCalendar.get(Calendar.MONTH) != newCalendar.get(Calendar.MONTH))
         {
@@ -226,7 +218,20 @@ public class Engine { // TODO: rename?
         }
         if(oldCalendar.get(Calendar.YEAR) != newCalendar.get(Calendar.YEAR))
         {
-            //TODO: Handle aging of animals, for simplicity, they all age at once
+            for(Entity herbivore : herbivores) if(!herbivore.getComponent(GameEntityComponent.class).getLogic().increaseAge()) deadHerbivores.add(herbivore);
+            for(Entity carnivore : carnivores) if(!carnivore.getComponent(GameEntityComponent.class).getLogic().increaseAge()) deadCarnivores.add(carnivore);
+        }
+
+        if(!deadHerbivores.isEmpty() || !deadCarnivores.isEmpty())
+        {
+            for(Entity herbivore : deadHerbivores) {
+                herbivores.remove(herbivore);
+                herbivore.removeFromWorld();
+            }
+            for(Entity carnivore : deadCarnivores) {
+                carnivores.remove(carnivore);
+                carnivore.removeFromWorld();
+            }
         }
         for(Entity herbivore : herbivores) herbivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
         for(Entity carnivore : carnivores) carnivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);

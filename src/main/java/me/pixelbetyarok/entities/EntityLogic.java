@@ -131,5 +131,6 @@ public abstract class EntityLogic {
         return new Point(this.position.getX() / Tile.SIZE, this.position.getY() / Tile.SIZE);
     }
     public boolean handleNeeds(){ return true;}
+    public boolean increaseAge() { return true;}
     // endregion
 }
