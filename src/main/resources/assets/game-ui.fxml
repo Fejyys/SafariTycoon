@@ -293,7 +293,7 @@
             </VBox>
          </top>
       </BorderPane>
-      <BorderPane prefHeight="200.0" prefWidth="1280.0">
+      <BorderPane prefHeight="200.0" prefWidth="1280.0" mouseTransparent="true">
          <right>
             <StackPane>
                <GridPane id="minimapViewLeft" fx:id="minimapViewLeft" style="-fx-background-color: transparent;" maxWidth="200" maxHeight="200">

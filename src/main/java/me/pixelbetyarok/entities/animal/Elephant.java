@@ -13,7 +13,10 @@ public class Elephant extends Herbivore {
         setTarget(new Point(10,10));
     }
     // endregion
-
+    public int getMaxAge()
+    {
+        return 25;
+    }
     // region functions
     // endregion
     

@@ -130,6 +130,7 @@ public abstract class EntityLogic {
     public Point getTilePosition() {
         return new Point(this.position.getX() / Tile.SIZE, this.position.getY() / Tile.SIZE);
     }
-    public boolean handleNeeds(){ return true;}
+    public boolean handleNeeds() { throw new UnsupportedOperationException("Not implemented"); }
+    public boolean increaseAge() { throw new UnsupportedOperationException("Not implemented"); }
     // endregion
 }

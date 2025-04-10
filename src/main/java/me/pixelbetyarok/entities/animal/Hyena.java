@@ -31,7 +31,10 @@ public class Hyena extends Carnivore {
     // endregion
 
     // region Getters and Setters
-    // TODO: Add getters and setters
+    public int getMaxAge()
+    {
+        return 12;
+    }
     // endregion
     
 }
