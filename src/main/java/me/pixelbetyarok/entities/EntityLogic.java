@@ -22,7 +22,7 @@ public abstract class EntityLogic {
     protected ArrayList<Point> pathToTarget;
     protected Point target;
     protected double baseSpeed;
-    protected Entity entity;
+    protected transient Entity entity;
 
     // endregion
 
