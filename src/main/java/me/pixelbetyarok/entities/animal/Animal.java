@@ -4,7 +4,11 @@ package me.pixelbetyarok.entities.animal;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.entities.EntityLogic;
 import me.pixelbetyarok.interfaces.Purchasable;
+import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
+import me.pixelbetyarok.world.Tile;
+
+import java.util.ArrayList;
 
 import java.util.Random;
 
@@ -17,12 +21,25 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     // endregion
 
     // region Constructor
-    public Animal(Point position)
-    {
+    public Animal(Point position) {
         super(position);
         age = 0;
         hunger = 200;
         thirst = 200;
+        this.group = new Group(this);
+    }
+
+    public Animal(Point position, Animal parent) {
+        super(position);
+        age = 0;
+        hunger = 200;
+        thirst = 200;
+        if (parent != null && parent.getGroup() != null) {
+            this.group = parent.getGroup();
+            this.group.addAnimal(this);
+        } else {
+            this.group = new Group(this);
+        }
     }
     // endregion
 
@@ -38,7 +55,6 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     public boolean increaseAge()
     {
         age++;
-        System.out.println(age);
         if(age >= getMaxAge())
         {
             int difference = age-getMaxAge();
@@ -50,6 +66,48 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     }
 
     protected abstract int getMaxAge();
+
+    @Override
+    public void onUpdate(double tpf) {
+        move(tpf);
+        checkAndRememberSurroundings();
+    }
+
+    public void checkAndRememberSurroundings() {
+        checkForWater();
+    }
+
+    protected void checkForWater() {
+        int tileX = position.getX() / Tile.SIZE;
+        int tileY = position.getY() / Tile.SIZE;
+        ArrayList<ArrayList<Tile>> map = Engine.getInstance().getMap().getTiles();
+
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                if (dx == 0 && dy == 0) continue;
+
+                int nx = tileX + dx;
+                int ny = tileY + dy;
+
+                if (isWithinBounds(nx, ny)) {
+                    Tile tile = map.get(ny).get(nx);
+                    Nature nature = tile.getNature();
+
+                    if (nature == Nature.WATER) {
+                        group.rememberWater(new Point(nx, ny));
+                    }
+                }
+            }
+        }
+    }
+    protected boolean isWithinBounds(int x, int y) {
+        ArrayList<ArrayList<Tile>> map = Engine.getInstance().getMap().getTiles();
+        int width = map.size();
+        int height = map.getFirst().size();
+
+        return x >= 0 && x < width && y >= 0 && y < height;
+    }
+
     public void rest() {
         // TODO: Implement rest
     }
@@ -67,6 +125,22 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     // TODO: choosing new Group leader based on seniority?    
     public int getAge() {
         return age;
+    }
+
+    public Point getPosition() {
+        return position;
+    }
+
+    public void setGroup(Group group) {
+        this.group = group;
+    }
+
+    public Group getGroup() {
+        return group;
+    }
+
+    public void removeGroup() {
+        group = new Group(this);
     }
 
     // TODO: Add getters and setters

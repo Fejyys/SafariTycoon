@@ -9,7 +9,7 @@ import me.pixelbetyarok.world.Tile;
 
 import java.util.*;
 
-public class Engine { // TODO: rename?
+public class Engine {
 
     // region fields
     public static final int WIDTH = 1280;
@@ -64,11 +64,6 @@ public class Engine { // TODO: rename?
     }
     public static void setInstance(Engine instance) {
         Engine.instance = instance;
-    }
-
-    public void update(double tpf) {
-        for(Entity herbivore : herbivores) herbivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
-        for(Entity carnivore : carnivores) carnivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
     }
 
     public void buyLand(Tile tile, Nature nature) {
@@ -233,8 +228,8 @@ public class Engine { // TODO: rename?
                 carnivore.removeFromWorld();
             }
         }
-        for(Entity herbivore : herbivores) herbivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
-        for(Entity carnivore : carnivores) carnivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
+        for(Entity herbivore : herbivores) herbivore.getComponent(GameEntityComponent.class).getLogic().onUpdate(tpf);
+        for(Entity carnivore : carnivores) carnivore.getComponent(GameEntityComponent.class).getLogic().onUpdate(tpf);
         time = newTime;
 
         // TODO: Handle animal needs, entity movements, tourists spawning.

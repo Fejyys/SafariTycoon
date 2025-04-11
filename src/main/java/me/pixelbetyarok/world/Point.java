@@ -1,5 +1,7 @@
 package me.pixelbetyarok.world;
 
+import java.util.Objects;
+
 public class Point {
     // region fields
     private int x;
@@ -36,4 +38,22 @@ public class Point {
     public String toString() {
         return "Point{" +  "x=" + x + ", y=" + y + "}";
     }
+
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Point point)) return false;
+        return x == point.x && y == point.y;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(x, y);
+    }
+
+    public int distanceTo(Point other) {
+        return Math.abs(this.x - other.x) + Math.abs(this.y - other.y);
+    }
+
 }

@@ -22,7 +22,7 @@ public class Poacher extends EntityLogic {
     }
 
     @Override
-    public void update(double tpf) {
+    public void onUpdate(double tpf) {
 
     }
     // endregion

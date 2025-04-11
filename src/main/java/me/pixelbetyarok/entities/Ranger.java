@@ -37,7 +37,7 @@ public class Ranger extends EntityLogic implements Purchasable {
     }
 
     @Override
-    public void update(double tpf) {
+    public void onUpdate(double tpf) {
 
     }
     // endregion
