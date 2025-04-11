@@ -57,7 +57,7 @@ public class Engine {
         map = MapGenerator.generateMap(seed, MAP_WIDTH, MAP_HEIGHT);
         this.DIFFICULTY = null;
         money = new Money(9876);
-        huerbivores = new ArrayList<>();
+        herbivores = new ArrayList<>();
         carnivores = new ArrayList<>();
         rangers = new ArrayList<>();
         poachers = new ArrayList<>();
