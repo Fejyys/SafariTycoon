@@ -1,6 +1,7 @@
 package me.pixelbetyarok.entities.animal;
 
 import me.pixelbetyarok.world.Point;
+import me.pixelbetyarok.world.Tile;
 
 public class Elephant extends Herbivore {
     // region fields
@@ -9,7 +10,8 @@ public class Elephant extends Herbivore {
     // region Constructor
     public Elephant(Point position) {
         super(position);
-        baseSpeed = 10.0;
+        baseSpeed = 3.0;
+        setTarget(new Point(8,8));
     }
     // endregion
 

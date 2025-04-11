@@ -98,7 +98,6 @@ public class Pixelbetyarok extends GameApplication {
 
     @Override
     protected void onUpdate(double tpf) {
-        Engine.getInstance().onUpdate(tpf);
         if(mapGridPane == null || minimapGridPane == null) return;
 
         int dx = 0, dy = 0;
@@ -152,6 +151,8 @@ public class Pixelbetyarok extends GameApplication {
 
         minimapView.setTranslateX(minimapViewX);
         minimapView.setTranslateY(minimapViewY);
+        Engine.getInstance().onUpdate(tpf);
+
     }
 
     public static void main(String[] args) {

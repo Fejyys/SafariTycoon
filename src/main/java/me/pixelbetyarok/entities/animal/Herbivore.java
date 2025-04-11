@@ -1,7 +1,11 @@
 package me.pixelbetyarok.entities.animal;
 
+import me.pixelbetyarok.core.Engine;
+import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
+
+import java.util.ArrayList;
 
 public abstract class Herbivore extends Animal {
 
@@ -12,6 +16,39 @@ public abstract class Herbivore extends Animal {
         super(position);
     }
     // region functions
+    @Override
+    public void onUpdate(double tpf) {
+        super.onUpdate(tpf);
+        checkForFood();
+    }
+
+    protected void checkForFood() {
+        ArrayList<ArrayList<Tile>> map = Engine.getInstance().getMap().getTiles();
+        int width = map.getFirst().size();
+        int height = map.size();
+
+        int tileX = position.getX() / 64;
+        int tileY = position.getY() / 64;
+
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                if (dx == 0 && dy == 0) continue;
+
+                int nx = tileX + dx;
+                int ny = tileY + dy;
+
+                if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
+                    Tile tile = map.get(ny).get(nx);
+                    Nature nature = tile.getNature();
+
+                    if (nature == Nature.GRASS || nature == Nature.BUSH || nature == Nature.TREE) {
+                        getGroup().rememberFood(new Point(nx, ny));
+                    }
+                }
+            }
+        }
+    }
+
     private void eat(Tile tile) {
         // TODO: implement eat
     }

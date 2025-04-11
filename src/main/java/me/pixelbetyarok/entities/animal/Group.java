@@ -42,6 +42,37 @@ public class Group {
     private void moveInGroup() {
         // TODO: Implement moveInGroup
     }
+
+    public Point getNearestWater(Point from) {
+        Point nearest = null;
+        double bestDistance = Double.MAX_VALUE;
+
+        for (Point p : waterMemory) {
+            double dist = from.distanceTo(p); // use your Point's distance method
+            if (dist < bestDistance) {
+                bestDistance = dist;
+                nearest = p;
+            }
+        }
+
+        return nearest;
+    }
+
+    public Point getNearestFood(Point from) {
+        Point nearest = null;
+        double bestDistance = Double.MAX_VALUE;
+
+        for (Point p : foodMemory) {
+            double dist = from.distanceTo(p);
+            if (dist < bestDistance) {
+                bestDistance = dist;
+                nearest = p;
+            }
+        }
+
+        return nearest;
+    }
+
     // endregion
 
     // region Getters and Setters
@@ -55,6 +86,16 @@ public class Group {
 
     public ArrayList<Animal> getAnimals() {
         return animals;
+    }
+
+    public void rememberWater(Point tile) {
+        waterMemory.add(tile);
+        System.out.println(waterMemory);
+    }
+
+    public void rememberFood(Point tile) {
+        foodMemory.add(tile);
+        System.out.println(foodMemory);
     }
     // endregion
 }
