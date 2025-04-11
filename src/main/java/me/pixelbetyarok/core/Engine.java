@@ -42,7 +42,7 @@ public class Engine { // TODO: rename?
     // Constructor
     private Engine(long seed) {
         this.seed = seed;
-        map = MapGenerator.generateMap(3, MAP_WIDTH, MAP_HEIGHT);
+        map = MapGenerator.generateMap(seed, MAP_WIDTH, MAP_HEIGHT);
         this.DIFFICULTY = null;
         money = new Money(9876);
         herbivores = new ArrayList<>();

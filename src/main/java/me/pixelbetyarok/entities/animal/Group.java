@@ -48,7 +48,7 @@ public class Group {
         double bestDistance = Double.MAX_VALUE;
 
         for (Point p : waterMemory) {
-            double dist = from.distanceTo(p); // use your Point's distance method
+            double dist = from.distanceTo(p);
             if (dist < bestDistance) {
                 bestDistance = dist;
                 nearest = p;
@@ -90,12 +90,10 @@ public class Group {
 
     public void rememberWater(Point tile) {
         waterMemory.add(tile);
-        System.out.println(waterMemory);
     }
 
     public void rememberFood(Point tile) {
         foodMemory.add(tile);
-        System.out.println(foodMemory);
     }
     // endregion
 }
