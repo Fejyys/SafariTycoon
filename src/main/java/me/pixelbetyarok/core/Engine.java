@@ -1,13 +1,15 @@
 package me.pixelbetyarok.core;
 
+import me.pixelbetyarok.ui.CursorOption;
 import me.pixelbetyarok.ui.GameMenuController;
 import com.almasb.fxgl.entity.Entity;
 import me.pixelbetyarok.entities.factory.GameEntityComponent;
 import me.pixelbetyarok.world.Map;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Tile;
-
+import com.almasb.fxgl.dsl.FXGL;
 import java.util.*;
+import static com.almasb.fxgl.dsl.FXGLForKtKt.spawn;
 
 public class Engine {
 
@@ -25,12 +27,15 @@ public class Engine {
     private int visitors;
     private ArrayList<Entity> herbivores;
     private ArrayList<Entity> carnivores;
+    private ArrayList<Entity> rangers;
+    private ArrayList<Entity> poachers;
     private Integer timeWin;
     private GameSpeed speed;
     private Map map;
     private Difficulty DIFFICULTY;
     private Money money;
     private long seed;
+    private int jeepAmount;
 
     //For further Money update, use:
         /*
@@ -48,7 +53,10 @@ public class Engine {
         money = new Money(9876);
         herbivores = new ArrayList<>();
         carnivores = new ArrayList<>();
+        rangers = new ArrayList<>();
+        poachers = new ArrayList<>();
         speed = GameSpeed.HOUR;
+        jeepAmount = 0;
     }
 
     private static Engine instance;
@@ -133,6 +141,12 @@ public class Engine {
         return herbivores.remove(herbivore);
     }
 
+    public void addPoacher(Entity poacher) {poachers.add(poacher);}
+
+    public boolean removePoacher(Entity poacher) { return poachers.remove(poacher); }
+
+    public void addRanger(Entity ranger) {rangers.add(ranger);}
+    public boolean removeRanger(Entity ranger) { return rangers.remove(ranger); }
     public void addCarnivore(Entity carnivore) {
         carnivores.add(carnivore);
     }
@@ -229,11 +243,56 @@ public class Engine {
             }
         }
         for(Entity herbivore : herbivores) herbivore.getComponent(GameEntityComponent.class).getLogic().onUpdate(tpf);
+        for(Entity poacher : poachers) poacher.getComponent(GameEntityComponent.class).getLogic().onUpdate(tpf);
+        for(Entity ranger : rangers) ranger.getComponent(GameEntityComponent.class).getLogic().onUpdate(tpf);
         for(Entity carnivore : carnivores) carnivore.getComponent(GameEntityComponent.class).getLogic().onUpdate(tpf);
         time = newTime;
 
         // TODO: Handle animal needs, entity movements, tourists spawning.
         GameMenuController.instance.updateTime(newCalendar);
     }
-    // endregion
+
+    public void buyJeep()
+    {
+     if(money.moreThanOrEqual(250) && jeepAmount < 15)
+     {
+         money.changeMoney(-250);
+         jeepAmount++;
+     }
+    }
+
+    public void buyEntity(Tile tile, CursorOption cursorBehaviour)
+    {
+        int cost = 0;
+        String entityname = "";
+        int coordX = tile.getPosX()*Tile.SIZE;
+        int coordY = tile.getPosY()*Tile.SIZE;
+        boolean carnivore = false, herbivore = false;
+        switch(cursorBehaviour) {
+            case LION -> {cost = 150; entityname = "lion"; carnivore = true;}
+            case HYENA -> {cost = 125; entityname = "hyena"; carnivore = true;}
+            case GEPARD -> {cost = 100; entityname = "gepard"; carnivore = true;}
+            case ELEPHANT -> {cost = 150; entityname = "elephant"; herbivore = true;}
+            case GIRAFFE -> {cost = 125; entityname = "giraffe"; herbivore = true;}
+            case ZEBRA -> {cost = 100; entityname = "zebra"; herbivore = true;}
+            case RANGER -> {cost = 250; entityname = "ranger";}
+        }
+        if(money.moreThanOrEqual(cost))
+        {
+            if(carnivore)
+            {
+                instance.addCarnivore(spawn(entityname,coordX,coordY));
+            }
+            else if(herbivore)
+            {
+                instance.addHerbivore(spawn(entityname,coordX,coordY));
+            }
+            else
+            {
+                instance.addRanger(spawn(entityname,coordX,coordY));
+            }
+            money.changeMoney(-cost);
+
+        }
+    }
 }

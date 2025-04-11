@@ -11,7 +11,6 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
-import javafx.scene.shape.Rectangle;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.core.GameSpeed;
 import me.pixelbetyarok.world.Nature;
@@ -64,9 +63,25 @@ public class GameMenuController implements UIController
     @FXML
     private MenuItem treeButton;
     @FXML
+    private MenuItem elephantButton;
+    @FXML
+    private MenuItem giraffeButton;
+    @FXML
+    private MenuItem zebraButton;
+    @FXML
+    private MenuItem gepardButton;
+    @FXML
+    private MenuItem hyenaButton;
+    @FXML
+    private MenuItem lionButton;
+    @FXML
     private Button waterButton;
     @FXML
+    private Button rangerButton;
+    @FXML
     private Button removeButton;
+    @FXML
+    private Button jeepButton;
     private Button  selectedButton;
     private CursorOption cursorBehaviour = CursorOption.NONE;
 
@@ -177,7 +192,8 @@ public class GameMenuController implements UIController
             case CursorOption.REMOVE -> Engine.getInstance().buyLand(tile,Nature.EMPTY);
             default ->
             {
-             // handleEntitySpawn()
+             Engine.getInstance().buyEntity(tile, cursorBehaviour);
+
             }
         }
         updateMoneyDisplay();
@@ -188,41 +204,41 @@ public class GameMenuController implements UIController
 
     public void setUpMapInteraction()
     {
-        // TODO: Add Animal Spawning Buttons;
+        jeepButton.setOnAction(e -> Engine.getInstance().buyJeep());
         bottomGameButtons.add(roadButton);
         bottomGameButtons.add(waterButton);
         bottomGameButtons.add(removeButton);
-
-        bottomGameButtons.add((Button) grassButton.getGraphic());
-        bottomGameButtons.add((Button) bushButton.getGraphic());
-        bottomGameButtons.add((Button) treeButton.getGraphic());
+        bottomGameButtons.add(rangerButton);
 
         bottomMenuItems.add(grassButton);
         bottomMenuItems.add(bushButton);
         bottomMenuItems.add(treeButton);
 
+        bottomGameButtons.add((Button) grassButton.getGraphic());
+        bottomGameButtons.add((Button) bushButton.getGraphic());
+        bottomGameButtons.add((Button) treeButton.getGraphic());
+
+        bottomMenuItems.add(giraffeButton);
+        bottomMenuItems.add(elephantButton);
+        bottomMenuItems.add(zebraButton);
+
+        bottomGameButtons.add((Button) giraffeButton.getGraphic());
+        bottomGameButtons.add((Button) elephantButton.getGraphic());
+        bottomGameButtons.add((Button) zebraButton.getGraphic());
+
+        bottomMenuItems.add(gepardButton);
+        bottomMenuItems.add(lionButton);
+        bottomMenuItems.add(hyenaButton);
+
+        bottomGameButtons.add((Button) gepardButton.getGraphic());
+        bottomGameButtons.add((Button) lionButton.getGraphic());
+        bottomGameButtons.add((Button) hyenaButton.getGraphic());
+
         for(Button button : bottomGameButtons)
         {
             button.setOnAction(e ->
             {
-                if(selectedButton == button)
-                {
-                    selectedButton.setBackground(new Background(new BackgroundFill(Color.LIGHTGRAY, new CornerRadii(5), Insets.EMPTY)));
-                    selectedButton = null;
-                    cursorBehaviour = CursorOption.NONE;
-                }
-                else
-                {
-                    if(selectedButton != null)
-                    {
-                        selectedButton.setStyle("");
-                        selectedButton.setBackground(new Background(new BackgroundFill(Color.LIGHTGRAY, new CornerRadii(5), Insets.EMPTY)));
-                    }
-                    selectedButton = button;
-                    selectedButton.setBackground(new Background(new BackgroundFill(Color.DARKGRAY, CornerRadii.EMPTY,Insets.EMPTY)));
-                    cursorBehaviour = CursorOption.toCursorOption(selectedButton.getUserData().toString());
-                }
-
+                setUpPlacementButton(button);
             }
             );
         }
@@ -233,10 +249,28 @@ public class GameMenuController implements UIController
                 menuItem.getGraphic().fireEvent(e);
             });
         }
-
-
-
     }
+    @FXML
+    private void setUpPlacementButton(Button button) {
+        if(selectedButton == button)
+        {
+            selectedButton.setBackground(new Background(new BackgroundFill(Color.LIGHTGRAY, new CornerRadii(5), Insets.EMPTY)));
+            selectedButton = null;
+            cursorBehaviour = CursorOption.NONE;
+        }
+        else
+        {
+            if(selectedButton != null)
+            {
+                selectedButton.setStyle("");
+                selectedButton.setBackground(new Background(new BackgroundFill(Color.LIGHTGRAY, new CornerRadii(5), Insets.EMPTY)));
+            }
+            selectedButton = button;
+            selectedButton.setBackground(new Background(new BackgroundFill(Color.DARKGRAY, CornerRadii.EMPTY,Insets.EMPTY)));
+            cursorBehaviour = CursorOption.toCursorOption(selectedButton.getUserData().toString());
+        }
+    }
+
     public void updateTime(GregorianCalendar newCalendar) {
 
         timeLabel.setText(timeLabelFormat.format(newCalendar.getTime()));

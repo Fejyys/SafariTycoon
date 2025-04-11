@@ -114,9 +114,9 @@
                         <graphic>
                            <MenuButton maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" popupSide="RIGHT" prefHeight="48.0" prefWidth="48.0">
                               <items>
-                                 <MenuItem mnemonicParsing="false">
+                                 <MenuItem fx:id="elephantButton" mnemonicParsing="false">
                                     <graphic>
-                                       <Button maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
+                                       <Button userData="Elephant" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                                           <graphic>
                                              <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
                                                 <Image url="@placeholder-17-48.png" />
@@ -125,9 +125,9 @@
                                        </Button>
                                     </graphic>
                                  </MenuItem>
-                                 <MenuItem mnemonicParsing="false">
+                                 <MenuItem fx:id="giraffeButton" mnemonicParsing="false">
                                     <graphic>
-                                       <Button maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
+                                       <Button userData="Giraffe" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                                           <graphic>
                                              <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
                                                 <Image url="@placeholder-17-48.png" />
@@ -136,9 +136,9 @@
                                        </Button>
                                     </graphic>
                                  </MenuItem>
-                                 <MenuItem mnemonicParsing="false">
+                                 <MenuItem fx:id="zebraButton" mnemonicParsing="false">
                                     <graphic>
-                                       <Button maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
+                                       <Button userData="Zebra" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                                           <graphic>
                                              <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
                                                 <Image url="@placeholder-17-48.png" />
@@ -160,9 +160,9 @@
                         <graphic>
                            <MenuButton maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" popupSide="RIGHT" prefHeight="48.0" prefWidth="48.0">
                               <items>
-                                 <MenuItem mnemonicParsing="false">
+                                 <MenuItem fx:id="lionButton" mnemonicParsing="false">
                                     <graphic>
-                                       <Button maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
+                                       <Button userData="Lion" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                                           <graphic>
                                              <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
                                                 <Image url="@placeholder-17-48.png" />
@@ -171,9 +171,9 @@
                                        </Button>
                                     </graphic>
                                  </MenuItem>
-                                 <MenuItem mnemonicParsing="false">
+                                 <MenuItem fx:id="hyenaButton" mnemonicParsing="false">
                                     <graphic>
-                                       <Button maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
+                                       <Button userData="Hyena" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                                           <graphic>
                                              <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
                                                 <Image url="@placeholder-17-48.png" />
@@ -182,9 +182,9 @@
                                        </Button>
                                     </graphic>
                                  </MenuItem>
-                                 <MenuItem mnemonicParsing="false">
+                                 <MenuItem fx:id="gepardButton" mnemonicParsing="false">
                                     <graphic>
-                                       <Button maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
+                                       <Button userData="Gepard" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                                           <graphic>
                                              <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
                                                 <Image url="@placeholder-17-48.png" />
@@ -209,7 +209,7 @@
                      </ImageView>
                   </graphic>
                </MenuButton>
-               <Button maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0" text="Button">
+               <Button fx:id="jeepButton" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0" text="Button">
                   <graphic>
                      <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true" translateX="-8.0">
                         <Image url="@placeholder-17-48.png" />
@@ -223,7 +223,7 @@
                      </ImageView>
                   </graphic>
                </Button>
-               <Button maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0" text="Button">
+               <Button fx:id="rangerButton" userData="Ranger" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0" text="Button">
                   <graphic>
                      <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true" translateX="-8.0">
                         <Image url="@placeholder-17-48.png" />
