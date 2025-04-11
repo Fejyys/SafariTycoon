@@ -4,13 +4,14 @@ import me.pixelbetyarok.world.Point;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.Stack;
 
 public class Group {
     // region fields
     private Point center;
     private final ArrayList<Animal> animals;
-    private final HashSet<Point> foodMemory;
-    private final HashSet<Point> waterMemory;
+    private final Stack<Point> foodMemory;
+    private final Stack<Point> waterMemory;
     private int radius;
     // endregion
 
@@ -18,8 +19,8 @@ public class Group {
     public Group(Animal animal) {
         this.animals = new ArrayList<>();
         this.addAnimal(animal);
-        this.foodMemory = new HashSet<>();
-        this.waterMemory = new HashSet<>();
+        this.foodMemory = new Stack<>();
+        this.waterMemory = new Stack<>();
         this.center = animal.getPosition();
         this.radius = 0;
     }
@@ -36,43 +37,13 @@ public class Group {
 
     public void removeAnimal(Animal animal) {
         animals.remove(animal);
+        animal.removeGroup();
         radius -= 1;
     }
 
     private void moveInGroup() {
         // TODO: Implement moveInGroup
     }
-
-    public Point getNearestWater(Point from) {
-        Point nearest = null;
-        double bestDistance = Double.MAX_VALUE;
-
-        for (Point p : waterMemory) {
-            double dist = from.distanceTo(p);
-            if (dist < bestDistance) {
-                bestDistance = dist;
-                nearest = p;
-            }
-        }
-
-        return nearest;
-    }
-
-    public Point getNearestFood(Point from) {
-        Point nearest = null;
-        double bestDistance = Double.MAX_VALUE;
-
-        for (Point p : foodMemory) {
-            double dist = from.distanceTo(p);
-            if (dist < bestDistance) {
-                bestDistance = dist;
-                nearest = p;
-            }
-        }
-
-        return nearest;
-    }
-
     // endregion
 
     // region Getters and Setters

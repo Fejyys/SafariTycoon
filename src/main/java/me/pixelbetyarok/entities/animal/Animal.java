@@ -78,12 +78,9 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     }
 
     protected void checkForWater() {
-        int tileX = position.getX() / 64;
-        int tileY = position.getY() / 64;
-        Point pos = getPosition();
+        int tileX = position.getX() / Tile.SIZE;
+        int tileY = position.getY() / Tile.SIZE;
         ArrayList<ArrayList<Tile>> map = Engine.getInstance().getMap().getTiles();
-        int width = map.size();
-        int height = map.getFirst().size();
 
         for (int dx = -1; dx <= 1; dx++) {
             for (int dy = -1; dy <= 1; dy++) {
@@ -105,8 +102,8 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     }
     protected boolean isWithinBounds(int x, int y) {
         ArrayList<ArrayList<Tile>> map = Engine.getInstance().getMap().getTiles();
-        int width = map.size();              // expected to be 32
-        int height = map.get(0).size();      // expected to be 18
+        int width = map.size();
+        int height = map.getFirst().size();
 
         return x >= 0 && x < width && y >= 0 && y < height;
     }
@@ -140,6 +137,10 @@ public abstract class Animal extends EntityLogic implements Purchasable {
 
     public Group getGroup() {
         return group;
+    }
+
+    public void removeGroup() {
+        group = new Group(this);
     }
 
     // TODO: Add getters and setters
