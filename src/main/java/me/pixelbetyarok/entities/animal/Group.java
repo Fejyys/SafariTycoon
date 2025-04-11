@@ -59,7 +59,7 @@ public class Group {
         }
         if(currentAction == Decision.REST && resttime > 0)
         {
-            resttime -= tpf;
+            resttime -= tpf * Engine.getInstance().getGameSpeed().getModifier();
             if(resttime <= 0)
             {
                 currentAction = decisions.pop();
