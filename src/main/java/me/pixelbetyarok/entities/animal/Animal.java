@@ -18,8 +18,18 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     // region Constructor
     public Animal(Point position) {
         super(position);
+        this.group = new Group(this);
     }
-    // endregion
+
+    public Animal(Point position, Animal parent) {
+        super(position);
+        if (parent != null && parent.getGroup() != null) {
+            this.group = parent.getGroup();
+            this.group.addAnimal(this);
+        } else {
+            this.group = new Group(this);
+        }
+    }    // endregion
 
     // region functions
     public void rest() {
@@ -39,6 +49,18 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     // TODO: choosing new Group leader based on seniority?    
     public int getAge() {
         return age;
+    }
+
+    public Point getPosition() {
+        return position;
+    }
+
+    public void setGroup(Group group) {
+        this.group = group;
+    }
+
+    private Group getGroup() {
+        return group;
     }
 
     // TODO: Add getters and setters

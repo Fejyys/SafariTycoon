@@ -98,6 +98,7 @@ public class Pixelbetyarok extends GameApplication {
 
     @Override
     protected void onUpdate(double tpf) {
+        Engine.getInstance().onUpdate(tpf);
         if(mapGridPane == null || minimapGridPane == null) return;
 
         int dx = 0, dy = 0;

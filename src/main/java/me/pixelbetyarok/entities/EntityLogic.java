@@ -35,7 +35,7 @@ public abstract class EntityLogic {
     // endregion
 
     // region functions
-    public void update(double tpf) {
+    public void onUpdate(double tpf) {
         move(tpf);
     }
 
@@ -80,6 +80,7 @@ public abstract class EntityLogic {
     }
 
     protected void move(double tpf) {
+        if (pathToTarget == null || pathToTarget.isEmpty()) return;
         Point next = pathToTarget.getFirst();
         Point currentTile = getTilePosition();
 
