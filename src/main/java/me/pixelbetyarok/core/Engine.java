@@ -9,14 +9,9 @@ import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Tile;
 import com.almasb.fxgl.dsl.FXGL;
 import java.util.*;
-
-<<<<<<< src/main/java/me/pixelbetyarok/core/Engine.java
 import static com.almasb.fxgl.dsl.FXGLForKtKt.spawn;
 
-public class Engine { // TODO: rename?
-=======
 public class Engine {
->>>>>>> src/main/java/me/pixelbetyarok/core/Engine.java
 
     // region fields
     public static final int WIDTH = 1280;
@@ -270,8 +265,8 @@ public class Engine {
     {
         int cost = 0;
         String entityname = "";
-        int coordX = tile.getPosX()*64;
-        int coordY = tile.getPosY()*64;
+        int coordX = tile.getPosX()*Tile.SIZE;
+        int coordY = tile.getPosY()*Tile.SIZE;
         boolean carnivore = false, herbivore = false;
         switch(cursorBehaviour) {
             case LION -> {cost = 150; entityname = "lion"; carnivore = true;}
