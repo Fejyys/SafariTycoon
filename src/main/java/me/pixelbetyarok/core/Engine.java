@@ -66,11 +66,6 @@ public class Engine {
         Engine.instance = instance;
     }
 
-    public void onUpdate(double tpf) {
-        for(Entity herbivore : herbivores) herbivore.getComponent(GameEntityComponent.class).getLogic().onUpdate(tpf);
-        for(Entity carnivore : carnivores) carnivore.getComponent(GameEntityComponent.class).getLogic().onUpdate(tpf);
-    }
-
     public void buyLand(Tile tile, Nature nature) {
         if(tile.getNature() != nature) {
             switch (nature) {
@@ -233,8 +228,8 @@ public class Engine {
                 carnivore.removeFromWorld();
             }
         }
-        for(Entity herbivore : herbivores) herbivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
-        for(Entity carnivore : carnivores) carnivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
+        for(Entity herbivore : herbivores) herbivore.getComponent(GameEntityComponent.class).getLogic().onUpdate(tpf);
+        for(Entity carnivore : carnivores) carnivore.getComponent(GameEntityComponent.class).getLogic().onUpdate(tpf);
         time = newTime;
 
         // TODO: Handle animal needs, entity movements, tourists spawning.
