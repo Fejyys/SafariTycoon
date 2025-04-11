@@ -72,6 +72,18 @@ public class Engine {
     }
     public static void setDeserializedInstance(Engine instance) {
         Engine.instance = instance;
+        for(Group group : instance.groups) {
+            for(Animal animal : group.getAnimals()) {
+                animal.setGroup(group);
+                animal.bindEntity(new Entity());
+            }
+        }
+        for(Poacher poacher : instance.poachers) {
+            poacher.bindEntity(new Entity());
+        }
+        for(Ranger ranger : instance.rangers) {
+            ranger.bindEntity(new Entity());
+        }
     }
 
     public void buyLand(Tile tile, Nature nature) {
