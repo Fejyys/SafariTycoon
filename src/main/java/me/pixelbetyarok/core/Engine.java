@@ -115,25 +115,26 @@ public class Engine {
             }
 
         }
-        checkForValidPaths(getMap().getEntrance());
+        validPaths = checkForValidPaths(getMap().getEntrance());
     }
 
-    private void checkForValidPaths(Tile startpos)
+    public static ArrayList<ArrayList<Point>> checkForValidPaths(Tile startpos)
     {
-        validPaths = new ArrayList<>();
+        ArrayList<ArrayList<Point>> validPaths = new ArrayList<>();
         boolean[][] visited = new boolean[MAP_WIDTH][MAP_HEIGHT];
 
-        ArrayList<ArrayList<Tile>> map = getMap().getTiles();
+        ArrayList<ArrayList<Tile>> map = instance.getMap().getTiles();
         ArrayList<Point> currentPath = new ArrayList<>();
-        dfs(map,getMap().getEntrance().getPosX(),getMap().getEntrance().getPosY(), visited, currentPath, validPaths);
-        if(validPaths.size() > 0)
+        dfs(map,instance.getMap().getEntrance().getPosX(),instance.getMap().getEntrance().getPosY(), visited, currentPath, validPaths);
+        if(!instance.getValidPaths().isEmpty())
         {
-            hasValidPaths = true;
+            instance.hasValidPaths = true;
         }
         else
         {
-            hasValidPaths = false;
+            instance.hasValidPaths = false;
         }
+        return validPaths;
     }
     private static void dfs(ArrayList<ArrayList<Tile>> map, int x, int y, boolean[][] visited, ArrayList<Point> currentPath, ArrayList<ArrayList<Point>> validPaths)
     {
@@ -335,5 +336,9 @@ public class Engine {
             money.changeMoney(-cost);
 
         }
+    }
+    public ArrayList<ArrayList<Point>> getValidPaths()
+    {
+        return validPaths;
     }
 }

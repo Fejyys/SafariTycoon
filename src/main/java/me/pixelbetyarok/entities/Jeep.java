@@ -17,10 +17,12 @@ import me.pixelbetyarok.world.Tile;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Jeep extends EntityLogic implements Purchasable {
     // region fields
     private ArrayList<Entity> passengers;
+    private ArrayList<Point> route;
     private int maxPassengers;
     // endregion
 
@@ -32,34 +34,16 @@ public class Jeep extends EntityLogic implements Purchasable {
 
     // region functions
     @Override
-    protected ArrayList<Point> findPathTo(Point target) {
-        ArrayList<ArrayList<Tile>> tiles = Engine.getInstance().getMap().getTiles();
-        int width = tiles.getFirst().size();
-        int height = tiles.size();
-
-        AStarGrid grid = new AStarGrid(width, height);
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                Tile tile = tiles.get(y).get(x);
-                if (tile.getNature() != Nature.ROAD)
-                    grid.set(x, y, new AStarCell(x, y, CellState.NOT_WALKABLE));
-            }
+    protected ArrayList<Point> findPathTo(Point target)
+    {
+        if (!Engine.getInstance().getValidPaths().contains(route)) {
+            ArrayList<ArrayList<Point>> validPaths;
+            validPaths = Engine.checkForValidPaths(Engine.getInstance().getMap().getTile(this.getTilePosition()));
+            Random rand = new Random();
+            int index = rand.nextInt(validPaths.size());
+            route = validPaths.get(index);
         }
-        AStarPathfinder<AStarCell> pathfinder = new AStarPathfinder<>(grid);
-
-        List<AStarCell> result = pathfinder.findPath(
-                position.getX() / Tile.SIZE,
-                position.getY() / Tile.SIZE,
-                target.getX(),
-                target.getY(),
-                NeighborDirection.EIGHT_DIRECTIONS
-        );
-        ArrayList<Point> path = new ArrayList<>();
-        for (AStarCell cell : result) {
-            path.add(new Point(cell.getX(), cell.getY()));
-        }
-
-        return path;
+        return route;
     }
 
     private void moveToEntrance() {
