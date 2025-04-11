@@ -30,7 +30,10 @@ public class Zebra extends Herbivore {
     // endregion
 
     // region Getters and Setters
-    // TODO: Add getters and setters
+    public int getMaxAge()
+    {
+        return 30;
+    }
     // endregion
     
 }

@@ -10,24 +10,30 @@ import me.pixelbetyarok.world.Tile;
 
 import java.util.ArrayList;
 
+import java.util.Random;
+
 public abstract class Animal extends EntityLogic implements Purchasable {
     // region fields
     protected int age;
-    protected int maxAge;
-    protected int hunger;
-    protected int thirst;
+    protected double hunger;
+    protected double thirst;
     protected Group group;
-
     // endregion
 
     // region Constructor
     public Animal(Point position) {
         super(position);
+        age = 0;
+        hunger = 200;
+        thirst = 200;
         this.group = new Group(this);
     }
 
     public Animal(Point position, Animal parent) {
         super(position);
+        age = 0;
+        hunger = 200;
+        thirst = 200;
         if (parent != null && parent.getGroup() != null) {
             this.group = parent.getGroup();
             this.group.addAnimal(this);
@@ -38,6 +44,28 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     // endregion
 
     // region functions
+    @Override
+    public boolean handleNeeds()
+    {
+        thirst-= Engine.getInstance().getDifficulty().getModifier();
+        hunger-=Engine.getInstance().getDifficulty().getModifier()*1.33;
+        return !(thirst <= 0) && !(hunger <= 0);
+    }
+    @Override
+    public boolean increaseAge()
+    {
+        age++;
+        if(age >= getMaxAge())
+        {
+            int difference = age-getMaxAge();
+            Random rand = new Random();
+            int random = rand.nextInt(0,25);
+            return difference <= random;
+        }
+        return true;
+    }
+
+    protected abstract int getMaxAge();
 
     @Override
     public void onUpdate(double tpf) {

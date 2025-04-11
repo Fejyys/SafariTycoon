@@ -1,14 +1,15 @@
 package me.pixelbetyarok.core;
 
+import me.pixelbetyarok.ui.GameMenuController;
 import com.almasb.fxgl.entity.Entity;
 import me.pixelbetyarok.entities.factory.GameEntityComponent;
 import me.pixelbetyarok.world.Map;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Tile;
 
-import java.util.ArrayList;
+import java.util.*;
 
-public class Engine { // TODO: rename?
+public class Engine {
 
     // region fields
     public static final int WIDTH = 1280;
@@ -20,14 +21,14 @@ public class Engine { // TODO: rename?
     // region fields
     private String gameName;
     private int entranceFee; // TODO: implement entrance fee
-    private int time;
+    private double time;
     private int visitors;
     private ArrayList<Entity> herbivores;
     private ArrayList<Entity> carnivores;
     private Integer timeWin;
     private GameSpeed speed;
     private Map map;
-    private final Difficulty DIFFICULTY;
+    private Difficulty DIFFICULTY;
     private Money money;
     private long seed;
 
@@ -47,12 +48,13 @@ public class Engine { // TODO: rename?
         money = new Money(9876);
         herbivores = new ArrayList<>();
         carnivores = new ArrayList<>();
-        this.speed = GameSpeed.HOUR;
+        speed = GameSpeed.HOUR;
     }
 
     private static Engine instance;
-    public static void createInstance(String gameName, long seed) {
+    public static void createInstance(String gameName,Difficulty difficulty, long seed) {
         instance = new Engine(seed);
+        instance.DIFFICULTY = difficulty;
         instance.gameName = gameName;
     }
     public static Engine getInstance() {
@@ -153,7 +155,7 @@ public class Engine { // TODO: rename?
     }
 
     // gameover/win screenre ha ki akarjuk irni?
-    public int getTime() {
+    public double getTime() {
         return time;
     }
 
@@ -169,6 +171,10 @@ public class Engine { // TODO: rename?
         this.visitors--;
     }
 
+    public Difficulty getDifficulty()
+    {
+        return DIFFICULTY;
+    }
     public void setSpeed(GameSpeed speed) {
         this.speed = speed;
     }
@@ -181,6 +187,58 @@ public class Engine { // TODO: rename?
 
     public long getSeed() {
         return seed;
+    }
+
+    public void onUpdate(double tpf)
+    {
+        if(speed == GameSpeed.PAUSE) return;
+        double newTime = time + tpf*speed.getTimeModifier();
+        Date oldDate = new Date((long) (time * 24 * 60 * 60 * 1000));
+        Date newDate = new Date((long) (newTime * 24 * 60 * 60 * 1000));
+        GregorianCalendar oldCalendar = new GregorianCalendar();
+        oldCalendar.setTime(oldDate);
+        GregorianCalendar newCalendar = new GregorianCalendar();
+        newCalendar.setTime(newDate);
+
+        HashSet<Entity> deadHerbivores = new HashSet<>();
+        HashSet<Entity> deadCarnivores = new HashSet<>();
+
+
+        if(oldCalendar.get(Calendar.DAY_OF_YEAR) != newCalendar.get(Calendar.DAY_OF_YEAR))
+        {
+            for(Entity herbivore : herbivores) if(!herbivore.getComponent(GameEntityComponent.class).getLogic().handleNeeds()) deadHerbivores.add(herbivore);
+            for(Entity carnivore : carnivores) if(!carnivore.getComponent(GameEntityComponent.class).getLogic().handleNeeds()) deadCarnivores.add(carnivore);
+
+
+        }
+        if(oldCalendar.get(Calendar.MONTH) != newCalendar.get(Calendar.MONTH))
+        {
+            //TODO: Handle wages
+            //TODO: Randomize chance of poacher spawning and handle its spawn here.
+        }
+        if(oldCalendar.get(Calendar.YEAR) != newCalendar.get(Calendar.YEAR))
+        {
+            for(Entity herbivore : herbivores) if(!herbivore.getComponent(GameEntityComponent.class).getLogic().increaseAge()) deadHerbivores.add(herbivore);
+            for(Entity carnivore : carnivores) if(!carnivore.getComponent(GameEntityComponent.class).getLogic().increaseAge()) deadCarnivores.add(carnivore);
+        }
+
+        if(!deadHerbivores.isEmpty() || !deadCarnivores.isEmpty())
+        {
+            for(Entity herbivore : deadHerbivores) {
+                herbivores.remove(herbivore);
+                herbivore.removeFromWorld();
+            }
+            for(Entity carnivore : deadCarnivores) {
+                carnivores.remove(carnivore);
+                carnivore.removeFromWorld();
+            }
+        }
+        for(Entity herbivore : herbivores) herbivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
+        for(Entity carnivore : carnivores) carnivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
+        time = newTime;
+
+        // TODO: Handle animal needs, entity movements, tourists spawning.
+        GameMenuController.instance.updateTime(newCalendar);
     }
     // endregion
 }

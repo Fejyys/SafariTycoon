@@ -32,7 +32,10 @@ public class Gepard extends Carnivore {
     // endregion
 
     // region Getters and Setters
-    // TODO: Add getters and setters
+    public int getMaxAge()
+    {
+        return 10;
+    }
     // endregion
     
 }

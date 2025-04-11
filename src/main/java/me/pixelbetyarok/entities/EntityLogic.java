@@ -6,6 +6,7 @@ import com.almasb.fxgl.pathfinding.CellState;
 import com.almasb.fxgl.pathfinding.astar.AStarCell;
 import com.almasb.fxgl.pathfinding.astar.AStarGrid;
 import com.almasb.fxgl.pathfinding.astar.AStarPathfinder;
+import me.pixelbetyarok.Pixelbetyarok;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
@@ -80,51 +81,56 @@ public abstract class EntityLogic {
     }
 
     protected void move(double tpf) {
-        if (pathToTarget == null || pathToTarget.isEmpty()) return;
-        Point next = pathToTarget.getFirst();
-        Point currentTile = getTilePosition();
+        if (pathToTarget != null && !pathToTarget.isEmpty()) {
+            Point next = pathToTarget.getFirst();
+            Point currentTile = getTilePosition();
 
-        double dx = next.getX() - currentTile.getX();
-        double dy = next.getY() - currentTile.getY();
-        double distance = Math.sqrt(dx * dx + dy * dy);
+            double dx = next.getX() - currentTile.getX();
+            double dy = next.getY() - currentTile.getY();
+            double distance = Math.sqrt(dx * dx + dy * dy);
 
-        boolean isDiagonal = dx != 0 && dy != 0;
-        double diagonalFactor = isDiagonal ? 1 / Math.sqrt(2) : 1.0;
+            boolean isDiagonal = dx != 0 && dy != 0;
+            double diagonalFactor = isDiagonal ? 1 / Math.sqrt(2) : 1.0;
 
-        if (distance < 0.1) {
-            pathToTarget.removeFirst();
+            if (distance < 0.1) {
+                pathToTarget.removeFirst();
 
-            if (pathToTarget.isEmpty()) {
-                position.setX(next.getX() * Tile.SIZE);
-                position.setY(next.getY() * Tile.SIZE);
-                return;
+                if (pathToTarget.isEmpty()) {
+                    position.setX(next.getX() * Tile.SIZE);
+                    position.setY(next.getY() * Tile.SIZE);
+                    return;
+                }
+
+                next = pathToTarget.getFirst();
+                dx = next.getX() - currentTile.getX();
+                dy = next.getY() - currentTile.getY();
+                distance = Math.sqrt(dx * dx + dy * dy);
             }
 
-            next = pathToTarget.getFirst();
-            dx = next.getX() - currentTile.getX();
-            dy = next.getY() - currentTile.getY();
-            distance = Math.sqrt(dx * dx + dy * dy);
+            double px = position.getX();
+            double py = position.getY();
+
+            double moveX = (dx / distance) * baseSpeed * diagonalFactor *
+                    Engine.getInstance().getMap().getTiles().get(currentTile.getY()).get(currentTile.getX()).getMovementSpeed() *
+                    Engine.getInstance().getGameSpeed().getModifier();
+
+            double moveY = (dy / distance) * baseSpeed * diagonalFactor *
+                    Engine.getInstance().getMap().getTiles().get(currentTile.getY()).get(currentTile.getX()).getMovementSpeed() *
+                    Engine.getInstance().getGameSpeed().getModifier();
+
+            position.setX((int) (px + moveX));
+            position.setY((int) (py + moveY));
         }
 
-        double px = position.getX();
-        double py = position.getY();
+        this.entity.setX(position.getX() - Pixelbetyarok.getInstance().getMapViewportOffset().getX());
+        this.entity.setY(position.getY() - Pixelbetyarok.getInstance().getMapViewportOffset().getY());
 
-        double moveX = (dx / distance) * baseSpeed * diagonalFactor *
-                Engine.getInstance().getMap().getTiles().get(currentTile.getY()).get(currentTile.getX()).getMovementSpeed() *
-                Engine.getInstance().getGameSpeed().getModifier();
-
-        double moveY = (dy / distance) * baseSpeed * diagonalFactor *
-                Engine.getInstance().getMap().getTiles().get(currentTile.getY()).get(currentTile.getX()).getMovementSpeed() *
-                Engine.getInstance().getGameSpeed().getModifier();
-
-        position.setX((int) (px + moveX));
-        position.setY((int) (py + moveY));
-        this.entity.setX(position.getX());
-        this.entity.setY(position.getY());
     }
 
     public Point getTilePosition() {
         return new Point(this.position.getX() / Tile.SIZE, this.position.getY() / Tile.SIZE);
     }
+    public boolean handleNeeds() { throw new UnsupportedOperationException("Not implemented"); }
+    public boolean increaseAge() { throw new UnsupportedOperationException("Not implemented"); }
     // endregion
 }

@@ -2,6 +2,7 @@ package me.pixelbetyarok.ui;
 
 import com.almasb.fxgl.dsl.FXGL;
 import com.almasb.fxgl.ui.UIController;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
@@ -9,34 +10,51 @@ import javafx.geometry.Pos;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import me.pixelbetyarok.core.Engine;
+import me.pixelbetyarok.core.GameSpeed;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Tile;
+
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.GregorianCalendar;
 
 public class GameMenuController implements UIController
 {
     public static GameMenuController instance;
 
+    public Line bottomLine;
+    public Line topLine;
+    public Line leftLine;
+    public Line rightLine;
 
+    @FXML
+    private Label timeLabel;
     public GameMenuController() {
         instance = this;
     }
     @FXML
     private Button menubutton;
     @FXML
-    public GridPane mapGridPane;
+    private GridPane mapGridPane;
     @FXML
-    public GridPane minimapGridPane;
+    private GridPane minimapGridPane;
     @FXML
-    public GridPane minimapView;
+    public GridPane minimapViewLeft;
+    @FXML
+    public GridPane minimapViewRight;
+    @FXML
+    public GridPane minimapViewTop;
+    @FXML
+    public GridPane minimapViewBottom;
     @FXML
     private Label moneyLabel;
 
-
+    private final SimpleDateFormat timeLabelFormat = new SimpleDateFormat("yyyy-MM-dd HH:00");
     ArrayList<Button> bottomGameButtons = new ArrayList<>(); // For the single buttons at the bottom of the screen
-    ArrayList<MenuItem> bottomMenuItems = new ArrayList<>(); // For the buttons inside of the menubuttons
+    ArrayList<MenuItem> bottomMenuItems = new ArrayList<>(); // For the buttons inside the menu buttons
     @FXML
     private Button roadButton;
     @FXML
@@ -51,6 +69,8 @@ public class GameMenuController implements UIController
     private Button removeButton;
     private Button  selectedButton;
     private CursorOption cursorBehaviour = CursorOption.NONE;
+
+
 
     // TODO: Fill out FXML IDs, link buttons to their functions and create empty methods for their actions.
     public void initialize()
@@ -85,19 +105,50 @@ public class GameMenuController implements UIController
         GridPane minimapPane = minimap.renderMinimap(Engine.getInstance().getMap());
         minimapGridPane.getChildren().add(minimapPane);
 
-        minimapView.setHgap(0);
-        minimapView.setVgap(0);
-        minimapView.setPrefSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
-        minimapView.setMinSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
-        minimapView.setMaxSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
-        minimapView.setAlignment(Pos.TOP_LEFT);
-        Rectangle rectangle = new Rectangle();
-        rectangle.setWidth(220);
-        rectangle.setHeight(125);
-        rectangle.setStroke(Color.RED);
-        rectangle.setStrokeWidth(2);
-        rectangle.setFill(Color.TRANSPARENT);
-        minimapView.getChildren().add(rectangle);
+        minimapViewLeft.setHgap(0);
+        minimapViewLeft.setVgap(0);
+        minimapViewLeft.setPrefSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapViewLeft.setMinSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapViewLeft.setMaxSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapViewLeft.setAlignment(Pos.TOP_LEFT);
+        leftLine = new Line(0,0,0,125);
+        leftLine.setStroke(Color.RED);
+        leftLine.setStrokeWidth(2);
+        minimapViewLeft.getChildren().add(leftLine);
+
+        minimapViewRight.setHgap(0);
+        minimapViewRight.setVgap(0);
+        minimapViewRight.setPrefSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapViewRight.setMinSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapViewRight.setMaxSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapViewRight.setAlignment(Pos.TOP_LEFT);
+        rightLine = new Line(220,0,220,125);
+        rightLine.setStroke(Color.RED);
+        rightLine.setStrokeWidth(2);
+        minimapViewRight.getChildren().add(rightLine);
+
+        minimapViewTop.setHgap(0);
+        minimapViewTop.setVgap(0);
+        minimapViewTop.setPrefSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapViewTop.setMinSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapViewTop.setMaxSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapViewTop.setAlignment(Pos.TOP_LEFT);
+        topLine = new Line(0,0,220,0);
+        topLine.setStroke(Color.RED);
+        topLine.setStrokeWidth(2);
+        minimapViewTop.getChildren().add(topLine);
+
+        minimapViewBottom.setHgap(0);
+        minimapViewBottom.setVgap(0);
+        minimapViewBottom.setPrefSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapViewBottom.setMinSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapViewBottom.setMaxSize(Engine.MINIMAP_WIDTH, Engine.MINIMAP_HEIGHT);
+        minimapViewBottom.setAlignment(Pos.TOP_LEFT);
+        bottomLine = new Line(0,125,220,125);
+        bottomLine.setStroke(Color.RED);
+        bottomLine.setStrokeWidth(2);
+        minimapViewBottom.getChildren().add(bottomLine);
+
 
         updateMoneyDisplay(); //Initial update of Money
 
@@ -186,6 +237,11 @@ public class GameMenuController implements UIController
 
 
     }
+    public void updateTime(GregorianCalendar newCalendar) {
+
+        timeLabel.setText(timeLabelFormat.format(newCalendar.getTime()));
+    }
+
     public void updateMoneyDisplay() {
         int money = Engine.getInstance().getMoney().getMoney();
         moneyLabel.setText(String.format("%,d $", money));
@@ -193,5 +249,12 @@ public class GameMenuController implements UIController
 
     @Override
     public void init() {
+    }
+    @FXML
+    public void changeSpeed(ActionEvent actionEvent)
+    {
+
+        Button clickedButton = (Button) actionEvent.getSource();
+        Engine.getInstance().setSpeed(GameSpeed.fromString(clickedButton.getUserData().toString()));
     }
 }

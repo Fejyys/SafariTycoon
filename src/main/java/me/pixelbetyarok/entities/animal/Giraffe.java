@@ -31,7 +31,10 @@ public class Giraffe extends Herbivore {
     // endregion
 
     // region Getters and Setters
-    // TODO: Add getters and setters
+    public int getMaxAge()
+    {
+        return 25;
+    }
     // endregion
     
 }
