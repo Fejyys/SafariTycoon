@@ -139,6 +139,9 @@ public abstract class EntityLogic {
     public boolean handleNeeds() { throw new UnsupportedOperationException("Not implemented"); }
     public boolean increaseAge() { throw new UnsupportedOperationException("Not implemented"); }
 
+    public Entity getEntity() {
+        return entity;
+    }
 
     // endregion
 }
