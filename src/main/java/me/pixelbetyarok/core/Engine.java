@@ -31,6 +31,7 @@ public class Engine { // TODO: rename?
     private Difficulty DIFFICULTY;
     private Money money;
     private long seed;
+    private int jeepAmount;
 
     //For further Money update, use:
         /*
@@ -49,6 +50,7 @@ public class Engine { // TODO: rename?
         herbivores = new ArrayList<>();
         carnivores = new ArrayList<>();
         speed = GameSpeed.HOUR;
+        jeepAmount = 0;
     }
 
     private static Engine instance;
@@ -239,6 +241,15 @@ public class Engine { // TODO: rename?
 
         // TODO: Handle animal needs, entity movements, tourists spawning.
         GameMenuController.instance.updateTime(newCalendar);
+    }
+
+    public void buyJeep()
+    {
+     if(money.moreThanOrEqual(250) && jeepAmount < 15)
+     {
+         money.changeMoney(-250);
+         jeepAmount++;
+     }
     }
     // endregion
 }

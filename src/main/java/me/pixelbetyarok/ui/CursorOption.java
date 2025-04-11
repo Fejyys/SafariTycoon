@@ -8,6 +8,13 @@ public enum CursorOption
     TREE,
     WATER,
     REMOVE,
+    GIRAFFE,
+    ELEPHANT,
+    ZEBRA,
+    GEPARD,
+    HYENA,
+    LION,
+    RANGER,
     NONE;
 
     public static CursorOption toCursorOption(final String value)
@@ -19,6 +26,13 @@ public enum CursorOption
             case "Tree" -> TREE;
             case "Water" -> WATER;
             case "Remove" -> REMOVE;
+            case "Giraffe" -> GIRAFFE;
+            case "Elephant" -> ELEPHANT;
+            case "Zebra" -> ZEBRA;
+            case "Gepard" -> GEPARD;
+            case "Hyena" -> HYENA;
+            case "Lion" -> LION;
+            case "Ranger" -> RANGER;
             default -> NONE;
         };
     }
