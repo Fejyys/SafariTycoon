@@ -1,13 +1,16 @@
 package me.pixelbetyarok.core;
 
+import me.pixelbetyarok.ui.CursorOption;
 import me.pixelbetyarok.ui.GameMenuController;
 import com.almasb.fxgl.entity.Entity;
 import me.pixelbetyarok.entities.factory.GameEntityComponent;
 import me.pixelbetyarok.world.Map;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Tile;
-
+import com.almasb.fxgl.dsl.FXGL;
 import java.util.*;
+
+import static com.almasb.fxgl.dsl.FXGLForKtKt.spawn;
 
 public class Engine { // TODO: rename?
 
@@ -25,6 +28,8 @@ public class Engine { // TODO: rename?
     private int visitors;
     private ArrayList<Entity> herbivores;
     private ArrayList<Entity> carnivores;
+    private ArrayList<Entity> rangers;
+    private ArrayList<Entity> poachers;
     private Integer timeWin;
     private GameSpeed speed;
     private Map map;
@@ -49,6 +54,8 @@ public class Engine { // TODO: rename?
         money = new Money(9876);
         herbivores = new ArrayList<>();
         carnivores = new ArrayList<>();
+        rangers = new ArrayList<>();
+        poachers = new ArrayList<>();
         speed = GameSpeed.HOUR;
         jeepAmount = 0;
     }
@@ -140,6 +147,12 @@ public class Engine { // TODO: rename?
         return herbivores.remove(herbivore);
     }
 
+    public void addPoacher(Entity poacher) {poachers.add(poacher);}
+
+    public boolean removePoacher(Entity poacher) { return poachers.remove(poacher); }
+
+    public void addRanger(Entity ranger) {rangers.add(ranger);}
+    public boolean removeRanger(Entity ranger) { return rangers.remove(ranger); }
     public void addCarnivore(Entity carnivore) {
         carnivores.add(carnivore);
     }
@@ -236,6 +249,8 @@ public class Engine { // TODO: rename?
             }
         }
         for(Entity herbivore : herbivores) herbivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
+        for(Entity poacher : poachers) poacher.getComponent(GameEntityComponent.class).getLogic().update(tpf);
+        for(Entity ranger : rangers) ranger.getComponent(GameEntityComponent.class).getLogic().update(tpf);
         for(Entity carnivore : carnivores) carnivore.getComponent(GameEntityComponent.class).getLogic().update(tpf);
         time = newTime;
 
@@ -251,5 +266,39 @@ public class Engine { // TODO: rename?
          jeepAmount++;
      }
     }
-    // endregion
+
+    public void buyEntity(Tile tile, CursorOption cursorBehaviour)
+    {
+        int cost = 0;
+        String entityname = "";
+        int coordX = tile.getPosX()*64;
+        int coordY = tile.getPosY()*64;
+        boolean carnivore = false, herbivore = false;
+        switch(cursorBehaviour) {
+            case LION -> {cost = 150; entityname = "lion"; carnivore = true;}
+            case HYENA -> {cost = 125; entityname = "hyena"; carnivore = true;}
+            case GEPARD -> {cost = 100; entityname = "gepard"; carnivore = true;}
+            case ELEPHANT -> {cost = 150; entityname = "elephant"; herbivore = true;}
+            case GIRAFFE -> {cost = 125; entityname = "giraffe"; herbivore = true;}
+            case ZEBRA -> {cost = 100; entityname = "zebra"; herbivore = true;}
+            case RANGER -> {cost = 250; entityname = "ranger";}
+        }
+        if(money.moreThanOrEqual(cost))
+        {
+            if(carnivore)
+            {
+                instance.addCarnivore(spawn(entityname,coordX,coordY));
+            }
+            else if(herbivore)
+            {
+                instance.addHerbivore(spawn(entityname,coordX,coordY));
+            }
+            else
+            {
+                instance.addRanger(spawn(entityname,coordX,coordY));
+            }
+            money.changeMoney(-cost);
+
+        }
+    }
 }

@@ -81,7 +81,7 @@ public class Pixelbetyarok extends GameApplication {
             minimapViewBottom = (GridPane) gameUI.lookup("#minimapViewBottom");
             gameUI.setViewOrder(10);
             FXGL.getGameScene().getContentRoot().getChildren().add(gameUI); //TODO: separate ui and map
-            // Engine.getInstance().addHerbivore(spawn("elephant", 10, 10));
+            Engine.getInstance().addHerbivore(spawn("elephant", 10, 10));
 
             GameMenuController.instance.updateMoneyDisplay();
         }

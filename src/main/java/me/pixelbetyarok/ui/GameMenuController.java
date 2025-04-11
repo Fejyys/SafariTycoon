@@ -192,17 +192,12 @@ public class GameMenuController implements UIController
             case CursorOption.REMOVE -> Engine.getInstance().buyLand(tile,Nature.EMPTY);
             default ->
             {
-            // handleEntitySpawn(tile, cursorBehaviour);
+             Engine.getInstance().buyEntity(tile, cursorBehaviour);
 
             }
         }
         updateMoneyDisplay();
         tile.updateView();
-
-    }
-
-    private void handleEntitySpawn(Tile tile, CursorOption cursorBehaviour)
-    {
 
     }
 
