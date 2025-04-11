@@ -17,7 +17,7 @@ public class GameEntityComponent extends Component {
 
     @Override
     public void onUpdate(double tpf) {
-        logic.update(tpf);
+        logic.onUpdate(tpf);
     }
 
     public EntityLogic getLogic() { return logic; }

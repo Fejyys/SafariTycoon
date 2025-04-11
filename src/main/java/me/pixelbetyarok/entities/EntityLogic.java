@@ -36,7 +36,7 @@ public abstract class EntityLogic {
     // endregion
 
     // region functions
-    public void update(double tpf) {
+    public void onUpdate(double tpf) {
         move(tpf);
     }
 
