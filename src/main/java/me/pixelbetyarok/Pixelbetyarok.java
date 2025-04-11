@@ -5,14 +5,26 @@ import com.almasb.fxgl.app.GameSettings;
 import com.almasb.fxgl.dsl.FXGL;
 import com.almasb.fxgl.input.Input;
 import com.almasb.fxgl.input.UserAction;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.GridPane;
+import me.pixelbetyarok.core.Difficulty;
 import me.pixelbetyarok.core.Engine;
+import me.pixelbetyarok.core.GameSpeed;
+import me.pixelbetyarok.entities.factory.EntityType;
 import me.pixelbetyarok.entities.factory.GameEntityFactory;
+import me.pixelbetyarok.ui.CursorOption;
 import me.pixelbetyarok.ui.ParkSceneFactory;
+import me.pixelbetyarok.util.Decision;
+import me.pixelbetyarok.util.serialization.EnumTypeAdapter;
+import me.pixelbetyarok.util.serialization.PolymorphicListTypeAdapterFactory;
+import me.pixelbetyarok.util.serialization.RuntimeTypeAdapterFactory;
+import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
+import me.pixelbetyarok.world.Terrain;
 import me.pixelbetyarok.world.Tile;
 import me.pixelbetyarok.ui.GameMenuController;
 
@@ -24,6 +36,17 @@ import static com.almasb.fxgl.dsl.FXGLForKtKt.*;
 public class Pixelbetyarok extends GameApplication {
 
     private static Pixelbetyarok instance;
+    private static final Gson gsonInstance = new GsonBuilder()
+            .registerTypeAdapterFactory(new RuntimeTypeAdapterFactory<>(Engine.class, "@type"))
+            .registerTypeAdapterFactory(new PolymorphicListTypeAdapterFactory<>(Engine.class, "@type"))
+            .registerTypeAdapter(Difficulty.class, new EnumTypeAdapter<>(Difficulty.class))
+            .registerTypeAdapter(GameSpeed.class, new EnumTypeAdapter<>(GameSpeed.class))
+            .registerTypeAdapter(EntityType.class, new EnumTypeAdapter<>(EntityType.class))
+            .registerTypeAdapter(CursorOption.class, new EnumTypeAdapter<>(CursorOption.class))
+            .registerTypeAdapter(Decision.class, new EnumTypeAdapter<>(Decision.class))
+            .registerTypeAdapter(Nature.class, new EnumTypeAdapter<>(Nature.class))
+            .registerTypeAdapter(Terrain.class, new EnumTypeAdapter<>(Terrain.class))
+            .create();
 
     private static final int MAP_PADDING = 200;
     private static final int MAP_MOVEMENT_SPEED = 20;
@@ -40,6 +63,10 @@ public class Pixelbetyarok extends GameApplication {
 
     public static Pixelbetyarok getInstance() {
         return instance;
+    }
+
+    public static Gson getGsonInstance() {
+        return gsonInstance;
     }
 
     public Point getMapViewportOffset() {
@@ -81,7 +108,7 @@ public class Pixelbetyarok extends GameApplication {
             minimapViewBottom = (GridPane) gameUI.lookup("#minimapViewBottom");
             gameUI.setViewOrder(10);
             FXGL.getGameScene().getContentRoot().getChildren().add(gameUI); //TODO: separate ui and map
-            Engine.getInstance().addHerbivore(spawn("elephant", 10, 10));
+            Engine.getInstance().spawn("elephant", 0, 0);
 
             GameMenuController.instance.updateMoneyDisplay();
         }
