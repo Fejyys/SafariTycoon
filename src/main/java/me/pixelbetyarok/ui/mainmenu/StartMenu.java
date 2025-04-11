@@ -75,7 +75,7 @@ public class StartMenu extends Pane{
             saveName.setText("");
             root.showMainMenu();
             nameError.setVisible(false);
-            root.startNewGame(gameName, Difficulty.fromString(difficulties.getValue()));
+            root.startNewGame(gameName, Difficulty.valueOf(difficulties.getValue()));
         }
     }
 }
