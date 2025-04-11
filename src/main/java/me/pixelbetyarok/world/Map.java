@@ -25,6 +25,10 @@ public class Map {
         return tiles;
     }
 
+    public Tile getTile(Point point)
+    {
+        return tiles.get(point.getY()).get(point.getX());
+    }
     public Tile getEntrance() {
         return entrance;
     }

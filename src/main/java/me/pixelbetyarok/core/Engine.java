@@ -6,6 +6,7 @@ import com.almasb.fxgl.entity.Entity;
 import me.pixelbetyarok.entities.factory.GameEntityComponent;
 import me.pixelbetyarok.world.Map;
 import me.pixelbetyarok.world.Nature;
+import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
 import com.almasb.fxgl.dsl.FXGL;
 import java.util.*;
@@ -35,6 +36,8 @@ public class Engine {
     private Difficulty DIFFICULTY;
     private Money money;
     private long seed;
+    private boolean hasValidPaths;
+    private ArrayList<ArrayList<Point>> validPaths;
     private int jeepAmount;
 
     //For further Money update, use:
@@ -55,6 +58,7 @@ public class Engine {
         carnivores = new ArrayList<>();
         rangers = new ArrayList<>();
         poachers = new ArrayList<>();
+        validPaths = new ArrayList<>();
         speed = GameSpeed.HOUR;
         jeepAmount = 0;
     }
@@ -75,7 +79,7 @@ public class Engine {
     }
 
     public void buyLand(Tile tile, Nature nature) {
-        if(tile.getNature() != nature) {
+        if(tile.getNature() != nature && tile != map.getEntrance() && tile != map.getExit()) {
             switch (nature) {
                 case Nature.GRASS -> {
                     if (money.moreThanOrEqual(300)) {
@@ -89,36 +93,74 @@ public class Engine {
                         money.changeMoney(-450);
                     }
                 }
-                case Nature.TREE ->
-                {
-                    if(money.moreThanOrEqual(600))
-                    {
+                case Nature.TREE -> {
+                    if (money.moreThanOrEqual(600)) {
                         tile.setNature(Nature.TREE);
                         money.changeMoney(-600);
                     }
                 }
-                case Nature.ROAD ->
-                {
-                    if(money.moreThanOrEqual(100))
-                    {
+                case Nature.ROAD -> {
+                    if (money.moreThanOrEqual(100)) {
                         tile.setNature(Nature.ROAD);
                         money.changeMoney(-100);
                     }
                 }
-                case Nature.WATER ->
-                {
-                    if(money.moreThanOrEqual(500))
-                    {
+                case Nature.WATER -> {
+                    if (money.moreThanOrEqual(500)) {
                         tile.setNature(Nature.WATER);
                         money.changeMoney(-500);
                     }
                 }
                 case Nature.EMPTY -> tile.setNature(Nature.EMPTY);
-
             }
+
         }
+        validPaths = checkForValidPaths(getMap().getEntrance());
     }
 
+    public static ArrayList<ArrayList<Point>> checkForValidPaths(Tile startpos)
+    {
+        ArrayList<ArrayList<Point>> validPaths = new ArrayList<>();
+        boolean[][] visited = new boolean[MAP_WIDTH][MAP_HEIGHT];
+
+        ArrayList<ArrayList<Tile>> map = instance.getMap().getTiles();
+        ArrayList<Point> currentPath = new ArrayList<>();
+        dfs(map,instance.getMap().getEntrance().getPosX(),instance.getMap().getEntrance().getPosY(), visited, currentPath, validPaths);
+        if(!instance.getValidPaths().isEmpty())
+        {
+            instance.hasValidPaths = true;
+        }
+        else
+        {
+            instance.hasValidPaths = false;
+        }
+        return validPaths;
+    }
+    private static void dfs(ArrayList<ArrayList<Tile>> map, int x, int y, boolean[][] visited, ArrayList<Point> currentPath, ArrayList<ArrayList<Point>> validPaths)
+    {
+        if(x < 0 || y < 0 || x >= MAP_WIDTH || y >= MAP_HEIGHT || visited[x][y] || map.get(y).get(x).getNature() != Nature.ROAD)
+        {
+            return;
+        }
+        currentPath.add(new Point(x, y));
+        visited[x][y] = true;
+
+        if(x == Engine.getInstance().getMap().getExit().getPosX() && y == Engine.getInstance().getMap().getExit().getPosY())
+        {
+            validPaths.add(new ArrayList<>(currentPath));
+        }
+        else
+        {
+            dfs(map,x+1,y,visited,currentPath,validPaths);
+            dfs(map, x-1,y,visited,currentPath,validPaths);
+            dfs(map,x,y-1,visited,currentPath,validPaths);
+            dfs(map,x,y+1,visited,currentPath,validPaths);
+        }
+
+        currentPath.remove(currentPath.size()-1);
+        visited[x][y] = false;
+
+    }
     // region functions
     public int gameOverCondition() {
         return 0;
@@ -294,5 +336,9 @@ public class Engine {
             money.changeMoney(-cost);
 
         }
+    }
+    public ArrayList<ArrayList<Point>> getValidPaths()
+    {
+        return validPaths;
     }
 }
