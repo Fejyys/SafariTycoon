@@ -1,5 +1,7 @@
 package me.pixelbetyarok.core;
 
+import me.pixelbetyarok.entities.animal.Animal;
+import me.pixelbetyarok.entities.animal.Group;
 import me.pixelbetyarok.ui.CursorOption;
 import me.pixelbetyarok.ui.GameMenuController;
 import com.almasb.fxgl.entity.Entity;
@@ -29,6 +31,7 @@ public class Engine {
     private ArrayList<Entity> carnivores;
     private ArrayList<Entity> rangers;
     private ArrayList<Entity> poachers;
+    private ArrayList<Group> groups;
     private Integer timeWin;
     private GameSpeed speed;
     private Map map;
@@ -55,6 +58,7 @@ public class Engine {
         carnivores = new ArrayList<>();
         rangers = new ArrayList<>();
         poachers = new ArrayList<>();
+        groups = new ArrayList<>();
         speed = GameSpeed.HOUR;
         jeepAmount = 0;
     }
@@ -135,6 +139,7 @@ public class Engine {
 
     public void addHerbivore(Entity herbivore) {
         herbivores.add(herbivore);
+        groups.add(herbivore.getComponent(GameEntityComponent.class).getLogic().getGroup());
     }
 
     public boolean removeHerbivore(Entity herbivore) {
@@ -149,6 +154,7 @@ public class Engine {
     public boolean removeRanger(Entity ranger) { return rangers.remove(ranger); }
     public void addCarnivore(Entity carnivore) {
         carnivores.add(carnivore);
+        groups.add(carnivore.getComponent(GameEntityComponent.class).getLogic().getGroup());
     }
 
     public boolean removeCarnivore(Entity carnivore) {
@@ -217,8 +223,6 @@ public class Engine {
         {
             for(Entity herbivore : herbivores) if(!herbivore.getComponent(GameEntityComponent.class).getLogic().handleNeeds()) deadHerbivores.add(herbivore);
             for(Entity carnivore : carnivores) if(!carnivore.getComponent(GameEntityComponent.class).getLogic().handleNeeds()) deadCarnivores.add(carnivore);
-
-
         }
         if(oldCalendar.get(Calendar.MONTH) != newCalendar.get(Calendar.MONTH))
         {
@@ -235,17 +239,23 @@ public class Engine {
         {
             for(Entity herbivore : deadHerbivores) {
                 herbivores.remove(herbivore);
+                if(herbivore.getComponent(GameEntityComponent.class).getLogic() instanceof Animal)
+                    ((Animal) herbivore.getComponent(GameEntityComponent.class).getLogic()).getGroup().removeAnimal((Animal) herbivore.getComponent(GameEntityComponent.class).getLogic());
                 herbivore.removeFromWorld();
             }
             for(Entity carnivore : deadCarnivores) {
                 carnivores.remove(carnivore);
+                if(carnivore.getComponent(GameEntityComponent.class).getLogic() instanceof Animal)
+                    ((Animal) carnivore.getComponent(GameEntityComponent.class).getLogic()).getGroup().removeAnimal((Animal) carnivore.getComponent(GameEntityComponent.class).getLogic());
                 carnivore.removeFromWorld();
             }
         }
-        for(Entity herbivore : herbivores) herbivore.getComponent(GameEntityComponent.class).getLogic().onUpdate(tpf);
+        for(Group group : groups)
+        {
+            group.onUpdate(tpf);
+        }
         for(Entity poacher : poachers) poacher.getComponent(GameEntityComponent.class).getLogic().onUpdate(tpf);
         for(Entity ranger : rangers) ranger.getComponent(GameEntityComponent.class).getLogic().onUpdate(tpf);
-        for(Entity carnivore : carnivores) carnivore.getComponent(GameEntityComponent.class).getLogic().onUpdate(tpf);
         time = newTime;
 
         // TODO: Handle animal needs, entity movements, tourists spawning.
