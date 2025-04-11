@@ -17,9 +17,10 @@ public abstract class Herbivore extends Animal {
     }
     // region functions
     @Override
-    public void onUpdate(double tpf) {
-        super.onUpdate(tpf);
+    public boolean onUpdate(double tpf) {
         checkForFood();
+        return super.onUpdate(tpf);
+
     }
 
     protected void checkForFood() {
