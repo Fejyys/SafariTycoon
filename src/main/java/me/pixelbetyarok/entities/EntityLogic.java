@@ -8,6 +8,7 @@ import com.almasb.fxgl.pathfinding.astar.AStarGrid;
 import com.almasb.fxgl.pathfinding.astar.AStarPathfinder;
 import me.pixelbetyarok.Pixelbetyarok;
 import me.pixelbetyarok.core.Engine;
+import me.pixelbetyarok.entities.animal.Group;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
@@ -20,9 +21,9 @@ public abstract class EntityLogic {
     protected Point position;
     protected ArrayList<Point> pathToTarget;
     protected Point target;
-
     protected double baseSpeed;
     protected Entity entity;
+
     // endregion
 
     // region constructor
@@ -36,8 +37,8 @@ public abstract class EntityLogic {
     // endregion
 
     // region functions
-    public void onUpdate(double tpf) {
-        move(tpf);
+    public boolean onUpdate(double tpf) {
+        return move(tpf);
     }
 
     public void bindEntity(Entity entity) {
@@ -45,6 +46,7 @@ public abstract class EntityLogic {
     }
 
     public void setTarget(Point target) {
+        if(this.target == target) return;
         this.target = target;
         if (target != null)
             pathToTarget = findPathTo(target);
@@ -80,7 +82,7 @@ public abstract class EntityLogic {
         return path;
     }
 
-    protected void move(double tpf) {
+    protected boolean move(double tpf) {
         if (pathToTarget != null && !pathToTarget.isEmpty()) {
             Point next = pathToTarget.getFirst();
             Point currentTile = getTilePosition();
@@ -98,7 +100,7 @@ public abstract class EntityLogic {
                 if (pathToTarget.isEmpty()) {
                     position.setX(next.getX() * Tile.SIZE);
                     position.setY(next.getY() * Tile.SIZE);
-                    return;
+                    return true;
                 }
 
                 next = pathToTarget.getFirst();
@@ -124,13 +126,19 @@ public abstract class EntityLogic {
 
         this.entity.setX(position.getX() - Pixelbetyarok.getInstance().getMapViewportOffset().getX());
         this.entity.setY(position.getY() - Pixelbetyarok.getInstance().getMapViewportOffset().getY());
-
+        return false;
     }
 
     public Point getTilePosition() {
         return new Point(this.position.getX() / Tile.SIZE, this.position.getY() / Tile.SIZE);
     }
+
+    // endregion
+    public Group getGroup() {throw new UnsupportedOperationException("Not implemented");}
+
     public boolean handleNeeds() { throw new UnsupportedOperationException("Not implemented"); }
     public boolean increaseAge() { throw new UnsupportedOperationException("Not implemented"); }
+
+
     // endregion
 }

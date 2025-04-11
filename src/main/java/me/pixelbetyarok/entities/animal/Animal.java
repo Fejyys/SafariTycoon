@@ -4,6 +4,7 @@ package me.pixelbetyarok.entities.animal;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.entities.EntityLogic;
 import me.pixelbetyarok.interfaces.Purchasable;
+import me.pixelbetyarok.util.Decision;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
@@ -42,13 +43,14 @@ public abstract class Animal extends EntityLogic implements Purchasable {
         }
     }
     // endregion
-
     // region functions
     @Override
     public boolean handleNeeds()
     {
         thirst-= Engine.getInstance().getDifficulty().getModifier();
         hunger-=Engine.getInstance().getDifficulty().getModifier()*1.33;
+        if(hunger < 100) group.addDecision(Decision.HUNGER);
+        if(thirst < 100) group.addDecision(Decision.THIRST);
         return !(thirst <= 0) && !(hunger <= 0);
     }
     @Override
@@ -68,9 +70,9 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     protected abstract int getMaxAge();
 
     @Override
-    public void onUpdate(double tpf) {
-        move(tpf);
+    public boolean onUpdate(double tpf) {
         checkAndRememberSurroundings();
+        return move(tpf);
     }
 
     public void checkAndRememberSurroundings() {
@@ -135,6 +137,7 @@ public abstract class Animal extends EntityLogic implements Purchasable {
         this.group = group;
     }
 
+    @Override
     public Group getGroup() {
         return group;
     }
