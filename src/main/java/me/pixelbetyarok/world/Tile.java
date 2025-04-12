@@ -7,7 +7,7 @@ import me.pixelbetyarok.interfaces.Purchasable;
 public class Tile implements Purchasable {
     // region fields
     public static final int SIZE = 64;
-    private int resource;
+    private double resource;
     private final int posX;
     private final int posY;
     private final double height;
@@ -43,9 +43,9 @@ public class Tile implements Purchasable {
 
         this.resource = switch (this.nature) {
             case EMPTY -> 0;
-            case GRASS -> 10;
-            case BUSH -> 5;
-            case TREE -> 3;
+            case GRASS -> 100;
+            case BUSH -> 500;
+            case TREE -> 1000;
             case ROAD -> 0;
             case WATER -> 0;
         };
@@ -85,7 +85,7 @@ public class Tile implements Purchasable {
         this.nature = nature;
     }
 
-    public int getResource() {
+    public double getResource() {
         return resource;
     }
 
@@ -113,6 +113,17 @@ public class Tile implements Purchasable {
 
     public int getPosY() {
         return posY;
+    }
+
+    public void drainResource(double consumeAmount)
+    {
+        resource -= consumeAmount;
+        if(resource < 0)
+        {
+            this.nature = Nature.EMPTY;
+            resource = 0;
+            updateView();
+        }
     }
     // endregion
 }
