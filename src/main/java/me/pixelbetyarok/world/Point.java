@@ -31,6 +31,10 @@ public class Point {
     public void setY(int y) {
         this.y = y;
     }
+
+    public double angleTo(Point other) {
+        return Math.atan2(other.y - this.y, other.x - this.x);
+    }
     // endregion
 
 

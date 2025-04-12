@@ -1,6 +1,9 @@
 package me.pixelbetyarok.entities.animal;
 
+import javafx.scene.image.Image;
 import me.pixelbetyarok.world.Point;
+
+import java.util.Objects;
 
 public class Hyena extends Carnivore {
     // region fields
@@ -34,6 +37,16 @@ public class Hyena extends Carnivore {
     public int getMaxAge()
     {
         return 12;
+    }
+
+    private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/animal/carnivore/Hyena.png")).toString());
+    @Override
+    protected Image getImage() {
+        return IMAGE;
+    }
+    @Override
+    protected int getSize() {
+        return 40;
     }
     // endregion
     

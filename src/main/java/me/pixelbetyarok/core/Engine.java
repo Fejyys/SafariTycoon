@@ -1,6 +1,6 @@
 package me.pixelbetyarok.core;
 
-import com.almasb.fxgl.entity.Entity;
+import me.pixelbetyarok.Pixelbetyarok;
 import me.pixelbetyarok.entities.EntityLogic;
 import me.pixelbetyarok.entities.Poacher;
 import me.pixelbetyarok.entities.Ranger;
@@ -75,14 +75,14 @@ public class Engine {
         for(Group group : instance.groups) {
             for(Animal animal : group.getAnimals()) {
                 animal.setGroup(group);
-                animal.bindEntity(new Entity());
+                animal.createView();
             }
         }
         for(Poacher poacher : instance.poachers) {
-            poacher.bindEntity(new Entity());
+            poacher.createView();
         }
         for(Ranger ranger : instance.rangers) {
-            ranger.bindEntity(new Entity());
+            ranger.createView();
         }
     }
 
@@ -283,7 +283,6 @@ public class Engine {
 
         for(Animal animal : deadAnimals) {
             animal.getGroup().removeAnimal(animal);
-            animal.getEntity().removeFromWorld();
         }
 
         for(Group group : groups) group.onUpdate(tpf);
@@ -310,13 +309,16 @@ public class Engine {
             Group group = new Group(animal);
             groups.add(group);
         }
-        else if(spawnedEntity instanceof Ranger ranger) {
+        else if(spawnedEntity instanceof Ranger ranger)
             rangers.add(ranger);
-        }
-        else if(spawnedEntity instanceof Poacher poacher) {
+        else if(spawnedEntity instanceof Poacher poacher)
             poachers.add(poacher);
-        }
+        Pixelbetyarok.getInstance().getEntityPane().getChildren().add(spawnedEntity.getView());
         return spawnedEntity;
+    }
+
+    public void despawn(EntityLogic entity) {
+        Pixelbetyarok.getInstance().getEntityPane().getChildren().remove(entity.getView());
     }
 
     public void buyEntity(Tile tile, CursorOption cursorBehaviour)
@@ -343,4 +345,5 @@ public class Engine {
     public ArrayList<ArrayList<Point>> getValidPaths() {
         return validPaths;
     }
+
 }

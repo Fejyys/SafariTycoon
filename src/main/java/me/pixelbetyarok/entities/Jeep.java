@@ -7,9 +7,11 @@ import com.almasb.fxgl.pathfinding.CellState;
 import com.almasb.fxgl.pathfinding.astar.AStarCell;
 import com.almasb.fxgl.pathfinding.astar.AStarGrid;
 import com.almasb.fxgl.pathfinding.astar.AStarPathfinder;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import me.pixelbetyarok.core.Engine;
+import me.pixelbetyarok.entities.animal.Gepard;
 import me.pixelbetyarok.interfaces.Purchasable;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
@@ -17,6 +19,7 @@ import me.pixelbetyarok.world.Tile;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 
 public class Jeep extends EntityLogic implements Purchasable {
@@ -84,6 +87,14 @@ public class Jeep extends EntityLogic implements Purchasable {
     // endregion
 
     // region Getters and Setters
-    // TODO: Add getters and setters
+    private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/humans/Ranger.png")).toString());
+    @Override
+    protected Image getImage() {
+        return IMAGE;
+    }
+    @Override
+    protected int getSize() {
+        return 56;
+    }
     // endregion    
 }

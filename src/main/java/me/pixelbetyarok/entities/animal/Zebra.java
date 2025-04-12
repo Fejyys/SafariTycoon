@@ -1,6 +1,9 @@
 package me.pixelbetyarok.entities.animal;
 
+import javafx.scene.image.Image;
 import me.pixelbetyarok.world.Point;
+
+import java.util.Objects;
 
 public class Zebra extends Herbivore {
     // region fields
@@ -33,6 +36,16 @@ public class Zebra extends Herbivore {
     public int getMaxAge()
     {
         return 30;
+    }
+
+    private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/animal/herbivore/Zebra.png")).toString());
+    @Override
+    protected Image getImage() {
+        return IMAGE;
+    }
+    @Override
+    protected int getSize() {
+        return 52;
     }
     // endregion
     

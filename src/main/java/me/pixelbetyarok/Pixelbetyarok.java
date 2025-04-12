@@ -11,6 +11,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 import me.pixelbetyarok.core.Difficulty;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.core.GameSpeed;
@@ -59,6 +60,7 @@ public class Pixelbetyarok extends GameApplication {
     private GridPane minimapViewRight;
     private GridPane minimapViewTop;
     private GridPane minimapViewBottom;
+    private Pane entityPane;
 
 
     public static Pixelbetyarok getInstance() {
@@ -71,6 +73,10 @@ public class Pixelbetyarok extends GameApplication {
 
     public Point getMapViewportOffset() {
         return mapViewportOffset;
+    }
+
+    public Pane getEntityPane() {
+        return entityPane;
     }
 
     @Override
@@ -106,8 +112,8 @@ public class Pixelbetyarok extends GameApplication {
             minimapViewRight = (GridPane) gameUI.lookup("#minimapViewRight");
             minimapViewTop = (GridPane) gameUI.lookup("#minimapViewTop");
             minimapViewBottom = (GridPane) gameUI.lookup("#minimapViewBottom");
-            gameUI.setViewOrder(10);
-            FXGL.getGameScene().getContentRoot().getChildren().add(gameUI); //TODO: separate ui and map
+            entityPane = (Pane) gameUI.lookup("#entityPane");
+            FXGL.getGameScene().getContentRoot().getChildren().add(gameUI);
             Engine.getInstance().spawn("elephant", 0, 0);
 
             GameMenuController.instance.updateMoneyDisplay();
@@ -178,6 +184,9 @@ public class Pixelbetyarok extends GameApplication {
         ));
         mapGridPane.setTranslateX(-mapViewportOffset.getX());
         mapGridPane.setTranslateY(-mapViewportOffset.getY());
+
+        entityPane.setTranslateX(-mapViewportOffset.getX());
+        entityPane.setTranslateY(-mapViewportOffset.getY());
 
 
             minimapViewLeft.setTranslateX(mapViewportOffset.getX()/5.9 + 4);

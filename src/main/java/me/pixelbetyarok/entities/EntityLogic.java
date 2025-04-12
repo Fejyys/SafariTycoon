@@ -1,12 +1,13 @@
 package me.pixelbetyarok.entities;
 
 import com.almasb.fxgl.core.collection.grid.NeighborDirection;
-import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.pathfinding.CellState;
 import com.almasb.fxgl.pathfinding.astar.AStarCell;
 import com.almasb.fxgl.pathfinding.astar.AStarGrid;
 import com.almasb.fxgl.pathfinding.astar.AStarPathfinder;
-import me.pixelbetyarok.Pixelbetyarok;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.entities.animal.Group;
 import me.pixelbetyarok.world.Nature;
@@ -22,7 +23,8 @@ public abstract class EntityLogic {
     protected ArrayList<Point> pathToTarget;
     protected Point target;
     protected double baseSpeed;
-    protected transient Entity entity;
+    protected double rotation = Math.random();
+    protected transient Pane view;
 
     // endregion
 
@@ -33,6 +35,7 @@ public abstract class EntityLogic {
         this.position = position;
         this.pathToTarget = new ArrayList<>();
         this.target = null;
+        createView();
     }
     // endregion
 
@@ -41,8 +44,20 @@ public abstract class EntityLogic {
         return move(tpf);
     }
 
-    public void bindEntity(Entity entity) {
-        this.entity = entity;
+    protected abstract Image getImage();
+    protected abstract int getSize();
+
+    public void createView() {
+        view = new Pane();
+        ImageView imageView = new ImageView(getImage());
+        imageView.setFitWidth(getSize());
+        imageView.setFitHeight(getSize());
+        imageView.setPreserveRatio(true);
+        view.getChildren().add(imageView);
+    }
+
+    public Pane getView() {
+        return view;
     }
 
     public void setTarget(Point target) {
@@ -83,6 +98,8 @@ public abstract class EntityLogic {
     }
 
     protected boolean move(double tpf) {
+        Point lastPosition = new Point(position.getX(), position.getY());
+
         if (pathToTarget != null && !pathToTarget.isEmpty()) {
             Point next = pathToTarget.getFirst();
             Point currentTile = getTilePosition();
@@ -123,9 +140,10 @@ public abstract class EntityLogic {
             position.setX((int) (px + moveX));
             position.setY((int) (py + moveY));
         }
-
-        this.entity.setX(position.getX() - Pixelbetyarok.getInstance().getMapViewportOffset().getX());
-        this.entity.setY(position.getY() - Pixelbetyarok.getInstance().getMapViewportOffset().getY());
+        this.view.setTranslateX(position.getX());
+        this.view.setTranslateY(position.getY());
+        rotation = Math.toDegrees(lastPosition.angleTo(position) - Math.PI / 2);
+        this.view.setRotate(rotation);
         return false;
     }
 
@@ -138,10 +156,6 @@ public abstract class EntityLogic {
 
     public boolean handleNeeds() { throw new UnsupportedOperationException("Not implemented"); }
     public boolean increaseAge() { throw new UnsupportedOperationException("Not implemented"); }
-
-    public Entity getEntity() {
-        return entity;
-    }
 
     // endregion
 }
