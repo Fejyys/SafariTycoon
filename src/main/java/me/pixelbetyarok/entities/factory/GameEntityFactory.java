@@ -21,7 +21,7 @@ public class GameEntityFactory implements EntityFactory {
 
         return entityBuilder(data)
                 .type(EntityType.HERBIVORE)
-                .viewWithBBox(new Rectangle(40, 40, Color.GRAY)) // TODO: Add image
+                .viewWithBBox(getClass().getResource("/assets/graphics/animal/herbivore/Elephant.png"))
                 .with(new GameEntityComponent(logic))
                 .build();
     }
@@ -32,7 +32,7 @@ public class GameEntityFactory implements EntityFactory {
 
         return entityBuilder(data)
                 .type(EntityType.CARNIVORE)
-                .viewWithBBox(new Rectangle(40, 40, Color.YELLOW)) // TODO: Add image
+                .viewWithBBox(getClass().getResource("/assets/graphics/animal/carnivore/Lion.png"))
                 .with(new GameEntityComponent(logic))
                 .build();
     }
@@ -43,7 +43,7 @@ public class GameEntityFactory implements EntityFactory {
 
         return entityBuilder(data)
                 .type(EntityType.CARNIVORE)
-                .viewWithBBox(new Rectangle(40, 40, Color.ORANGE)) // TODO: Add image
+                .viewWithBBox(getClass().getResource("/assets/graphics/animal/carnivore/Gepard.png"))
                 .with(new GameEntityComponent(logic))
                 .build();
     }
@@ -54,7 +54,7 @@ public class GameEntityFactory implements EntityFactory {
 
         return entityBuilder(data)
                 .type(EntityType.HERBIVORE)
-                .viewWithBBox(new Rectangle(40, 40, Color.WHITE)) // TODO: Add image
+                .viewWithBBox(getClass().getResource("/assets/graphics/animal/herbivore/Zebra.png"))
                 .with(new GameEntityComponent(logic))
                 .build();
     }
@@ -65,7 +65,7 @@ public class GameEntityFactory implements EntityFactory {
 
         return entityBuilder(data)
                 .type(EntityType.HERBIVORE)
-                .viewWithBBox(new Rectangle(40, 40, Color.YELLOW)) // TODO: Add image
+                .viewWithBBox(getClass().getResource("/assets/graphics/animal/herbivore/Giraffe.png"))
                 .with(new GameEntityComponent(logic))
                 .build();
     }
@@ -76,7 +76,7 @@ public class GameEntityFactory implements EntityFactory {
 
         return entityBuilder(data)
                 .type(EntityType.CARNIVORE)
-                .viewWithBBox(new Rectangle(40, 40, Color.BROWN)) // TODO: Add image
+                .viewWithBBox(getClass().getResource("/assets/graphics/animal/carnivore/Hyena.png"))
                 .with(new GameEntityComponent(logic))
                 .build();
     }
@@ -87,7 +87,7 @@ public class GameEntityFactory implements EntityFactory {
 
         return entityBuilder(data)
                 .type(EntityType.JEEP)
-                .viewWithBBox(new Rectangle(40, 40, Color.BLUE)) // TODO: Add image
+                .viewWithBBox(getClass().getResource("/assets/graphics/jeep/Jeep_f_0_m_0.png"))
                 .with(new GameEntityComponent(logic))
                 .build();
     }
@@ -98,7 +98,7 @@ public class GameEntityFactory implements EntityFactory {
 
         return entityBuilder(data)
                 .type(EntityType.RANGER)
-                .viewWithBBox(new Rectangle(40, 40, Color.GREEN)) // TODO: Add image
+                .viewWithBBox(getClass().getResource("/assets/graphics/humans/Ranger.png"))
                 .with(new GameEntityComponent(logic))
                 .build();
     }
@@ -109,7 +109,7 @@ public class GameEntityFactory implements EntityFactory {
 
         return entityBuilder(data)
                 .type(EntityType.POACHER)
-                .viewWithBBox(new Rectangle(40, 40, Color.PURPLE)) // TODO: Add image
+                .viewWithBBox(getClass().getResource("/assets/graphics/humans/Poacher.png"))
                 .with(new GameEntityComponent(logic))
                 .build();
     }

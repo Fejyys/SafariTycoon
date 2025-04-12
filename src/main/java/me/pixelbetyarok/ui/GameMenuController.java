@@ -196,6 +196,10 @@ public class GameMenuController implements UIController
 
             }
         }
+        minimapGridPane.getChildren().clear();
+        Minimap minimap = new Minimap();
+        GridPane minimapPane = minimap.renderMinimap(Engine.getInstance().getMap());
+        minimapGridPane.getChildren().add(minimapPane);
         updateMoneyDisplay();
         tile.updateView();
 

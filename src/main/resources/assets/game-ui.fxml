@@ -62,7 +62,7 @@
                <Button fx:id="roadButton" userData="Road" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0" text="Button">
                   <graphic>
                      <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true" translateX="-8.0">
-                        <Image url="@placeholder-17-48.png" />
+                        <Image url="@graphics/controls/way.png" />
                      </ImageView>
                   </graphic>
                </Button>
@@ -73,7 +73,7 @@
                            <Button userData="Grass"  maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                               <graphic>
                                  <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
-                                    <Image url="@placeholder-17-48.png" />
+                                    <Image url="@../textures/nature/grass.png" />
                                  </ImageView>
                               </graphic>
                            </Button>
@@ -84,7 +84,7 @@
                            <Button userData="Bush" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                               <graphic>
                                  <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
-                                    <Image url="@placeholder-17-48.png" />
+                                    <Image url="@../textures/nature/bush.png" />
                                  </ImageView>
                               </graphic>
                            </Button>
@@ -95,7 +95,7 @@
                            <Button userData="Tree" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                               <graphic>
                                  <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
-                                    <Image url="@placeholder-17-48.png" />
+                                    <Image url="@../textures/nature/tree.png" />
                                  </ImageView>
                               </graphic>
                            </Button>
@@ -104,7 +104,7 @@
                   </items>
                   <graphic>
                      <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true" translateX="-8.0">
-                        <Image url="@placeholder-17-48.png" />
+                        <Image url="@graphics/controls/plant.png" />
                      </ImageView>
                   </graphic>
                </MenuButton>
@@ -119,7 +119,7 @@
                                        <Button userData="Elephant" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                                           <graphic>
                                              <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
-                                                <Image url="@placeholder-17-48.png" />
+                                                <Image url="@graphics/animal/herbivore/Elephant.png" />
                                              </ImageView>
                                           </graphic>
                                        </Button>
@@ -130,7 +130,7 @@
                                        <Button userData="Giraffe" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                                           <graphic>
                                              <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
-                                                <Image url="@placeholder-17-48.png" />
+                                                <Image url="@graphics/animal/herbivore/Giraffe.png" />
                                              </ImageView>
                                           </graphic>
                                        </Button>
@@ -141,7 +141,7 @@
                                        <Button userData="Zebra" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                                           <graphic>
                                              <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
-                                                <Image url="@placeholder-17-48.png" />
+                                                <Image url="@graphics/animal/herbivore/Zebra.png" />
                                              </ImageView>
                                           </graphic>
                                        </Button>
@@ -150,7 +150,7 @@
                               </items>
                               <graphic>
                                  <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true" translateX="-8.0">
-                                    <Image url="@placeholder-17-48.png" />
+                                    <Image url="@graphics/controls/herb.png" />
                                  </ImageView>
                               </graphic>
                            </MenuButton>
@@ -165,7 +165,7 @@
                                        <Button userData="Lion" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                                           <graphic>
                                              <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
-                                                <Image url="@placeholder-17-48.png" />
+                                                <Image url="@graphics/animal/carnivore/Lion.png" />
                                              </ImageView>
                                           </graphic>
                                        </Button>
@@ -176,7 +176,7 @@
                                        <Button userData="Hyena" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                                           <graphic>
                                              <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
-                                                <Image url="@placeholder-17-48.png" />
+                                                <Image url="@graphics/animal/carnivore/Hyena.png" />
                                              </ImageView>
                                           </graphic>
                                        </Button>
@@ -187,7 +187,7 @@
                                        <Button userData="Gepard" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0">
                                           <graphic>
                                              <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
-                                                <Image url="@placeholder-17-48.png" />
+                                                <Image url="@graphics/animal/carnivore/Gepard.png" />
                                              </ImageView>
                                           </graphic>
                                        </Button>
@@ -196,7 +196,7 @@
                               </items>
                               <graphic>
                                  <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true" translateX="-8.0">
-                                    <Image url="@placeholder-17-48.png" />
+                                    <Image url="@graphics/controls/carn.png" />
                                  </ImageView>
                               </graphic>
                            </MenuButton>
@@ -205,35 +205,35 @@
                   </items>
                   <graphic>
                      <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true" translateX="-8.0">
-                        <Image url="@placeholder-17-48.png" />
+                        <Image url="@graphics/controls/animal.png" />
                      </ImageView>
                   </graphic>
                </MenuButton>
                <Button fx:id="jeepButton" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0" text="Button">
                   <graphic>
                      <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true" translateX="-8.0">
-                        <Image url="@placeholder-17-48.png" />
+                        <Image url="@graphics/controls/jeep.png" />
                      </ImageView>
                   </graphic>
                </Button>
                <Button fx:id="waterButton" userData="Water" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0" text="Button">
                   <graphic>
                      <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true" translateX="-8.0">
-                        <Image url="@placeholder-17-48.png" />
+                        <Image url="@graphics/controls/drop.png" />
                      </ImageView>
                   </graphic>
                </Button>
                <Button fx:id="rangerButton" userData="Ranger" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0" text="Button">
                   <graphic>
                      <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true" translateX="-8.0">
-                        <Image url="@placeholder-17-48.png" />
+                        <Image url="@graphics/controls/worker.png" />
                      </ImageView>
                   </graphic>
                </Button>
                <Button fx:id="removeButton" userData="Remove" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="48.0" text="Button">
                   <graphic>
                      <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true" translateX="-8.0">
-                        <Image url="@placeholder-17-48.png" />
+                        <Image url="@graphics/controls/shovel.png" />
                      </ImageView>
                   </graphic>
                </Button>
