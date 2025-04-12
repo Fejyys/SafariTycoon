@@ -11,11 +11,6 @@ public class GameEntityComponent extends Component {
     }
 
     @Override
-    public void onAdded() {
-        logic.bindEntity(getEntity());
-    }
-
-    @Override
     public void onUpdate(double tpf) {
         logic.onUpdate(tpf);
     }
