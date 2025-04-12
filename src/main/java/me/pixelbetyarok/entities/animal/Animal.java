@@ -25,8 +25,12 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     public Animal(Point position) {
         super(position);
         age = 0;
+        baseSpeed = 1;
         hunger = 200;
         thirst = 200;
+        Random rand = new Random();
+        setTarget(new Point(rand.nextInt(Engine.MAP_WIDTH),rand.nextInt(Engine.MAP_HEIGHT)));
+
         this.group = new Group(this);
     }
 
@@ -47,8 +51,8 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     @Override
     public boolean handleNeeds()
     {
-        thirst-= Engine.getInstance().getDifficulty().getModifier()*1.33;
-        hunger-=Engine.getInstance().getDifficulty().getModifier();
+        thirst-= Engine.getInstance().getDifficulty().getModifier()*0.66;
+        hunger-=Engine.getInstance().getDifficulty().getModifier()*0.5;
         if(hunger < 100) group.addDecision(Decision.HUNGER);
         if(thirst < 100) group.addDecision(Decision.THIRST);
         return !(thirst <= 0) && !(hunger <= 0);

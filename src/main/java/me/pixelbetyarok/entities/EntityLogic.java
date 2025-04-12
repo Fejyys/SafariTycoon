@@ -149,7 +149,6 @@ public abstract class EntityLogic {
             if (lastTile.getX() != tileX || lastTile.getY() != tileY) {
                 lastTile.setX(tileX);
                 lastTile.setY(tileY);
-                System.out.println(lastTile);
             }
             Tile currentTile = Engine.getInstance().getMap().getTiles().get(tileY).get(tileX);
 
