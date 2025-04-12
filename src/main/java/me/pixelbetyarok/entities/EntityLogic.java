@@ -31,8 +31,8 @@ public abstract class EntityLogic {
 
     public EntityLogic(Point position) {
         this.position = position;
-        this.posX = position.getX();
-        this.posY = position.getY();
+        this.posX = position.getX() * Tile.SIZE;
+        this.posY = position.getY() * Tile.SIZE;
         this.pathToTarget = new ArrayList<>();
         this.target = null;
         lastTile = new Point(-1, -1);
@@ -84,7 +84,10 @@ public abstract class EntityLogic {
                     if (nx >= 0 && nx < mapWidth && ny >= 0 && ny < mapHeight) {
                         Tile neighbor = tiles.get(ny).get(nx);
                         if (neighbor.getNature() != Nature.WATER && neighbor.getMovementSpeed() > 0.0) {
-                            double dist = Math.hypot(position.getX() - nx * Tile.SIZE, position.getY() - ny * Tile.SIZE);
+                            double dist = Math.hypot(
+                                    position.getX() - nx,
+                                    position.getY() - ny
+                            );
                             if (dist < bestDistance) {
                                 best = new Point(nx, ny);
                                 bestDistance = dist;
@@ -115,8 +118,8 @@ public abstract class EntityLogic {
         WeightedAStarPathfinder pathfinder = new WeightedAStarPathfinder(tiles);
 
         List<Point> result = pathfinder.findPath(
-                position.getX() / Tile.SIZE,
-                position.getY() / Tile.SIZE,
+                position.getX(),
+                position.getY(),
                 target.getX(),
                 target.getY()
         );
@@ -138,8 +141,8 @@ public abstract class EntityLogic {
             if (distance < 2.0) {
                 posX = targetX;
                 posY = targetY;
-                position.setX((int) posX);
-                position.setY((int) posY);
+                position.setX((int) (posX / Tile.SIZE)); // tile X
+                position.setY((int) (posY / Tile.SIZE)); // tile Y
                 pathToTarget.removeFirst();
                 return pathToTarget.isEmpty();
             }
@@ -149,7 +152,6 @@ public abstract class EntityLogic {
             if (lastTile.getX() != tileX || lastTile.getY() != tileY) {
                 lastTile.setX(tileX);
                 lastTile.setY(tileY);
-                System.out.println(lastTile);
             }
             Tile currentTile = Engine.getInstance().getMap().getTiles().get(tileY).get(tileX);
 
@@ -167,8 +169,8 @@ public abstract class EntityLogic {
             posX += moveX;
             posY += moveY;
 
-            position.setX((int) posX);
-            position.setY((int) posY);
+            position.setX((int) (posX / Tile.SIZE));
+            position.setY((int) (posY / Tile.SIZE));
 
             view.setTranslateX(posX);
             view.setTranslateY(posY);
@@ -180,7 +182,7 @@ public abstract class EntityLogic {
     }
 
     public Point getTilePosition() {
-        return new Point(this.position.getX() / Tile.SIZE, this.position.getY() / Tile.SIZE);
+        return new Point(position.getX(), position.getY());
     }
 
     // endregion

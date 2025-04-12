@@ -13,7 +13,7 @@ public class Elephant extends Herbivore {
     public Elephant(Point position) {
         super(position);
         baseSpeed = 1.0;
-        setTarget(new Point(30, 13));
+        setTarget(new Point(3, 1));
     }
     // endregion
     public int getMaxAge()

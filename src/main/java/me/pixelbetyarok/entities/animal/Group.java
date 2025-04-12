@@ -107,6 +107,7 @@ public class Group {
         {
             arrived = arrived && animal.onUpdate(tpf);
         }
+        if (arrived) System.out.println(true);
         return arrived;
     }
     // endregion
