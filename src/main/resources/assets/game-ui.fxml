@@ -277,9 +277,9 @@
             </Pane>
          </left>
       </BorderPane>
-      <BorderPane prefHeight="200.0" prefWidth="1280.0">
+      <BorderPane prefHeight="200.0" prefWidth="1280.0" pickOnBounds="false">
          <top>
-            <VBox alignment="TOP_CENTER" fillWidth="false" maxHeight="50.0" maxWidth="469.0" prefHeight="50.0" prefWidth="469.0" BorderPane.alignment="CENTER">
+            <VBox alignment="TOP_CENTER" fillWidth="false" maxHeight="50.0" maxWidth="469.0" prefHeight="50.0" prefWidth="469.0" BorderPane.alignment="CENTER" pickOnBounds="false">
                <HBox alignment="TOP_CENTER" prefHeight="27.0" prefWidth="210.0" spacing="2.0" style="-fx-border-color: black; -fx-padding: 2; -fx-background-color: beige;">
                   <Button mnemonicParsing="false" onAction="#changeSpeed" text="⏸" userData="PAUSE" />
                   <Button mnemonicParsing="false" onAction="#changeSpeed" text="⏵" userData="HOUR" />
