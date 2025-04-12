@@ -289,6 +289,6 @@ public class GameMenuController implements UIController
     {
 
         Button clickedButton = (Button) actionEvent.getSource();
-        Engine.getInstance().setSpeed(GameSpeed.fromString(clickedButton.getUserData().toString()));
+        Engine.getInstance().setSpeed(GameSpeed.valueOf(clickedButton.getUserData().toString()));
     }
 }

@@ -1,15 +1,17 @@
 package me.pixelbetyarok.core;
 
 public enum GameSpeed {
-    PAUSE(0.0),
-    HOUR(0.5),
-    DAY(1.0),
-    WEEK(2.0);
+    PAUSE(0.0, 0.0),
+    HOUR(0.5, 0.25),
+    DAY(1.0, 6.0),
+    WEEK(2.0, 42.0);
 
     private final double modifier;
+    private final double timeModifier;
 
-    GameSpeed(double modifier) {
+    GameSpeed(double modifier, double timeModifier) {
         this.modifier = modifier;
+        this.timeModifier = timeModifier;
     }
 
     public double getModifier() {
@@ -17,21 +19,6 @@ public enum GameSpeed {
     }
 
     public double getTimeModifier() {
-        return switch (this) {
-            case PAUSE -> 0;
-            case HOUR -> 0.25;
-            case DAY -> 6;
-            case WEEK -> 42;
-        };
-    }
-    public static GameSpeed fromString(String speed)
-    {
-        return switch (speed) {
-            case "PAUSE" -> PAUSE;
-            case "HOUR" -> HOUR;
-            case "DAY" -> DAY;
-            case "WEEK" -> WEEK;
-            default -> null;
-        };
+        return timeModifier;
     }
 }

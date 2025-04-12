@@ -18,7 +18,7 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     protected int age;
     protected double hunger;
     protected double thirst;
-    protected Group group;
+    protected transient Group group;
     // endregion
 
     // region Constructor

@@ -1,10 +1,13 @@
 package me.pixelbetyarok.core;
 
+import com.almasb.fxgl.entity.Entity;
+import me.pixelbetyarok.entities.EntityLogic;
+import me.pixelbetyarok.entities.Poacher;
+import me.pixelbetyarok.entities.Ranger;
 import me.pixelbetyarok.entities.animal.Animal;
 import me.pixelbetyarok.entities.animal.Group;
 import me.pixelbetyarok.ui.CursorOption;
 import me.pixelbetyarok.ui.GameMenuController;
-import com.almasb.fxgl.entity.Entity;
 import me.pixelbetyarok.entities.factory.GameEntityComponent;
 import me.pixelbetyarok.world.Map;
 import me.pixelbetyarok.world.Nature;
@@ -12,7 +15,6 @@ import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
 import com.almasb.fxgl.dsl.FXGL;
 import java.util.*;
-import static com.almasb.fxgl.dsl.FXGLForKtKt.spawn;
 
 public class Engine {
 
@@ -28,10 +30,8 @@ public class Engine {
     private int entranceFee; // TODO: implement entrance fee
     private double time;
     private int visitors;
-    private ArrayList<Entity> herbivores;
-    private ArrayList<Entity> carnivores;
-    private ArrayList<Entity> rangers;
-    private ArrayList<Entity> poachers;
+    private ArrayList<Ranger> rangers;
+    private ArrayList<Poacher> poachers;
     private ArrayList<Group> groups;
     private Integer timeWin;
     private GameSpeed speed;
@@ -43,12 +43,6 @@ public class Engine {
     private ArrayList<ArrayList<Point>> validPaths;
     private int jeepAmount;
 
-    //For further Money update, use:
-        /*
-        Engine.getInstance().getMoney().changeMoney(100);
-        GameMenuController.instance.updateMoneyDisplay();
-         */
-
     // endregion
 
     // Constructor
@@ -57,8 +51,6 @@ public class Engine {
         map = MapGenerator.generateMap(seed, MAP_WIDTH, MAP_HEIGHT);
         this.DIFFICULTY = null;
         money = new Money(9876);
-        herbivores = new ArrayList<>();
-        carnivores = new ArrayList<>();
         rangers = new ArrayList<>();
         poachers = new ArrayList<>();
         groups = new ArrayList<>();
@@ -68,7 +60,7 @@ public class Engine {
     }
 
     private static Engine instance;
-    public static void createInstance(String gameName,Difficulty difficulty, long seed) {
+    public static void createInstance(String gameName, Difficulty difficulty, long seed) {
         instance = new Engine(seed);
         instance.DIFFICULTY = difficulty;
         instance.gameName = gameName;
@@ -78,8 +70,20 @@ public class Engine {
             throw new IllegalStateException("Engine has not been created");
         return instance;
     }
-    public static void setInstance(Engine instance) {
+    public static void setDeserializedInstance(Engine instance) {
         Engine.instance = instance;
+        for(Group group : instance.groups) {
+            for(Animal animal : group.getAnimals()) {
+                animal.setGroup(group);
+                animal.bindEntity(new Entity());
+            }
+        }
+        for(Poacher poacher : instance.poachers) {
+            poacher.bindEntity(new Entity());
+        }
+        for(Ranger ranger : instance.rangers) {
+            ranger.bindEntity(new Entity());
+        }
     }
 
     public void buyLand(Tile tile, Nature nature) {
@@ -174,33 +178,28 @@ public class Engine {
     // endregion
 
     // region Getters and Setters
-
-    public ArrayList<Entity> getHerbivores() { return herbivores; }
-
-    public ArrayList<Entity> getCarnivores() { return carnivores; }
-
-    public void addHerbivore(Entity herbivore) {
-        herbivores.add(herbivore);
-        groups.add(herbivore.getComponent(GameEntityComponent.class).getLogic().getGroup());
+    public ArrayList<Poacher> getPoachers() {
+        return poachers;
     }
 
-    public boolean removeHerbivore(Entity herbivore) {
-        return herbivores.remove(herbivore);
+    public void addPoacher(Poacher poacher) {
+        poachers.add(poacher);
     }
 
-    public void addPoacher(Entity poacher) {poachers.add(poacher);}
-
-    public boolean removePoacher(Entity poacher) { return poachers.remove(poacher); }
-
-    public void addRanger(Entity ranger) {rangers.add(ranger);}
-    public boolean removeRanger(Entity ranger) { return rangers.remove(ranger); }
-    public void addCarnivore(Entity carnivore) {
-        carnivores.add(carnivore);
-        groups.add(carnivore.getComponent(GameEntityComponent.class).getLogic().getGroup());
+    public boolean removePoacher(Poacher poacher) {
+        return poachers.remove(poacher);
     }
 
-    public boolean removeCarnivore(Entity carnivore) {
-        return carnivores.remove(carnivore);
+    public ArrayList<Ranger> getRangers() {
+        return rangers;
+    }
+
+    public void addRanger(Ranger ranger) {
+        rangers.add(ranger);
+    }
+
+    public boolean removeRanger(Ranger ranger) {
+        return rangers.remove(ranger);
     }
 
     public String getGameName() {
@@ -249,7 +248,7 @@ public class Engine {
     public void onUpdate(double tpf)
     {
         if(speed == GameSpeed.PAUSE) return;
-        double newTime = time + tpf*speed.getTimeModifier();
+        double newTime = time + tpf * speed.getTimeModifier();
         Date oldDate = new Date((long) (time * 24 * 60 * 60 * 1000));
         Date newDate = new Date((long) (newTime * 24 * 60 * 60 * 1000));
         GregorianCalendar oldCalendar = new GregorianCalendar();
@@ -257,47 +256,39 @@ public class Engine {
         GregorianCalendar newCalendar = new GregorianCalendar();
         newCalendar.setTime(newDate);
 
-        HashSet<Entity> deadHerbivores = new HashSet<>();
-        HashSet<Entity> deadCarnivores = new HashSet<>();
+        HashSet<Animal> deadAnimals = new HashSet<>();
 
-
-        if(oldCalendar.get(Calendar.DAY_OF_YEAR) != newCalendar.get(Calendar.DAY_OF_YEAR))
-        {
-            for(Entity herbivore : herbivores) if(!herbivore.getComponent(GameEntityComponent.class).getLogic().handleNeeds()) deadHerbivores.add(herbivore);
-            for(Entity carnivore : carnivores) if(!carnivore.getComponent(GameEntityComponent.class).getLogic().handleNeeds()) deadCarnivores.add(carnivore);
+        if(oldCalendar.get(Calendar.DAY_OF_YEAR) != newCalendar.get(Calendar.DAY_OF_YEAR)) {
+            for(Group group : groups) {
+                for(Animal animal : group.getAnimals()) {
+                    if(animal.handleNeeds()) continue;
+                    deadAnimals.add(animal);
+                }
+            }
         }
-        if(oldCalendar.get(Calendar.MONTH) != newCalendar.get(Calendar.MONTH))
-        {
+
+        if(oldCalendar.get(Calendar.MONTH) != newCalendar.get(Calendar.MONTH)) {
             //TODO: Handle wages
             //TODO: Randomize chance of poacher spawning and handle its spawn here.
         }
-        if(oldCalendar.get(Calendar.YEAR) != newCalendar.get(Calendar.YEAR))
-        {
-            for(Entity herbivore : herbivores) if(!herbivore.getComponent(GameEntityComponent.class).getLogic().increaseAge()) deadHerbivores.add(herbivore);
-            for(Entity carnivore : carnivores) if(!carnivore.getComponent(GameEntityComponent.class).getLogic().increaseAge()) deadCarnivores.add(carnivore);
+
+        if(oldCalendar.get(Calendar.YEAR) != newCalendar.get(Calendar.YEAR)) {
+            for(Group group : groups) {
+                for(Animal animal : group.getAnimals()) {
+                    if(animal.increaseAge()) continue;
+                    deadAnimals.add(animal);
+                }
+            }
         }
 
-        if(!deadHerbivores.isEmpty() || !deadCarnivores.isEmpty())
-        {
-            for(Entity herbivore : deadHerbivores) {
-                herbivores.remove(herbivore);
-                if(herbivore.getComponent(GameEntityComponent.class).getLogic() instanceof Animal)
-                    ((Animal) herbivore.getComponent(GameEntityComponent.class).getLogic()).getGroup().removeAnimal((Animal) herbivore.getComponent(GameEntityComponent.class).getLogic());
-                herbivore.removeFromWorld();
-            }
-            for(Entity carnivore : deadCarnivores) {
-                carnivores.remove(carnivore);
-                if(carnivore.getComponent(GameEntityComponent.class).getLogic() instanceof Animal)
-                    ((Animal) carnivore.getComponent(GameEntityComponent.class).getLogic()).getGroup().removeAnimal((Animal) carnivore.getComponent(GameEntityComponent.class).getLogic());
-                carnivore.removeFromWorld();
-            }
+        for(Animal animal : deadAnimals) {
+            animal.getGroup().removeAnimal(animal);
+            animal.getEntity().removeFromWorld();
         }
-        for(Group group : groups)
-        {
-            group.onUpdate(tpf);
-        }
-        for(Entity poacher : poachers) poacher.getComponent(GameEntityComponent.class).getLogic().onUpdate(tpf);
-        for(Entity ranger : rangers) ranger.getComponent(GameEntityComponent.class).getLogic().onUpdate(tpf);
+
+        for(Group group : groups) group.onUpdate(tpf);
+        for(EntityLogic poacher : poachers) poacher.onUpdate(tpf);
+        for(EntityLogic ranger : rangers) ranger.onUpdate(tpf);
         time = newTime;
 
         // TODO: Handle animal needs, entity movements, tourists spawning.
@@ -313,42 +304,43 @@ public class Engine {
      }
     }
 
+    public EntityLogic spawn(String entityName, int coordX, int coordY) {
+        EntityLogic spawnedEntity = FXGL.spawn(entityName, coordX, coordY).getComponent(GameEntityComponent.class).getLogic();
+        if(spawnedEntity instanceof Animal animal) {
+            Group group = new Group(animal);
+            groups.add(group);
+        }
+        else if(spawnedEntity instanceof Ranger ranger) {
+            rangers.add(ranger);
+        }
+        else if(spawnedEntity instanceof Poacher poacher) {
+            poachers.add(poacher);
+        }
+        return spawnedEntity;
+    }
+
     public void buyEntity(Tile tile, CursorOption cursorBehaviour)
     {
         int cost = 0;
-        String entityname = "";
-        int coordX = tile.getPosX()*Tile.SIZE;
-        int coordY = tile.getPosY()*Tile.SIZE;
-        boolean carnivore = false, herbivore = false;
+        String entityName = "";
+        int coordX = tile.getPosX() * Tile.SIZE;
+        int coordY = tile.getPosY() * Tile.SIZE;
         switch(cursorBehaviour) {
-            case LION -> {cost = 150; entityname = "lion"; carnivore = true;}
-            case HYENA -> {cost = 125; entityname = "hyena"; carnivore = true;}
-            case GEPARD -> {cost = 100; entityname = "gepard"; carnivore = true;}
-            case ELEPHANT -> {cost = 150; entityname = "elephant"; herbivore = true;}
-            case GIRAFFE -> {cost = 125; entityname = "giraffe"; herbivore = true;}
-            case ZEBRA -> {cost = 100; entityname = "zebra"; herbivore = true;}
-            case RANGER -> {cost = 250; entityname = "ranger";}
+            case LION -> {cost = 150; entityName = "lion";}
+            case HYENA -> {cost = 125; entityName = "hyena";}
+            case GEPARD -> {cost = 100; entityName = "gepard";}
+            case ELEPHANT -> {cost = 150; entityName = "elephant";}
+            case GIRAFFE -> {cost = 125; entityName = "giraffe";}
+            case ZEBRA -> {cost = 100; entityName = "zebra";}
+            case RANGER -> {cost = 250; entityName = "ranger";}
         }
-        if(money.moreThanOrEqual(cost))
-        {
-            if(carnivore)
-            {
-                instance.addCarnivore(spawn(entityname,coordX,coordY));
-            }
-            else if(herbivore)
-            {
-                instance.addHerbivore(spawn(entityname,coordX,coordY));
-            }
-            else
-            {
-                instance.addRanger(spawn(entityname,coordX,coordY));
-            }
+        if(money.moreThanOrEqual(cost)) {
+            spawn(entityName, coordX, coordY);
             money.changeMoney(-cost);
-
         }
     }
-    public ArrayList<ArrayList<Point>> getValidPaths()
-    {
+
+    public ArrayList<ArrayList<Point>> getValidPaths() {
         return validPaths;
     }
 }

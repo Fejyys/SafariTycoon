@@ -1,6 +1,5 @@
 package me.pixelbetyarok.ui.mainmenu;
 
-import com.google.gson.Gson;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -9,6 +8,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import me.pixelbetyarok.Pixelbetyarok;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.ui.ParkMainMenu;
 
@@ -43,7 +43,7 @@ public class LoadMenu extends Pane {
         btnStart.setOnAction(e -> {
             if(selectedFile == null) return;
             try(FileReader fileReader = new FileReader(selectedFile)) {
-                root.loadGame(new Gson().fromJson(fileReader, Engine.class));
+                root.loadGame(Pixelbetyarok.getGsonInstance().fromJson(fileReader, Engine.class));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }

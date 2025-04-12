@@ -11,6 +11,7 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
+import me.pixelbetyarok.Pixelbetyarok;
 import me.pixelbetyarok.core.Engine;
 
 import java.io.*;
@@ -61,7 +62,7 @@ public class ParkPauseMenu extends FXGLMenu {
         savesDirectory.mkdirs();
         File saveFile = new File(savesDirectory, Engine.getInstance().getSeed() + "_" + Engine.getInstance().getGameName() + ".json");
         try (FileWriter fileWriter = new FileWriter(saveFile)) {
-            new Gson().toJson(Engine.getInstance(), fileWriter);
+            Pixelbetyarok.getGsonInstance().toJson(Engine.getInstance(), fileWriter);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
