@@ -1,7 +1,11 @@
 package me.pixelbetyarok.entities;
 
+import javafx.scene.image.Image;
 import me.pixelbetyarok.entities.animal.Animal;
+import me.pixelbetyarok.entities.animal.Gepard;
 import me.pixelbetyarok.world.Point;
+
+import java.util.Objects;
 
 public class Poacher extends EntityLogic {
     // region fields
@@ -28,5 +32,10 @@ public class Poacher extends EntityLogic {
     // endregion
     
     // region Getters and Setters
+    private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/humans/Ranger.png")).toString());
+    @Override
+    protected Image getImage() {
+        return IMAGE;
+    }
     // endregion
 }

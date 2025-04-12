@@ -1,7 +1,11 @@
 package me.pixelbetyarok.entities;
 
+import javafx.scene.image.Image;
+import me.pixelbetyarok.entities.animal.Gepard;
 import me.pixelbetyarok.interfaces.Purchasable;
 import me.pixelbetyarok.world.Point;
+
+import java.util.Objects;
 
 public class Ranger extends EntityLogic implements Purchasable {
     // region fields
@@ -43,6 +47,10 @@ public class Ranger extends EntityLogic implements Purchasable {
     // endregion
 
     // region Getters and Setters
-    // TODO: Add Getters and Setters
+    private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/humans/Ranger.png")).toString());
+    @Override
+    protected Image getImage() {
+        return IMAGE;
+    }
     // endregion
 }

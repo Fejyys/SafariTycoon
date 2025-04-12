@@ -1,6 +1,9 @@
 package me.pixelbetyarok.entities.animal;
 
+import javafx.scene.image.Image;
 import me.pixelbetyarok.world.Point;
+
+import java.util.Objects;
 
 public class Gepard extends Carnivore {
     // region fields
@@ -35,6 +38,12 @@ public class Gepard extends Carnivore {
     public int getMaxAge()
     {
         return 10;
+    }
+
+    private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/animal/carnivore/Gepard.png")).toString());
+    @Override
+    protected Image getImage() {
+        return IMAGE;
     }
     // endregion
     
