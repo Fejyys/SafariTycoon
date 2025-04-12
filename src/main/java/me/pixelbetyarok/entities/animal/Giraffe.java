@@ -13,6 +13,7 @@ public class Giraffe extends Herbivore {
     // region Constructor
     public Giraffe(Point position) {
         super(position);
+        baseSpeed = 1.25;
     }
     // endregion
 
