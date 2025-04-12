@@ -51,7 +51,6 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     @Override
     public boolean handleNeeds()
     {
-        System.out.println("Hunger:" + hunger + " Thirst:" + thirst);
         thirst-= Engine.getInstance().getDifficulty().getModifier()*0.66;
         hunger-=Engine.getInstance().getDifficulty().getModifier()*0.5;
         if(hunger < 100) group.addDecision(Decision.HUNGER);
