@@ -135,11 +135,14 @@ public class Group {
 
     public void addDecision(Decision decision)
     {
-        if(decision.getPriority() < currentAction.getPriority())
+
+        if(currentAction.getPriority() > decision.getPriority())
         {
-            act(decision);
             currentAction = decision;
+            act(currentAction);
+            System.out.println(center);
         }
+
 
     }
     public void act(Decision decision)
@@ -191,5 +194,9 @@ public class Group {
                 resttime = 20;
             }
         }
+    }
+    public Decision getCurrentAction()
+    {
+        return currentAction;
     }
 }

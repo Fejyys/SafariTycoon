@@ -2,9 +2,12 @@ package me.pixelbetyarok.world;
 
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
+import me.pixelbetyarok.entities.EntityLogic;
 import me.pixelbetyarok.interfaces.Purchasable;
 
-public class Tile implements Purchasable {
+import java.util.ArrayList;
+
+public class Tile {
     // region fields
     public static final int SIZE = 64;
     private double resource;
@@ -12,10 +15,11 @@ public class Tile implements Purchasable {
     private final int posY;
     private final double height;
     private final double movementSpeed;
-    private final double viewRange;
+    private final int viewRange;
     private Nature nature;
     private final Terrain terrain;
     private boolean modifiable = true;
+    private ArrayList<EntityLogic> entities;
     // endregion
     private transient StackPane view = new StackPane();
 
@@ -26,6 +30,7 @@ public class Tile implements Purchasable {
         this.height = height;
         this.terrain = terrain;
         this.nature = nature;
+        this.entities = new ArrayList<>();
         view.getChildren().add(new ImageView(terrain.getTextureImage()));
         view.getChildren().add(new ImageView(nature.getTextureImage()));
 
@@ -36,9 +41,9 @@ public class Tile implements Purchasable {
         };
 
         this.viewRange = switch (this.terrain) {
-            case PLAIN -> 1.0;
-            case HILL -> 1.25;
-            case MOUNTAIN -> 1.75;
+            case PLAIN -> 1;
+            case HILL -> 2;
+            case MOUNTAIN -> 3;
         };
 
         this.resource = switch (this.nature) {
@@ -57,24 +62,26 @@ public class Tile implements Purchasable {
     // region functions
     // endregion
 
-    // region Purchasable
-    @Override
-    public void buy() {
-        // TODO: Implement buy
-    }
 
-    @Override
-    public void sell() {
-        // TODO: Implement sell
-    }
     // endregion
 
     // region Getters and Setters
+    public void addEntity(EntityLogic entity) {
+        this.entities.add(entity);
+    }
+    public void removeEntity(EntityLogic entity) {
+        this.entities.remove(entity);
+    }
+
+    public ArrayList<EntityLogic> getEntities() {
+        return entities;
+    }
+
     public double getMovementSpeed() {
         return movementSpeed;
     }
 
-    public double getViewRange() {
+    public int getViewRange() {
         return viewRange;
     }
 
