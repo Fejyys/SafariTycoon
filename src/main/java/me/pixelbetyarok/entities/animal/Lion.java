@@ -44,6 +44,10 @@ public class Lion extends Carnivore {
     protected Image getImage() {
         return IMAGE;
     }
+    @Override
+    protected int getSize() {
+        return 48;
+    }
     // endregion
     
 }

@@ -30,5 +30,9 @@ public class Tourist extends EntityLogic {
     protected Image getImage() {
         return IMAGE;
     }
+    @Override
+    protected int getSize() {
+        return 32;
+    }
     // endregion
 }

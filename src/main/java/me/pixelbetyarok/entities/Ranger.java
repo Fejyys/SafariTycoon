@@ -52,5 +52,9 @@ public class Ranger extends EntityLogic implements Purchasable {
     protected Image getImage() {
         return IMAGE;
     }
+    @Override
+    protected int getSize() {
+        return 32;
+    }
     // endregion
 }

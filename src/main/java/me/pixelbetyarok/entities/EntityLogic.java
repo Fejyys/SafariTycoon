@@ -45,12 +45,13 @@ public abstract class EntityLogic {
     }
 
     protected abstract Image getImage();
+    protected abstract int getSize();
 
     public void createView() {
         view = new Pane();
         ImageView imageView = new ImageView(getImage());
-        imageView.setFitWidth(Tile.SIZE);
-        imageView.setFitHeight(Tile.SIZE);
+        imageView.setFitWidth(getSize());
+        imageView.setFitHeight(getSize());
         imageView.setPreserveRatio(true);
         view.getChildren().add(imageView);
     }

@@ -92,5 +92,9 @@ public class Jeep extends EntityLogic implements Purchasable {
     protected Image getImage() {
         return IMAGE;
     }
+    @Override
+    protected int getSize() {
+        return 56;
+    }
     // endregion    
 }

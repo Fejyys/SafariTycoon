@@ -42,6 +42,10 @@ public class Elephant extends Herbivore {
     protected Image getImage() {
         return IMAGE;
     }
+    @Override
+    protected int getSize() {
+        return 64;
+    }
     // endregion
     
 }

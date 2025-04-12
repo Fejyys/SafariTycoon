@@ -44,6 +44,10 @@ public class Hyena extends Carnivore {
     protected Image getImage() {
         return IMAGE;
     }
+    @Override
+    protected int getSize() {
+        return 40;
+    }
     // endregion
     
 }

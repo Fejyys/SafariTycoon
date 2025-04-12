@@ -43,6 +43,10 @@ public class Zebra extends Herbivore {
     protected Image getImage() {
         return IMAGE;
     }
+    @Override
+    protected int getSize() {
+        return 52;
+    }
     // endregion
     
 }
