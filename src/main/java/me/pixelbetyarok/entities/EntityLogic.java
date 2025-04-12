@@ -11,6 +11,7 @@ import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 
 public abstract class EntityLogic {
@@ -20,10 +21,12 @@ public abstract class EntityLogic {
     protected Point target;
     protected double posX;
     protected double posY;
+    protected int sightRange;
     protected double baseSpeed;
     protected double rotation = Math.random();
     protected transient Pane view;
     protected Point lastTile;
+    protected HashSet<EntityLogic> inSight;
     // endregion
 
     // region constructor
@@ -31,11 +34,14 @@ public abstract class EntityLogic {
 
     public EntityLogic(Point position) {
         this.position = position;
+        Engine.getInstance().getMap().getTile(position).addEntity(this);
+
         this.posX = position.getX() * Tile.SIZE;
         this.posY = position.getY() * Tile.SIZE;
         this.pathToTarget = new ArrayList<>();
+        this.sightRange = 2;
         this.target = null;
-        lastTile = new Point(-1, -1);
+        lastTile = new Point(0, 0);
         createView();
     }
     // endregion
@@ -57,8 +63,29 @@ public abstract class EntityLogic {
         return view;
     }
 
-    public boolean onUpdate(double tpf) {
+    public boolean onUpdate(double tpf)
+    {
+        see(sightRange+Engine.getInstance().getMap().getTile(position).getViewRange());
         return move(tpf);
+    }
+
+    private void see(int radius)
+    {
+        HashSet<EntityLogic> seenEntities = new HashSet<>();
+        for(int x = -radius; x <= radius; x++)
+        {
+            for(int y = -radius; y <= radius; y++)
+            {
+                if(x+position.getX() >= 0 && y+position.getY() >= 0 && x+position.getX() < Engine.MAP_WIDTH && y+position.getY() < Engine.MAP_HEIGHT)
+                {
+
+                    seenEntities.addAll(Engine.getInstance().getMap().getTile(new Point(x+position.getX(),y+position.getY())).getEntities());
+                    //Entity specific instructions.
+                }
+            }
+        }
+        seenEntities.remove(this);
+        inSight = seenEntities;
     }
 
     public void setTarget(Point target) {
@@ -150,8 +177,11 @@ public abstract class EntityLogic {
             int tileX = (int) (posX / Tile.SIZE);
             int tileY = (int) (posY / Tile.SIZE);
             if (lastTile.getX() != tileX || lastTile.getY() != tileY) {
+                Engine.getInstance().getMap().getTile(new Point(lastTile.getX(), lastTile.getY())).removeEntity(this);
                 lastTile.setX(tileX);
                 lastTile.setY(tileY);
+                Engine.getInstance().getMap().getTile(new Point(lastTile.getX(), lastTile.getY())).addEntity(this);
+
             }
             Tile currentTile = Engine.getInstance().getMap().getTiles().get(tileY).get(tileX);
 

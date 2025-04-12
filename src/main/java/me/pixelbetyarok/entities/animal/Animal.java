@@ -29,7 +29,7 @@ public abstract class Animal extends EntityLogic implements Purchasable {
         hunger = 200;
         thirst = 200;
         Random rand = new Random();
-        setTarget(new Point(rand.nextInt(Engine.MAP_WIDTH),rand.nextInt(Engine.MAP_HEIGHT)));
+        setTarget(new Point(1,1));
 
         this.group = new Group(this);
     }
@@ -76,7 +76,7 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     @Override
     public boolean onUpdate(double tpf) {
         checkAndRememberSurroundings();
-        return move(tpf);
+        return super.onUpdate(tpf);
     }
 
     public void checkAndRememberSurroundings() {
@@ -84,8 +84,8 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     }
 
     protected void checkForWater() {
-        int tileX = position.getX() / Tile.SIZE;
-        int tileY = position.getY() / Tile.SIZE;
+        int tileX = position.getX();
+        int tileY = position.getY();
         ArrayList<ArrayList<Tile>> map = Engine.getInstance().getMap().getTiles();
 
         for (int dx = -1; dx <= 1; dx++) {

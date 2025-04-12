@@ -331,8 +331,8 @@ public class Engine {
     {
         int cost = 0;
         String entityName = "";
-        int coordX = tile.getPosX() * Tile.SIZE;
-        int coordY = tile.getPosY() * Tile.SIZE;
+        int coordX = tile.getPosX();
+        int coordY = tile.getPosY();
         switch(cursorBehaviour) {
             case LION -> {cost = 150; entityName = "lion";}
             case HYENA -> {cost = 125; entityName = "hyena";}

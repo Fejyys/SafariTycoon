@@ -29,8 +29,8 @@ public abstract class Herbivore extends Animal {
         int width = map.getFirst().size();
         int height = map.size();
 
-        int tileX = position.getX() / 64;
-        int tileY = position.getY() / 64;
+        int tileX = position.getX();
+        int tileY = position.getY();
 
         for (int dx = -1; dx <= 1; dx++) {
             for (int dy = -1; dy <= 1; dy++) {
