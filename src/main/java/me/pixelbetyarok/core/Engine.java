@@ -278,11 +278,17 @@ public class Engine {
                     if(animal.increaseAge()) continue;
                     deadAnimals.add(animal);
                 }
+
             }
         }
 
         for(Animal animal : deadAnimals) {
+            if(animal.getGroup().getAnimals().size() == 1)
+            {
+                groups.remove(animal.getGroup());
+            }
             animal.getGroup().removeAnimal(animal);
+            despawn(animal);
         }
 
         for(Group group : groups) group.onUpdate(tpf);

@@ -47,8 +47,8 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     @Override
     public boolean handleNeeds()
     {
-        thirst-= Engine.getInstance().getDifficulty().getModifier();
-        hunger-=Engine.getInstance().getDifficulty().getModifier()*1.33;
+        thirst-= Engine.getInstance().getDifficulty().getModifier()*1.33;
+        hunger-=Engine.getInstance().getDifficulty().getModifier();
         if(hunger < 100) group.addDecision(Decision.HUNGER);
         if(thirst < 100) group.addDecision(Decision.THIRST);
         return !(thirst <= 0) && !(hunger <= 0);
@@ -62,7 +62,7 @@ public abstract class Animal extends EntityLogic implements Purchasable {
             int difference = age-getMaxAge();
             Random rand = new Random();
             int random = rand.nextInt(0,25);
-            return difference <= random;
+            return difference > random;
         }
         return true;
     }
@@ -104,8 +104,8 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     }
     protected boolean isWithinBounds(int x, int y) {
         ArrayList<ArrayList<Tile>> map = Engine.getInstance().getMap().getTiles();
-        int width = map.size();
-        int height = map.getFirst().size();
+        int height = map.size();
+        int width = map.getFirst().size();
 
         return x >= 0 && x < width && y >= 0 && y < height;
     }
@@ -114,8 +114,21 @@ public abstract class Animal extends EntityLogic implements Purchasable {
         // TODO: Implement rest
     }
 
-    public void drink() {
-        // TODO: Implement drink
+    public boolean eat(double tpf) { return false;}
+    public boolean drink(double tpf)
+    {
+        if(thirst >= 200)
+        {
+            thirst = 200;
+            return true;
+        }
+        if(Engine.getInstance().getMap().getTile(target).getNature() != Nature.WATER)
+        {
+            group.act(Decision.THIRST); //If the last known water spot was edited out, look for second.
+            return false;
+        }
+        thirst += 6*tpf*Engine.getInstance().getGameSpeed().getModifier();
+        return false;
     }
 
     public void breed() {

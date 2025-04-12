@@ -1,6 +1,7 @@
 package me.pixelbetyarok.entities.animal;
 
 import me.pixelbetyarok.core.Engine;
+import me.pixelbetyarok.util.Decision;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
@@ -49,9 +50,23 @@ public abstract class Herbivore extends Animal {
             }
         }
     }
+    @Override
+    public boolean eat(double tpf) {
+        if(this.hunger >= 200)
+        {
+            this.hunger = 200;
+            return true;
+        }
+        if(Engine.getInstance().getMap().getTile(target).getNature() != Nature.BUSH && Engine.getInstance().getMap().getTile(target).getNature() != Nature.TREE && Engine.getInstance().getMap().getTile(target).getNature() != Nature.GRASS)
+        {
+            group.act(Decision.HUNGER); //If the last known food spot was edited out, look for second.
+            return false;
+        }
+        double consumeAmount = 6*tpf*Engine.getInstance().getGameSpeed().getModifier();
+        this.hunger += consumeAmount;
+        Engine.getInstance().getMap().getTile(target).drainResource(consumeAmount);
 
-    private void eat(Tile tile) {
-        // TODO: implement eat
+        return false;
     }
     // endregion
 }
