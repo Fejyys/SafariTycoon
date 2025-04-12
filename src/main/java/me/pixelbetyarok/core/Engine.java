@@ -283,6 +283,7 @@ public class Engine {
 
         for(Animal animal : deadAnimals) {
             animal.getGroup().removeAnimal(animal);
+            despawn(animal);
         }
 
         for(Group group : groups) group.onUpdate(tpf);

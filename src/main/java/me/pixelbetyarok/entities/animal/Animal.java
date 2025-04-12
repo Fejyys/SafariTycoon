@@ -62,7 +62,7 @@ public abstract class Animal extends EntityLogic implements Purchasable {
             int difference = age-getMaxAge();
             Random rand = new Random();
             int random = rand.nextInt(0,25);
-            return difference <= random;
+            return difference > random;
         }
         return true;
     }
@@ -104,8 +104,8 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     }
     protected boolean isWithinBounds(int x, int y) {
         ArrayList<ArrayList<Tile>> map = Engine.getInstance().getMap().getTiles();
-        int width = map.size();
-        int height = map.getFirst().size();
+        int height = map.size();
+        int width = map.getFirst().size();
 
         return x >= 0 && x < width && y >= 0 && y < height;
     }
