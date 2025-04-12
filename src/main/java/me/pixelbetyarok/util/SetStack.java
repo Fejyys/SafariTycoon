@@ -40,5 +40,7 @@ public class SetStack<T>{
         return null;
     }
 
-
+    public String toString() {
+        return "front: " + front.toString() + "\nback: " + back.toString();
+    }
 }

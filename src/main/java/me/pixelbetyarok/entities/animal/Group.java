@@ -129,7 +129,6 @@ public class Group {
         switch(decision){
             case WANDER ->
             {
-
                 Random rand = new Random();
                 int x = rand.nextInt(Engine.MAP_WIDTH);
                 int y = rand.nextInt(Engine.MAP_HEIGHT);
