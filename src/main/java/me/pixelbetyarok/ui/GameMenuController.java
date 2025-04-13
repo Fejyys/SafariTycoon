@@ -222,7 +222,6 @@ public class GameMenuController implements UIController
         updateMoneyDisplay();
         if (!(tile.getNature() == Nature.ROAD)){
             tile.updateView();
-            System.out.println("updateView IF NOT ROAD");
         }
     }
 

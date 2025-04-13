@@ -110,7 +110,6 @@ public class Engine {
                 case Nature.ROAD -> {
                     if (money.moreThanOrEqual(100*index)) {
                         tile.setNature(Nature.ROAD);
-                        System.out.println("engine");
                         tile.changeView(url);
                         money.changeMoney(-100*index);
                     }
@@ -349,3 +348,5 @@ public class Engine {
     }
 
 }
+
+
