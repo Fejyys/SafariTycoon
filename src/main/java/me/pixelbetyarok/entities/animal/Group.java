@@ -76,7 +76,7 @@ public class Group {
 
     public void onUpdate(double tpf)
     {
-        System.out.println(center + " " +  currentAction);
+        // System.out.println(center + " " +  currentAction + " " + this);
         if(currentAction == Decision.REST && resttime > 0)
         {
             resttime -= tpf * Engine.getInstance().getGameSpeed().getModifier();
