@@ -208,7 +208,7 @@ public class GameMenuController implements UIController
 
     public void setUpMapInteraction()
     {
-        jeepButton.setOnAction(e -> Engine.getInstance().buyJeep());
+        jeepButton.addEventHandler(MouseEvent.MOUSE_CLICKED,e -> Engine.getInstance().buyJeep());
         bottomGameButtons.add(roadButton);
         bottomGameButtons.add(waterButton);
         bottomGameButtons.add(removeButton);

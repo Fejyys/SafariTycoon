@@ -42,7 +42,6 @@ public class WeightedAStarPathfinder {
                     if (!isInBounds(nx, ny)) continue;
 
                     Tile neighborTile = map.get(ny).get(nx);
-                    if (neighborTile.getNature() == Nature.WATER) continue;
 
                     double moveCost = 1.0 / neighborTile.getMovementSpeed();
                     if (dx != 0 && dy != 0) moveCost *= Math.sqrt(2); // Diagonal penalty

@@ -31,7 +31,7 @@ public class Engine {
     private ArrayList<Ranger> rangers;
     private ArrayList<Poacher> poachers;
     private ArrayList<Jeep> jeeps;
-    private Queue<Tourist> tourists;
+    private LinkedList<Tourist> tourists;
     private ArrayList<Group> groups;
     private Integer timeWin;
     private GameSpeed speed;
@@ -57,7 +57,9 @@ public class Engine {
         rangers = new ArrayList<>();
         poachers = new ArrayList<>();
         groups = new ArrayList<>();
+        jeeps = new ArrayList<>();
         validPaths = new ArrayList<>();
+        tourists = new LinkedList<>();
         speed = GameSpeed.HOUR;
         entrance = map.getEntrance();
         exit = map.getExit();
@@ -130,6 +132,16 @@ public class Engine {
 
         }
         validPaths = checkForValidPaths(getMap().getEntrance());
+        getInstance().hasValidPaths = !getInstance().getValidPaths().isEmpty();
+        if(!hasValidPaths)
+        {
+            for(Jeep jeep : jeeps)
+            {
+                jeep.handleSatisfactions();
+                despawn(jeep);
+            }
+            jeeps = new ArrayList<>();
+        }
     }
 
     public static ArrayList<ArrayList<Point>> checkForValidPaths(Tile startpos)
@@ -137,17 +149,9 @@ public class Engine {
         ArrayList<ArrayList<Point>> validPaths = new ArrayList<>();
         boolean[][] visited = new boolean[MAP_WIDTH][MAP_HEIGHT];
 
-        ArrayList<ArrayList<Tile>> map = instance.getMap().getTiles();
+        ArrayList<ArrayList<Tile>> map = getInstance().getMap().getTiles();
         ArrayList<Point> currentPath = new ArrayList<>();
-        dfs(map,instance.getMap().getEntrance().getPosX(),instance.getMap().getEntrance().getPosY(), visited, currentPath, validPaths);
-        if(!instance.getValidPaths().isEmpty())
-        {
-            instance.hasValidPaths = true;
-        }
-        else
-        {
-            instance.hasValidPaths = false;
-        }
+        dfs(map, startpos.getPosX(), startpos.getPosY(), visited, currentPath, validPaths);
         return validPaths;
     }
     private static void dfs(ArrayList<ArrayList<Tile>> map, int x, int y, boolean[][] visited, ArrayList<Point> currentPath, ArrayList<ArrayList<Point>> validPaths)
@@ -171,7 +175,7 @@ public class Engine {
             dfs(map,x,y+1,visited,currentPath,validPaths);
         }
 
-        currentPath.remove(currentPath.size()-1);
+        currentPath.removeLast();
         visited[x][y] = false;
 
     }
@@ -271,19 +275,22 @@ public class Engine {
                     deadAnimals.add(animal);
                 }
             }
-            if(hasValidPaths)
+            if(hasValidPaths && !tourists.isEmpty())
             {
-                Jeep jeep = new Jeep(new Point(entrance.getPosX(),entrance.getPosY()));
-                for(int i = 0; i < 4 && !tourists.isEmpty(); i++)
-                {
-                    jeep.addPassenger(tourists.poll());
+                if(jeepAmount > jeeps.size()) {
+                    spawn("jeep", entrance.getPosX(), entrance.getPosY());
+                    Jeep jeep = jeeps.getLast();
+                    for (int i = 0; i < 4 && !tourists.isEmpty(); i++) {
+                        jeep.addPassenger(tourists.poll());
+                    }
                 }
-                jeeps.add(jeep);
             }
         }
         if(oldCalendar.get(Calendar.WEEK_OF_YEAR) != newCalendar.get(Calendar.WEEK_OF_YEAR))
         {
-            tourists.add(new Tourist());
+            if(jeepAmount > 0) {
+                tourists.add(new Tourist());
+            }
         }
         if(oldCalendar.get(Calendar.MONTH) != newCalendar.get(Calendar.MONTH)) {
             //TODO: Handle wages
@@ -306,7 +313,20 @@ public class Engine {
             animal.getGroup().removeAnimal(animal);
             despawn(animal);
         }
-
+        HashSet<Jeep> arrivedJeeps = new HashSet<>();
+        for(Jeep jeep : jeeps)
+        {
+            if(jeep.onUpdate(tpf) && hasValidPaths)
+            {
+                arrivedJeeps.add(jeep);
+            }
+        };
+        for(Jeep jeep : arrivedJeeps)
+        {
+            jeeps.remove(jeep);
+                // Handle passenger stuff.
+            despawn(jeep);
+        }
         for(Group group : groups) group.onUpdate(tpf);
         for(Poacher poacher : poachers) poacher.onUpdate(tpf);
         for(Ranger ranger : rangers) ranger.onUpdate(tpf);

@@ -53,16 +53,12 @@ public class Group {
         if(currentAction == Decision.REST && resttime > 0)
         {
             resttime -= tpf * Engine.getInstance().getGameSpeed().getModifier();
-            if(resttime <= 0)
-            {
-                currentAction = Decision.WANDER;
-                act(currentAction);
-            }
         }
         if(moveInGroup(tpf))
         {
             switch(currentAction)
             {
+                case REST:
                 case WANDER:
                     act(Decision.WANDER);
                     break;
@@ -140,7 +136,6 @@ public class Group {
         {
             currentAction = decision;
             act(currentAction);
-            System.out.println(center);
         }
 
 

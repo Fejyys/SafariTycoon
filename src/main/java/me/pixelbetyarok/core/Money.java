@@ -1,5 +1,7 @@
 package me.pixelbetyarok.core;
 
+import me.pixelbetyarok.ui.GameMenuController;
+
 public class Money {
 
     private int money;
@@ -18,6 +20,7 @@ public class Money {
 
     public void changeMoney(int money) {
         this.money += money;
+        GameMenuController.instance.updateMoneyDisplay();
     }
 
     //Functions

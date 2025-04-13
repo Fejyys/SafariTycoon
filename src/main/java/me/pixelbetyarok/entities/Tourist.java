@@ -19,6 +19,11 @@ public class Tourist {
         satisfaction = 50;
         jeep = null;
     }
+
+    public void setJeep(Jeep jeep)
+    {
+        this.jeep = jeep;
+    }
     // endregion
 
     // region functions

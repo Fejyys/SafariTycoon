@@ -14,7 +14,7 @@ public class Tile {
     private final int posX;
     private final int posY;
     private final double height;
-    private final double movementSpeed;
+    private double movementSpeed;
     private final int viewRange;
     private Nature nature;
     private final Terrain terrain;
@@ -34,11 +34,7 @@ public class Tile {
         view.getChildren().add(new ImageView(terrain.getTextureImage()));
         view.getChildren().add(new ImageView(nature.getTextureImage()));
 
-        this.movementSpeed = switch (this.terrain) {
-            case PLAIN -> 1.0;
-            case HILL -> 0.75;
-            case MOUNTAIN -> 0.25;
-        };
+        setMovementSpeed();
 
         this.viewRange = switch (this.terrain) {
             case PLAIN -> 1;
@@ -46,6 +42,16 @@ public class Tile {
             case MOUNTAIN -> 3;
         };
 
+        resetResource();
+
+        updateView();
+    }
+    // endregion
+
+    // region functions
+    // endregion
+    public void resetResource()
+    {
         this.resource = switch (this.nature) {
             case EMPTY -> 0;
             case GRASS -> 100;
@@ -104,12 +110,26 @@ public class Tile {
 
     public void updateView()
     {
+        setMovementSpeed();
         if(view == null) view = new StackPane();
         view.getChildren().removeAll();
         view.getChildren().add(new ImageView(terrain.getTextureImage()));
         view.getChildren().add(new ImageView(nature.getTextureImage()));
     }
 
+    public void setMovementSpeed()
+    {
+        if(this.nature == Nature.WATER) this.movementSpeed = 0.125;
+        else
+        {
+            this.movementSpeed = switch (this.terrain) {
+                case PLAIN -> 1.0;
+                case HILL -> 0.75;
+                case MOUNTAIN -> 0.25;
+            };
+        }
+
+    }
     public double getHeight() { return height; }
 
     public void setUnmodifiable() { this.modifiable = false; }

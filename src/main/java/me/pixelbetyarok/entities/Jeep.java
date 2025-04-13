@@ -32,6 +32,7 @@ public class Jeep extends EntityLogic implements Purchasable {
     // region Constructor
     public Jeep(Point position) {
         super(position);
+        passengers = new ArrayList<>();
     }
     // endregion
 
@@ -43,12 +44,12 @@ public class Jeep extends EntityLogic implements Purchasable {
             ArrayList<ArrayList<Point>> validPaths;
             validPaths = Engine.checkForValidPaths(Engine.getInstance().getMap().getTile(this.getTilePosition()));
             Random rand = new Random();
-            int index = rand.nextInt(validPaths.size());
-            if(validPaths.isEmpty() && Engine.getMap().getTile(this.getTilePosition()).getNature() != Nature.ROAD)
+            if(validPaths.isEmpty())
             {
                 Engine.getInstance().removeJeep(this);
                 return null;
             }
+            int index = rand.nextInt(validPaths.size());
             route = validPaths.get(index);
         }
         return route;
@@ -56,6 +57,15 @@ public class Jeep extends EntityLogic implements Purchasable {
     public void addPassenger(Tourist tourist)
     {
         passengers.add(tourist);
+        tourist.setJeep(this);
+    }
+
+    public void handleSatisfactions()
+    {
+        for(Tourist tourist : passengers)
+        {
+            // tourist.handleSatisfaction();
+        }
     }
     // endregion
     
@@ -72,7 +82,7 @@ public class Jeep extends EntityLogic implements Purchasable {
     // endregion
 
     // region Getters and Setters
-    private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/humans/Ranger.png")).toString());
+    private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/jeep/Jeep_f_0_m_0.png")).toString());
     @Override
     protected Image getImage() {
         return IMAGE;

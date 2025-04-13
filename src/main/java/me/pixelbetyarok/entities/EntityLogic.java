@@ -39,8 +39,10 @@ public abstract class EntityLogic {
         this.posX = position.getX() * Tile.SIZE;
         this.posY = position.getY() * Tile.SIZE;
         this.pathToTarget = new ArrayList<>();
+        this.baseSpeed = 1;
         this.sightRange = 2;
         this.target = null;
+        setTarget(new Point(position.getX(), position.getY()));
         lastTile = new Point(0, 0);
         createView();
     }
@@ -92,49 +94,6 @@ public abstract class EntityLogic {
         if (this.target == target) return;
 
         ArrayList<ArrayList<Tile>> tiles = Engine.getInstance().getMap().getTiles();
-        int mapHeight = tiles.size();
-        int mapWidth = tiles.getFirst().size();
-
-        Tile targetTile = tiles.get(target.getY()).get(target.getX());
-
-        if (targetTile.getNature() == Nature.WATER) {
-            Point best = null;
-            double bestDistance = Double.MAX_VALUE;
-
-            for (int dy = -1; dy <= 1; dy++) {
-                for (int dx = -1; dx <= 1; dx++) {
-                    if (dx == 0 && dy == 0) continue;
-
-                    int nx = target.getX() + dx;
-                    int ny = target.getY() + dy;
-
-                    if (nx >= 0 && nx < mapWidth && ny >= 0 && ny < mapHeight) {
-                        Tile neighbor = tiles.get(ny).get(nx);
-                        if (neighbor.getNature() != Nature.WATER && neighbor.getMovementSpeed() > 0.0) {
-                            double dist = Math.hypot(
-                                    position.getX() - nx,
-                                    position.getY() - ny
-                            );
-                            if (dist < bestDistance) {
-                                best = new Point(nx, ny);
-                                bestDistance = dist;
-                            }
-                        }
-                    }
-                }
-            }
-
-            if (best != null) {
-                this.target = best;
-                this.pathToTarget = findPathTo(this.target);
-            } else {
-                this.target = null;
-                this.pathToTarget.clear();
-            }
-
-            return;
-        }
-
         this.target = target;
         this.pathToTarget = findPathTo(target);
     }
@@ -206,9 +165,10 @@ public abstract class EntityLogic {
             view.setTranslateY(posY);
             rotation = Math.toDegrees(Math.atan2(dy, dx)) - 90;
             view.setRotate(rotation);
+            return false;
         }
 
-        return false;
+        return true;
     }
 
     public Point getTilePosition() {
