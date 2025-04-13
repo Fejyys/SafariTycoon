@@ -1,16 +1,17 @@
 package me.pixelbetyarok.util;
 
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.Set;
 import java.util.Stack;
 
 public class SetStack<T>{
-    private Stack<T> front;
+    private LinkedList<T> front;
     private HashSet<T> back;
 
     public SetStack()
     {
-        front = new Stack<>();
+        front = new LinkedList<>();
         back = new HashSet<>();
     }
 
@@ -23,8 +24,13 @@ public class SetStack<T>{
     {
         if(!back.contains(value))
         {
-            front.push(value);
+            front.addFirst(value);
             back.add(value);
+        }
+        else if(!front.peek().equals(value))
+        {
+            front.remove(value);
+            front.push(value);
         }
     }
 
@@ -33,7 +39,7 @@ public class SetStack<T>{
         if(!front.isEmpty())
         {
 
-            T value = front.pop();
+            T value = front.pollFirst();
             back.remove(value);
             return value;
         }

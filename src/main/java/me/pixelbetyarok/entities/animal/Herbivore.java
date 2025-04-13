@@ -34,9 +34,9 @@ public abstract class Herbivore extends Animal {
     }
     @Override
     public boolean eat(double tpf) {
-        if(this.hunger >= 200)
+        if(this.hunger >= maxNeeds)
         {
-            this.hunger = 200;
+            this.hunger = maxNeeds;
             return true;
         }
         if(Engine.getInstance().getMap().getTile(target).getNature() != Nature.BUSH && Engine.getInstance().getMap().getTile(target).getNature() != Nature.TREE && Engine.getInstance().getMap().getTile(target).getNature() != Nature.GRASS)
@@ -44,7 +44,7 @@ public abstract class Herbivore extends Animal {
             group.act(Decision.HUNGER); //If the last known food spot was edited out, look for second.
             return false;
         }
-        double consumeAmount = 50*tpf*Engine.getInstance().getGameSpeed().getModifier();
+        double consumeAmount = maxNeeds*tpf*Engine.getInstance().getGameSpeed().getModifier();
         this.hunger += consumeAmount;
         Engine.getInstance().getMap().getTile(target).drainResource(consumeAmount);
 
