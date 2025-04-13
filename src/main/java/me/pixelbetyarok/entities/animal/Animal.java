@@ -28,8 +28,6 @@ public abstract class Animal extends EntityLogic implements Purchasable {
         baseSpeed = 1;
         hunger = 200;
         thirst = 200;
-        Random rand = new Random();
-        setTarget(new Point(1,1));
 
         this.group = new Group(this);
     }
@@ -51,8 +49,9 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     @Override
     public boolean handleNeeds()
     {
-        thirst-= Engine.getInstance().getDifficulty().getModifier()*0.66;
-        hunger-=Engine.getInstance().getDifficulty().getModifier()*0.5;
+        System.out.println("I chomk:" + hunger + " I thir: " + thirst);
+        thirst-= Engine.getInstance().getDifficulty().getModifier()*0.166;
+        hunger-=Engine.getInstance().getDifficulty().getModifier()*0.125;
         if(hunger < 100) group.addDecision(Decision.HUNGER);
         if(thirst < 100) group.addDecision(Decision.THIRST);
         return !(thirst <= 0) && !(hunger <= 0);
@@ -131,7 +130,7 @@ public abstract class Animal extends EntityLogic implements Purchasable {
             group.act(Decision.THIRST); //If the last known water spot was edited out, look for second.
             return false;
         }
-        thirst += 6*tpf*Engine.getInstance().getGameSpeed().getModifier();
+        thirst += 50*tpf*Engine.getInstance().getGameSpeed().getModifier();
         return false;
     }
 
