@@ -62,7 +62,7 @@ public abstract class Herbivore extends Animal {
             group.act(Decision.HUNGER); //If the last known food spot was edited out, look for second.
             return false;
         }
-        double consumeAmount = 6*tpf*Engine.getInstance().getGameSpeed().getModifier();
+        double consumeAmount = 50*tpf*Engine.getInstance().getGameSpeed().getModifier();
         this.hunger += consumeAmount;
         Engine.getInstance().getMap().getTile(target).drainResource(consumeAmount);
 
