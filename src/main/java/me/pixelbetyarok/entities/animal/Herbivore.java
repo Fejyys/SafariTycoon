@@ -1,5 +1,6 @@
 package me.pixelbetyarok.entities.animal;
 
+import com.sun.source.tree.Tree;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.util.Decision;
 import me.pixelbetyarok.world.Nature;
@@ -19,35 +20,16 @@ public abstract class Herbivore extends Animal {
     // region functions
     @Override
     public boolean onUpdate(double tpf) {
-        checkForFood();
         return super.onUpdate(tpf);
 
     }
 
-    protected void checkForFood() {
-        ArrayList<ArrayList<Tile>> map = Engine.getInstance().getMap().getTiles();
-        int width = map.getFirst().size();
-        int height = map.size();
-
-        int tileX = position.getX();
-        int tileY = position.getY();
-
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dy = -1; dy <= 1; dy++) {
-                if (dx == 0 && dy == 0) continue;
-
-                int nx = tileX + dx;
-                int ny = tileY + dy;
-
-                if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
-                    Tile tile = map.get(ny).get(nx);
-                    Nature nature = tile.getNature();
-
-                    if (nature == Nature.GRASS || nature == Nature.BUSH || nature == Nature.TREE) {
-                        getGroup().rememberFood(new Point(nx, ny));
-                    }
-                }
-            }
+    public void handleTile(Tile tile)
+    {
+        super.handleTile(tile);
+        if(tile.getNature() == Nature.TREE || tile.getNature() == Nature.BUSH || tile.getNature() == Nature.GRASS)
+        {
+            getGroup().rememberFood(new Point(tile.getPosX(), tile.getPosY()));
         }
     }
     @Override

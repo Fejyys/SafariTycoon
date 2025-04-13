@@ -44,6 +44,16 @@ public abstract class Animal extends EntityLogic implements Purchasable {
             this.group = new Group(this);
         }
     }
+
+    @Override
+    public void handleTile(Tile tile)
+    {
+        if(tile.getNature() == Nature.WATER)
+        {
+            group.rememberWater(new Point(tile.getPosX(), tile.getPosY()));
+        }
+
+    }
     // endregion
     // region functions
     @Override
@@ -73,44 +83,9 @@ public abstract class Animal extends EntityLogic implements Purchasable {
 
     @Override
     public boolean onUpdate(double tpf) {
-        checkAndRememberSurroundings();
         return super.onUpdate(tpf);
     }
 
-    public void checkAndRememberSurroundings() {
-        checkForWater();
-    }
-
-    protected void checkForWater() {
-        int tileX = position.getX();
-        int tileY = position.getY();
-        ArrayList<ArrayList<Tile>> map = Engine.getInstance().getMap().getTiles();
-
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dy = -1; dy <= 1; dy++) {
-                if (dx == 0 && dy == 0) continue;
-
-                int nx = tileX + dx;
-                int ny = tileY + dy;
-
-                if (isWithinBounds(nx, ny)) {
-                    Tile tile = map.get(ny).get(nx);
-                    Nature nature = tile.getNature();
-
-                    if (nature == Nature.WATER) {
-                        group.rememberWater(new Point(nx, ny));
-                    }
-                }
-            }
-        }
-    }
-    protected boolean isWithinBounds(int x, int y) {
-        ArrayList<ArrayList<Tile>> map = Engine.getInstance().getMap().getTiles();
-        int height = map.size();
-        int width = map.getFirst().size();
-
-        return x >= 0 && x < width && y >= 0 && y < height;
-    }
 
     public void rest() {
         // TODO: Implement rest

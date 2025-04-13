@@ -82,13 +82,14 @@ public abstract class EntityLogic {
             {
                 if(x+position.getX() >= 0 && y+position.getY() >= 0 && x+position.getX() < Engine.MAP_WIDTH && y+position.getY() < Engine.MAP_HEIGHT)
                 {
-
-                    seenEntities.addAll(Engine.getInstance().getMap().getTile(new Point(x+position.getX(),y+position.getY())).getEntities());
-                    //Entity specific instructions.
+                    Tile tile = Engine.getInstance().getMap().getTile(new Point(x+position.getX(),y+position.getY()));
+                    seenEntities.addAll(tile.getEntities());
+                    handleTile(tile);
                 }
             }
         }
         seenEntities.remove(this);
+        handleSeenEntities(seenEntities);
         inSight = seenEntities;
     }
 
@@ -100,6 +101,9 @@ public abstract class EntityLogic {
         this.pathToTarget = findPathTo(target);
     }
 
+    public void handleTile(Tile tile) {}
+
+    public void handleSeenEntities(HashSet<EntityLogic> seenEntities) {}
 
     protected ArrayList<Point> findPathTo(Point target) {
         ArrayList<ArrayList<Tile>> tiles = Engine.getInstance().getMap().getTiles();
