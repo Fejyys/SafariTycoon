@@ -24,9 +24,9 @@ import java.util.Random;
 
 public class Jeep extends EntityLogic implements Purchasable {
     // region fields
-    private ArrayList<Entity> passengers;
+    private ArrayList<Tourist> passengers;
     private ArrayList<Point> route;
-    private int maxPassengers;
+    private final int maxPassengers = 4;
     // endregion
 
     // region Constructor
@@ -44,33 +44,18 @@ public class Jeep extends EntityLogic implements Purchasable {
             validPaths = Engine.checkForValidPaths(Engine.getInstance().getMap().getTile(this.getTilePosition()));
             Random rand = new Random();
             int index = rand.nextInt(validPaths.size());
+            if(validPaths.isEmpty() && Engine.getMap().getTile(this.getTilePosition()).getNature() != Nature.ROAD)
+            {
+                Engine.getInstance().removeJeep(this);
+                return null;
+            }
             route = validPaths.get(index);
         }
         return route;
     }
-
-    private void moveToEntrance() {
-        setTarget(new Point(
-                Engine.getInstance().getMap().getEntrance().getPosX() / Tile.SIZE,
-                Engine.getInstance().getMap().getEntrance().getPosY() / Tile.SIZE
-                )
-        );
-    }
-
-    private void moveToExit() {
-        setTarget(new Point(
-                        Engine.getInstance().getMap().getExit().getPosX() / Tile.SIZE,
-                        Engine.getInstance().getMap().getExit().getPosY() / Tile.SIZE
-                )
-        );
-    }
-
-    public void spawnTourist() {
-        this.passengers.add(FXGL.entityBuilder()
-                .at(this.position.getX(), this.position.getY())
-                .view(new Rectangle(20, 20, Color.BEIGE))
-                .build()
-        );
+    public void addPassenger(Tourist tourist)
+    {
+        passengers.add(tourist);
     }
     // endregion
     

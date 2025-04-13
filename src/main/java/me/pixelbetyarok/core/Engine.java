@@ -1,9 +1,7 @@
 package me.pixelbetyarok.core;
 
 import me.pixelbetyarok.Pixelbetyarok;
-import me.pixelbetyarok.entities.EntityLogic;
-import me.pixelbetyarok.entities.Poacher;
-import me.pixelbetyarok.entities.Ranger;
+import me.pixelbetyarok.entities.*;
 import me.pixelbetyarok.entities.animal.Animal;
 import me.pixelbetyarok.entities.animal.Group;
 import me.pixelbetyarok.ui.CursorOption;
@@ -32,6 +30,8 @@ public class Engine {
     private int visitors;
     private ArrayList<Ranger> rangers;
     private ArrayList<Poacher> poachers;
+    private ArrayList<Jeep> jeeps;
+    private Queue<Tourist> tourists;
     private ArrayList<Group> groups;
     private Integer timeWin;
     private GameSpeed speed;
@@ -39,7 +39,10 @@ public class Engine {
     private Difficulty DIFFICULTY;
     private Money money;
     private long seed;
+    private Tile entrance;
+    private Tile exit;
     private boolean hasValidPaths;
+    private double satisfaction;
     private ArrayList<ArrayList<Point>> validPaths;
     private int jeepAmount;
 
@@ -56,11 +59,14 @@ public class Engine {
         groups = new ArrayList<>();
         validPaths = new ArrayList<>();
         speed = GameSpeed.HOUR;
+        entrance = map.getEntrance();
+        exit = map.getExit();
         jeepAmount = 0;
     }
 
     private static Engine instance;
-    public static void createInstance(String gameName, Difficulty difficulty, long seed) {
+    public static void createInstance(String gameName, Difficulty difficulty, long seed)
+    {
         instance = new Engine(seed);
         instance.DIFFICULTY = difficulty;
         instance.gameName = gameName;
@@ -265,13 +271,24 @@ public class Engine {
                     deadAnimals.add(animal);
                 }
             }
+            if(hasValidPaths)
+            {
+                Jeep jeep = new Jeep(new Point(entrance.getPosX(),entrance.getPosY()));
+                for(int i = 0; i < 4 && !tourists.isEmpty(); i++)
+                {
+                    jeep.addPassenger(tourists.poll());
+                }
+                jeeps.add(jeep);
+            }
         }
-
+        if(oldCalendar.get(Calendar.WEEK_OF_YEAR) != newCalendar.get(Calendar.WEEK_OF_YEAR))
+        {
+            tourists.add(new Tourist());
+        }
         if(oldCalendar.get(Calendar.MONTH) != newCalendar.get(Calendar.MONTH)) {
             //TODO: Handle wages
             //TODO: Randomize chance of poacher spawning and handle its spawn here.
         }
-
         if(oldCalendar.get(Calendar.YEAR) != newCalendar.get(Calendar.YEAR)) {
             for(Group group : groups) {
                 for(Animal animal : group.getAnimals()) {
@@ -281,7 +298,6 @@ public class Engine {
 
             }
         }
-
         for(Animal animal : deadAnimals) {
             if(animal.getGroup().getAnimals().size() == 1)
             {
@@ -292,8 +308,8 @@ public class Engine {
         }
 
         for(Group group : groups) group.onUpdate(tpf);
-        for(EntityLogic poacher : poachers) poacher.onUpdate(tpf);
-        for(EntityLogic ranger : rangers) ranger.onUpdate(tpf);
+        for(Poacher poacher : poachers) poacher.onUpdate(tpf);
+        for(Ranger ranger : rangers) ranger.onUpdate(tpf);
         time = newTime;
 
         // TODO: Handle animal needs, entity movements, tourists spawning.
@@ -319,6 +335,8 @@ public class Engine {
             rangers.add(ranger);
         else if(spawnedEntity instanceof Poacher poacher)
             poachers.add(poacher);
+        else if(spawnedEntity instanceof Jeep jeep)
+            jeeps.add(jeep);
         Pixelbetyarok.getInstance().getEntityPane().getChildren().add(spawnedEntity.getView());
         return spawnedEntity;
     }
@@ -350,6 +368,13 @@ public class Engine {
 
     public ArrayList<ArrayList<Point>> getValidPaths() {
         return validPaths;
+    }
+
+    public void removeJeep(Jeep jeep)
+    {
+        jeeps.remove(jeep);
+        // TODO: Handle passenger satisfaction before removing.
+        despawn(jeep);
     }
 
 }
