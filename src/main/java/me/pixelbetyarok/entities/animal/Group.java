@@ -56,7 +56,6 @@ public class Group {
         }
         if(moveInGroup(tpf))
         {
-            System.out.println("We do dis" + currentAction);
             switch(currentAction)
             {
                 case REST:
@@ -72,7 +71,6 @@ public class Group {
                     boolean full = true;
                     for(Animal animal : animals)
                     {
-                        System.out.println("egyaltalan ehes?");
                         full = full && animal.eat(tpf);
                     }
                     if(full)
