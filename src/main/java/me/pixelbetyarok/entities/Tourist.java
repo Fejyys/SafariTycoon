@@ -48,8 +48,7 @@ public class Tourist {
     {
         satisfaction += uniqueAnimals.size();
         satisfaction += 5*animalTypes.size();
-        if(satisfaction>100) satisfaction=100;
-        if(satisfaction<0) satisfaction=0;
+        satisfaction = Math.clamp(satisfaction, 0, 100);
         if(satisfaction > 90) Engine.getInstance().getMoney().changeMoney(25);
     }
     // endregion
