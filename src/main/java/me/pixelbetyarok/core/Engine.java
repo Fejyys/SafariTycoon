@@ -389,6 +389,10 @@ public class Engine {
     public ArrayList<ArrayList<Point>> getValidPaths() {
         return validPaths;
     }
+    public void setEntranceFee(int value)
+    {
+        entranceFee = value;
+    }
 
     public void removeJeep(Jeep jeep)
     {
