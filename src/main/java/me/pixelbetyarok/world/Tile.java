@@ -51,6 +51,7 @@ public class Tile implements Purchasable {
         };
 
         updateView();
+        System.out.println("updateView CONSTRUCTOR");
     }
     // endregion
 
@@ -70,6 +71,15 @@ public class Tile implements Purchasable {
     // endregion
 
     // region Getters and Setters
+
+    public void changeView(String url){
+        view.getChildren().removeAll();
+        view.getChildren().add(new ImageView(terrain.getTextureImage()));
+        view.getChildren().add(new ImageView(url));
+
+        System.out.println("updateView URL ROAD" + url);
+    }
+
     public double getMovementSpeed() {
         return movementSpeed;
     }
@@ -101,6 +111,8 @@ public class Tile implements Purchasable {
         view.getChildren().removeAll();
         view.getChildren().add(new ImageView(terrain.getTextureImage()));
         view.getChildren().add(new ImageView(nature.getTextureImage()));
+
+        System.out.println("updateView BAAAD");
     }
 
     public double getHeight() { return height; }

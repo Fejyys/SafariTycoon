@@ -66,6 +66,7 @@ public class ParkMainMenu extends FXGLMenu {
         for (ArrayList<Tile> row : Engine.getInstance().getMap().getTiles()) {
             for (Tile tile : row) {
                 tile.updateView();
+                System.out.println("updateView LOAD");
             }
         }
         fireNewGame();

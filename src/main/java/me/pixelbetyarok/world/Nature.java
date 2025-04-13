@@ -10,7 +10,7 @@ public enum Nature {
     GRASS(Objects.requireNonNull(Nature.class.getResource("/textures/nature/grass.png"))),
     BUSH(Objects.requireNonNull(Nature.class.getResource("/textures/nature/bush.png"))),
     TREE(Objects.requireNonNull(Nature.class.getResource("/textures/nature/tree.png"))),
-    ROAD(Objects.requireNonNull(Nature.class.getResource("/textures/nature/straight.png"))),
+    ROAD(Objects.requireNonNull(Nature.class.getResource("/textures/nature/horizontal.png"))),
     WATER(Objects.requireNonNull(Nature.class.getResource("/textures/nature/water.png")));
 
     private final Image textureImage;
