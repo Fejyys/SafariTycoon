@@ -1,9 +1,7 @@
 package me.pixelbetyarok.core;
 
 import me.pixelbetyarok.Pixelbetyarok;
-import me.pixelbetyarok.entities.EntityLogic;
-import me.pixelbetyarok.entities.Poacher;
-import me.pixelbetyarok.entities.Ranger;
+import me.pixelbetyarok.entities.*;
 import me.pixelbetyarok.entities.animal.Animal;
 import me.pixelbetyarok.entities.animal.Group;
 import me.pixelbetyarok.ui.CursorOption;
@@ -32,6 +30,8 @@ public class Engine {
     private int visitors;
     private ArrayList<Ranger> rangers;
     private ArrayList<Poacher> poachers;
+    private ArrayList<Jeep> jeeps;
+    private LinkedList<Tourist> tourists;
     private ArrayList<Group> groups;
     private Integer timeWin;
     private GameSpeed speed;
@@ -39,7 +39,10 @@ public class Engine {
     private Difficulty DIFFICULTY;
     private Money money;
     private long seed;
+    private Tile entrance;
+    private Tile exit;
     private boolean hasValidPaths;
+    private double satisfaction;
     private ArrayList<ArrayList<Point>> validPaths;
     private int jeepAmount;
 
@@ -54,13 +57,18 @@ public class Engine {
         rangers = new ArrayList<>();
         poachers = new ArrayList<>();
         groups = new ArrayList<>();
+        jeeps = new ArrayList<>();
         validPaths = new ArrayList<>();
+        tourists = new LinkedList<>();
         speed = GameSpeed.HOUR;
+        entrance = map.getEntrance();
+        exit = map.getExit();
         jeepAmount = 0;
     }
 
     private static Engine instance;
-    public static void createInstance(String gameName, Difficulty difficulty, long seed) {
+    public static void createInstance(String gameName, Difficulty difficulty, long seed)
+    {
         instance = new Engine(seed);
         instance.DIFFICULTY = difficulty;
         instance.gameName = gameName;
@@ -124,6 +132,16 @@ public class Engine {
 
         }
         validPaths = checkForValidPaths(getMap().getEntrance());
+        getInstance().hasValidPaths = !getInstance().getValidPaths().isEmpty();
+        if(!hasValidPaths)
+        {
+            for(Jeep jeep : jeeps)
+            {
+                jeep.handleSatisfactions();
+                despawn(jeep);
+            }
+            jeeps = new ArrayList<>();
+        }
     }
 
     public static ArrayList<ArrayList<Point>> checkForValidPaths(Tile startpos)
@@ -131,17 +149,9 @@ public class Engine {
         ArrayList<ArrayList<Point>> validPaths = new ArrayList<>();
         boolean[][] visited = new boolean[MAP_WIDTH][MAP_HEIGHT];
 
-        ArrayList<ArrayList<Tile>> map = instance.getMap().getTiles();
+        ArrayList<ArrayList<Tile>> map = getInstance().getMap().getTiles();
         ArrayList<Point> currentPath = new ArrayList<>();
-        dfs(map,instance.getMap().getEntrance().getPosX(),instance.getMap().getEntrance().getPosY(), visited, currentPath, validPaths);
-        if(!instance.getValidPaths().isEmpty())
-        {
-            instance.hasValidPaths = true;
-        }
-        else
-        {
-            instance.hasValidPaths = false;
-        }
+        dfs(map, startpos.getPosX(), startpos.getPosY(), visited, currentPath, validPaths);
         return validPaths;
     }
     private static void dfs(ArrayList<ArrayList<Tile>> map, int x, int y, boolean[][] visited, ArrayList<Point> currentPath, ArrayList<ArrayList<Point>> validPaths)
@@ -165,7 +175,7 @@ public class Engine {
             dfs(map,x,y+1,visited,currentPath,validPaths);
         }
 
-        currentPath.remove(currentPath.size()-1);
+        currentPath.removeLast();
         visited[x][y] = false;
 
     }
@@ -265,13 +275,27 @@ public class Engine {
                     deadAnimals.add(animal);
                 }
             }
+            if(hasValidPaths && !tourists.isEmpty())
+            {
+                if(jeepAmount > jeeps.size()) {
+                    spawn("jeep", entrance.getPosX(), entrance.getPosY());
+                    Jeep jeep = jeeps.getLast();
+                    for (int i = 0; i < 4 && !tourists.isEmpty(); i++) {
+                        jeep.addPassenger(tourists.poll());
+                    }
+                }
+            }
         }
-
+        if(oldCalendar.get(Calendar.WEEK_OF_YEAR) != newCalendar.get(Calendar.WEEK_OF_YEAR))
+        {
+            if(jeepAmount > 0) {
+                tourists.add(new Tourist());
+            }
+        }
         if(oldCalendar.get(Calendar.MONTH) != newCalendar.get(Calendar.MONTH)) {
             //TODO: Handle wages
             //TODO: Randomize chance of poacher spawning and handle its spawn here.
         }
-
         if(oldCalendar.get(Calendar.YEAR) != newCalendar.get(Calendar.YEAR)) {
             for(Group group : groups) {
                 for(Animal animal : group.getAnimals()) {
@@ -281,7 +305,6 @@ public class Engine {
 
             }
         }
-
         for(Animal animal : deadAnimals) {
             if(animal.getGroup().getAnimals().size() == 1)
             {
@@ -290,7 +313,20 @@ public class Engine {
             animal.getGroup().removeAnimal(animal);
             despawn(animal);
         }
-
+        HashSet<Jeep> arrivedJeeps = new HashSet<>();
+        for(Jeep jeep : jeeps)
+        {
+            if(jeep.onUpdate(tpf) && hasValidPaths)
+            {
+                arrivedJeeps.add(jeep);
+            }
+        };
+        for(Jeep jeep : arrivedJeeps)
+        {
+            jeeps.remove(jeep);
+                // Handle passenger stuff.
+            despawn(jeep);
+        }
         for(Group group : groups) group.onUpdate(tpf);
         for(Poacher poacher : poachers) poacher.onUpdate(tpf);
         for(Ranger ranger : rangers) ranger.onUpdate(tpf);
@@ -319,6 +355,8 @@ public class Engine {
             rangers.add(ranger);
         else if(spawnedEntity instanceof Poacher poacher)
             poachers.add(poacher);
+        else if(spawnedEntity instanceof Jeep jeep)
+            jeeps.add(jeep);
         Pixelbetyarok.getInstance().getEntityPane().getChildren().add(spawnedEntity.getView());
         return spawnedEntity;
     }
@@ -350,6 +388,13 @@ public class Engine {
 
     public ArrayList<ArrayList<Point>> getValidPaths() {
         return validPaths;
+    }
+
+    public void removeJeep(Jeep jeep)
+    {
+        jeeps.remove(jeep);
+        // TODO: Handle passenger satisfaction before removing.
+        despawn(jeep);
     }
 
 }

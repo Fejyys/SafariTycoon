@@ -73,7 +73,7 @@ public abstract class EntityLogic {
         return move(tpf);
     }
 
-    private void see(int radius)
+    protected void see(int radius)
     {
         HashSet<EntityLogic> seenEntities = new HashSet<>();
         for(int x = -radius; x <= radius; x++)
