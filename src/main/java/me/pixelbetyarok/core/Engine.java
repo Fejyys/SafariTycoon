@@ -33,6 +33,7 @@ public class Engine {
     private ArrayList<Jeep> jeeps;
     private LinkedList<Tourist> tourists;
     private ArrayList<Group> groups;
+    private transient HashSet<Group> removedGroups;
     private Integer timeWin;
     private GameSpeed speed;
     private Map map;
@@ -60,6 +61,7 @@ public class Engine {
         jeeps = new ArrayList<>();
         validPaths = new ArrayList<>();
         tourists = new LinkedList<>();
+        removedGroups = new HashSet<>();
         speed = GameSpeed.HOUR;
         entrance = map.getEntrance();
         exit = map.getExit();
@@ -305,6 +307,7 @@ public class Engine {
 
             }
         }
+
         for(Animal animal : deadAnimals) {
             if(animal.getGroup().getAnimals().size() == 1)
             {
@@ -327,9 +330,12 @@ public class Engine {
             jeep.handleSatisfactions();
             despawn(jeep);
         }
-        for(Group group : groups) group.onUpdate(tpf);
-        for(Poacher poacher : poachers) poacher.onUpdate(tpf);
-        for(Ranger ranger : rangers) ranger.onUpdate(tpf);
+        for(Group group : new ArrayList<>(groups)) group.onUpdate(tpf);
+        for(Poacher poacher : new ArrayList<>(poachers)) poacher.onUpdate(tpf);
+        for(Ranger ranger : new ArrayList<>(rangers)) ranger.onUpdate(tpf);
+
+        groups.removeAll(removedGroups);
+        removedGroups.clear();
         time = newTime;
 
         // TODO: Handle animal needs, entity movements, tourists spawning.
@@ -399,6 +405,10 @@ public class Engine {
         jeeps.remove(jeep);
         // TODO: Handle passenger satisfaction before removing.
         despawn(jeep);
+    }
+    public void addToRemovedGroups(Group group)
+    {
+        removedGroups.add(group);
     }
 
 }

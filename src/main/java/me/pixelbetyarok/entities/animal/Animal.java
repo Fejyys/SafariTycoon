@@ -9,8 +9,10 @@ import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
 
+import javax.swing.text.html.parser.Entity;
 import java.util.ArrayList;
 
+import java.util.HashSet;
 import java.util.Random;
 
 public abstract class Animal extends EntityLogic implements Purchasable {
@@ -18,6 +20,7 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     protected int age;
     protected double hunger;
     protected double thirst;
+    protected static double maxNeeds = 400;
     protected transient Group group;
     // endregion
 
@@ -25,9 +28,9 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     public Animal(Point position) {
         super(position);
         age = 0;
-        baseSpeed = 1;
-        hunger = 200;
-        thirst = 200;
+        baseSpeed = 2;
+        hunger = maxNeeds;
+        thirst = maxNeeds;
 
         this.group = new Group(this);
     }
@@ -35,8 +38,9 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     public Animal(Point position, Animal parent) {
         super(position);
         age = 0;
-        hunger = 200;
-        thirst = 200;
+        baseSpeed = 2;
+        hunger = maxNeeds;
+        thirst = maxNeeds;
         if (parent != null && parent.getGroup() != null) {
             this.group = parent.getGroup();
             this.group.addAnimal(this);
@@ -61,8 +65,8 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     {
         thirst-= Engine.getInstance().getDifficulty().getModifier()*1.66*((double) age /getMaxAge())/2;
         hunger-=Engine.getInstance().getDifficulty().getModifier()*1.25*((double) age /getMaxAge())/2;
-        if(hunger < 100) group.addDecision(Decision.HUNGER);
-        if(thirst < 100) group.addDecision(Decision.THIRST);
+        if(hunger < 300) group.addDecision(Decision.HUNGER);
+        if(thirst < 250) group.addDecision(Decision.THIRST);
         return !(thirst <= 0) && !(hunger <= 0);
     }
     @Override
@@ -86,6 +90,17 @@ public abstract class Animal extends EntityLogic implements Purchasable {
         return super.onUpdate(tpf);
     }
 
+    public void handleSeenEntities(HashSet<EntityLogic> entities)
+    {
+        for(EntityLogic entity : entities)
+        {
+            if(entity.getClass() == getClass())
+            {
+                this.group.subsumeGroup(entity.getGroup());
+            }
+        }
+    }
+
 
     public void rest() {
         // TODO: Implement rest
@@ -94,9 +109,9 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     public boolean eat(double tpf) { return false;}
     public boolean drink(double tpf)
     {
-        if(thirst >= 200)
+        if(thirst >= maxNeeds)
         {
-            thirst = 200;
+            thirst = maxNeeds;
             return true;
         }
         if(Engine.getInstance().getMap().getTile(target).getNature() != Nature.WATER)
@@ -104,13 +119,10 @@ public abstract class Animal extends EntityLogic implements Purchasable {
             group.act(Decision.THIRST); //If the last known water spot was edited out, look for second.
             return false;
         }
-        thirst += 50*tpf*Engine.getInstance().getGameSpeed().getModifier();
+        thirst += maxNeeds*tpf*Engine.getInstance().getGameSpeed().getModifier();
         return false;
     }
 
-    public void breed() {
-        // TODO: Implement breed
-    }
     // endregion
     
     // region Getters and Setters
