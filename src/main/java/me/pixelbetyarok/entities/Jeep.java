@@ -17,10 +17,7 @@ import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Random;
+import java.util.*;
 
 public class Jeep extends EntityLogic implements Purchasable {
     // region fields
@@ -33,7 +30,25 @@ public class Jeep extends EntityLogic implements Purchasable {
     public Jeep(Point position) {
         super(position);
         passengers = new ArrayList<>();
+        this.sightRange = 5;
     }
+
+    @Override
+    public void handleSeenEntities(HashSet<EntityLogic> seenEntities) {
+
+        for (EntityLogic entity : seenEntities)
+        {
+            if(entity instanceof Jeep || entity instanceof Ranger || entity instanceof Poacher ) continue;
+            else
+            {
+                for(Tourist tourist : passengers)
+                {
+                    tourist.addAnimal(entity);
+                }
+            }
+        }
+    }
+
     // endregion
 
     // region functions
@@ -64,7 +79,7 @@ public class Jeep extends EntityLogic implements Purchasable {
     {
         for(Tourist tourist : passengers)
         {
-            // tourist.handleSatisfaction();
+            tourist.handleSatisfaction();
         }
     }
     // endregion

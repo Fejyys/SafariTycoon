@@ -324,7 +324,7 @@ public class Engine {
         for(Jeep jeep : arrivedJeeps)
         {
             jeeps.remove(jeep);
-                // Handle passenger stuff.
+            jeep.handleSatisfactions();
             despawn(jeep);
         }
         for(Group group : groups) group.onUpdate(tpf);

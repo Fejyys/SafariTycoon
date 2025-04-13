@@ -22,7 +22,6 @@ public class Elephant extends Herbivore {
     // region functions
     // endregion
 
-
     // region Purchasable
     @Override
     public void buy() {
