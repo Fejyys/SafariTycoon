@@ -16,6 +16,7 @@ public class Poacher extends EntityLogic {
     // region Constructor
     public Poacher(Point position) {
         super(position);
+        baseSpeed = 0.5;
     }
 
     // endregion
@@ -27,12 +28,16 @@ public class Poacher extends EntityLogic {
 
     @Override
     public boolean onUpdate(double tpf) {
+    if(super.onUpdate(tpf))
+    {
+        setTarget(Point.randPoint());
+    }
     return false;
     }
     // endregion
     
     // region Getters and Setters
-    private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/humans/Ranger.png")).toString());
+    private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/humans/Poacher.png")).toString());
     @Override
     protected Image getImage() {
         return IMAGE;

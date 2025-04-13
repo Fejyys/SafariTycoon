@@ -13,6 +13,7 @@ import me.pixelbetyarok.world.Tile;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Random;
 
 public abstract class EntityLogic {
     // region fields
@@ -39,9 +40,11 @@ public abstract class EntityLogic {
         this.posX = position.getX() * Tile.SIZE;
         this.posY = position.getY() * Tile.SIZE;
         this.pathToTarget = new ArrayList<>();
+        this.baseSpeed = 1;
         this.sightRange = 2;
         this.target = null;
-        setTarget(new Point(position.getX(), position.getY()));
+        Random rand = new Random();
+        setTarget(new Point(rand.nextInt(Engine.MAP_WIDTH), rand.nextInt(Engine.MAP_HEIGHT)));
         lastTile = new Point(0, 0);
         createView();
     }
@@ -146,11 +149,11 @@ public abstract class EntityLogic {
             boolean isDiagonal = dx != 0 && dy != 0;
             double diagonalFactor = isDiagonal ? 1 / Math.sqrt(2) : 1.0;
 
-            double moveX = (dx / distance) * baseSpeed * diagonalFactor *
+            double moveX = (dx / distance) * baseSpeed * tpf*50 * diagonalFactor *
                     currentTile.getMovementSpeed() *
                     Engine.getInstance().getGameSpeed().getModifier();
 
-            double moveY = (dy / distance) * baseSpeed * diagonalFactor *
+            double moveY = (dy / distance) * baseSpeed * tpf*50 * diagonalFactor *
                     currentTile.getMovementSpeed() *
                     Engine.getInstance().getGameSpeed().getModifier();
 
@@ -159,7 +162,6 @@ public abstract class EntityLogic {
 
             position.setX((int) (posX / Tile.SIZE));
             position.setY((int) (posY / Tile.SIZE));
-
             view.setTranslateX(posX);
             view.setTranslateY(posY);
             rotation = Math.toDegrees(Math.atan2(dy, dx)) - 90;
