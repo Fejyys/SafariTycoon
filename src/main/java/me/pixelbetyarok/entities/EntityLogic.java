@@ -162,7 +162,6 @@ public abstract class EntityLogic {
 
             position.setX((int) (posX / Tile.SIZE));
             position.setY((int) (posY / Tile.SIZE));
-            System.out.println("ezt egyaltálan megpróbálja az úr?");
             view.setTranslateX(posX);
             view.setTranslateY(posY);
             rotation = Math.toDegrees(Math.atan2(dy, dx)) - 90;
