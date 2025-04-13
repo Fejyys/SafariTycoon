@@ -292,8 +292,8 @@ public class Engine {
         }
 
         for(Group group : groups) group.onUpdate(tpf);
-        for(EntityLogic poacher : poachers) poacher.onUpdate(tpf);
-        for(EntityLogic ranger : rangers) ranger.onUpdate(tpf);
+        for(Poacher poacher : poachers) poacher.onUpdate(tpf);
+        for(Ranger ranger : rangers) ranger.onUpdate(tpf);
         time = newTime;
 
         // TODO: Handle animal needs, entity movements, tourists spawning.

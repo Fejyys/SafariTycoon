@@ -53,6 +53,7 @@ public class Group {
         if(currentAction == Decision.REST && resttime > 0)
         {
             resttime -= tpf * Engine.getInstance().getGameSpeed().getModifier();
+            return;
         }
         if(moveInGroup(tpf))
         {
@@ -97,7 +98,6 @@ public class Group {
         }
     }
     private boolean moveInGroup(double tpf) {
-        if(resttime > 0 && currentAction == Decision.REST) { resttime -= tpf; return false;}
         boolean arrived = true;
         for(Animal animal : animals)
         {
@@ -145,10 +145,7 @@ public class Group {
         switch(decision){
             case WANDER ->
             {
-                Random rand = new Random();
-                int x = rand.nextInt(Engine.MAP_WIDTH);
-                int y = rand.nextInt(Engine.MAP_HEIGHT);
-                center = new Point(x,y);
+                center = Point.randPoint();
                 for (Animal animal : animals)
                 {
                     animal.setTarget(center);
@@ -189,9 +186,5 @@ public class Group {
                 resttime = 20;
             }
         }
-    }
-    public Decision getCurrentAction()
-    {
-        return currentAction;
     }
 }
