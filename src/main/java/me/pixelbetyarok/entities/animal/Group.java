@@ -14,7 +14,6 @@ public class Group {
     private final ArrayList<Animal> animals;
     private final SetStack<Point> foodMemory;
     private final SetStack<Point> waterMemory;
-    private SetStack<Decision> decisions;
     private Decision currentAction;
     private int radius;
     private double resttime;
@@ -26,9 +25,8 @@ public class Group {
         this.addAnimal(animal);
         this.foodMemory = new SetStack<>();
         this.waterMemory = new SetStack<>();
-        this.decisions = new SetStack<>();
-        this.decisions.push(Decision.WANDER);
         this.currentAction = Decision.WANDER;
+        addDecision(Decision.WANDER);
         this.center = animal.getPosition();
         this.radius = 10;
     }
@@ -52,43 +50,54 @@ public class Group {
 
     public void onUpdate(double tpf)
     {
-        if(currentAction.getPriority() < decisions.peek().getPriority())
-        {
-            currentAction = decisions.pop();
-            act(currentAction);
-        }
         if(currentAction == Decision.REST && resttime > 0)
         {
             resttime -= tpf * Engine.getInstance().getGameSpeed().getModifier();
-            if(resttime <= 0)
-            {
-                currentAction = decisions.pop();
-            }
+            return;
         }
         if(moveInGroup(tpf))
         {
             switch(currentAction)
             {
+                case REST:
                 case WANDER:
                     act(Decision.WANDER);
                     break;
                 case FLEE:
+
+                    //if(safe) addDecision(Decision.REST);
+                    break;
                     // check if necessary to still flee, if not then continue with next in decisions
                 case HUNGER:
-                case THIRST:
-                    boolean full = false;
+                    boolean full = true;
                     for(Animal animal : animals)
                     {
-                        // full = full || consume(Engine.getInstance().getMap().getTile(center));
+                        full = full && animal.eat(tpf);
                     }
-                    if(full) decisions.push(Decision.REST);
+                    if(full)
+                    {
+                        currentAction = Decision.WANDER;
+                        addDecision(Decision.REST);
+                    }
+                    break;
+                case THIRST:
+                    full = true;
+                    for(Animal animal : animals)
+                    {
+                        full = full && animal.drink(tpf);
+                    }
+                    if(full)
+                    {
+                        currentAction = Decision.WANDER;
+                        addDecision(Decision.REST);
+                    }
+                    break;
                 case HUNT:
                     // check if they reached the target, or if they need to continue chase
             }
         }
     }
     private boolean moveInGroup(double tpf) {
-        if(resttime > 0 && currentAction == Decision.REST) { resttime -= tpf; return false;}
         boolean arrived = true;
         for(Animal animal : animals)
         {
@@ -122,22 +131,25 @@ public class Group {
 
     public void addDecision(Decision decision)
     {
-        decisions.push(decision);
+
+        if(currentAction.getPriority() > decision.getPriority())
+        {
+            currentAction = decision;
+            act(currentAction);
+        }
+
+
     }
     public void act(Decision decision)
     {
         switch(decision){
             case WANDER ->
             {
-
-                Random rand = new Random();
-                int x = rand.nextInt(Engine.MAP_WIDTH);
-                int y = rand.nextInt(Engine.MAP_HEIGHT);
+                center = Point.randPoint();
                 for (Animal animal : animals)
                 {
-                    animal.setTarget(new Point(x,y));
+                    animal.setTarget(center);
                 }
-                center = new Point(x,y);
             }
             case FLEE ->
             {
@@ -146,6 +158,11 @@ public class Group {
             case HUNGER ->
             {
                 Point point = foodMemory.pop();
+                if(point == null)
+                {
+                    act(Decision.WANDER);
+                    return;
+                }
                 for(Animal animal : animals)
                 {
                     animal.setTarget(point);
@@ -154,6 +171,11 @@ public class Group {
             }
             case THIRST -> {
                 Point point = waterMemory.pop();
+                if(point == null)
+                {
+                    act(Decision.WANDER);
+                    return;
+                }
                 for(Animal animal : animals)
                 {
                     animal.setTarget(point);
@@ -161,7 +183,7 @@ public class Group {
                 center = point;
             }
             case REST -> {
-                resttime = 180;
+                resttime = 20;
             }
         }
     }

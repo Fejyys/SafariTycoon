@@ -25,8 +25,10 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     public Animal(Point position) {
         super(position);
         age = 0;
+        baseSpeed = 1;
         hunger = 200;
         thirst = 200;
+
         this.group = new Group(this);
     }
 
@@ -42,13 +44,23 @@ public abstract class Animal extends EntityLogic implements Purchasable {
             this.group = new Group(this);
         }
     }
+
+    @Override
+    public void handleTile(Tile tile)
+    {
+        if(tile.getNature() == Nature.WATER)
+        {
+            group.rememberWater(new Point(tile.getPosX(), tile.getPosY()));
+        }
+
+    }
     // endregion
     // region functions
     @Override
     public boolean handleNeeds()
     {
-        thirst-= Engine.getInstance().getDifficulty().getModifier();
-        hunger-=Engine.getInstance().getDifficulty().getModifier()*1.33;
+        thirst-= Engine.getInstance().getDifficulty().getModifier()*1.66*((double) age /getMaxAge())/2;
+        hunger-=Engine.getInstance().getDifficulty().getModifier()*1.25*((double) age /getMaxAge())/2;
         if(hunger < 100) group.addDecision(Decision.HUNGER);
         if(thirst < 100) group.addDecision(Decision.THIRST);
         return !(thirst <= 0) && !(hunger <= 0);
@@ -62,7 +74,7 @@ public abstract class Animal extends EntityLogic implements Purchasable {
             int difference = age-getMaxAge();
             Random rand = new Random();
             int random = rand.nextInt(0,25);
-            return difference <= random;
+            return difference > random;
         }
         return true;
     }
@@ -71,51 +83,29 @@ public abstract class Animal extends EntityLogic implements Purchasable {
 
     @Override
     public boolean onUpdate(double tpf) {
-        checkAndRememberSurroundings();
-        return move(tpf);
+        return super.onUpdate(tpf);
     }
 
-    public void checkAndRememberSurroundings() {
-        checkForWater();
-    }
-
-    protected void checkForWater() {
-        int tileX = position.getX() / Tile.SIZE;
-        int tileY = position.getY() / Tile.SIZE;
-        ArrayList<ArrayList<Tile>> map = Engine.getInstance().getMap().getTiles();
-
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dy = -1; dy <= 1; dy++) {
-                if (dx == 0 && dy == 0) continue;
-
-                int nx = tileX + dx;
-                int ny = tileY + dy;
-
-                if (isWithinBounds(nx, ny)) {
-                    Tile tile = map.get(ny).get(nx);
-                    Nature nature = tile.getNature();
-
-                    if (nature == Nature.WATER) {
-                        group.rememberWater(new Point(nx, ny));
-                    }
-                }
-            }
-        }
-    }
-    protected boolean isWithinBounds(int x, int y) {
-        ArrayList<ArrayList<Tile>> map = Engine.getInstance().getMap().getTiles();
-        int width = map.size();
-        int height = map.getFirst().size();
-
-        return x >= 0 && x < width && y >= 0 && y < height;
-    }
 
     public void rest() {
         // TODO: Implement rest
     }
 
-    public void drink() {
-        // TODO: Implement drink
+    public boolean eat(double tpf) { return false;}
+    public boolean drink(double tpf)
+    {
+        if(thirst >= 200)
+        {
+            thirst = 200;
+            return true;
+        }
+        if(Engine.getInstance().getMap().getTile(target).getNature() != Nature.WATER)
+        {
+            group.act(Decision.THIRST); //If the last known water spot was edited out, look for second.
+            return false;
+        }
+        thirst += 50*tpf*Engine.getInstance().getGameSpeed().getModifier();
+        return false;
     }
 
     public void breed() {

@@ -17,22 +17,38 @@ import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Random;
+import java.util.*;
 
 public class Jeep extends EntityLogic implements Purchasable {
     // region fields
-    private ArrayList<Entity> passengers;
+    private ArrayList<Tourist> passengers;
     private ArrayList<Point> route;
-    private int maxPassengers;
+    private final int maxPassengers = 4;
     // endregion
 
     // region Constructor
     public Jeep(Point position) {
         super(position);
+        passengers = new ArrayList<>();
+        this.sightRange = 5;
     }
+
+    @Override
+    public void handleSeenEntities(HashSet<EntityLogic> seenEntities) {
+
+        for (EntityLogic entity : seenEntities)
+        {
+            if(entity instanceof Jeep || entity instanceof Ranger || entity instanceof Poacher ) continue;
+            else
+            {
+                for(Tourist tourist : passengers)
+                {
+                    tourist.addAnimal(entity);
+                }
+            }
+        }
+    }
+
     // endregion
 
     // region functions
@@ -43,34 +59,28 @@ public class Jeep extends EntityLogic implements Purchasable {
             ArrayList<ArrayList<Point>> validPaths;
             validPaths = Engine.checkForValidPaths(Engine.getInstance().getMap().getTile(this.getTilePosition()));
             Random rand = new Random();
+            if(validPaths.isEmpty())
+            {
+                Engine.getInstance().removeJeep(this);
+                return null;
+            }
             int index = rand.nextInt(validPaths.size());
             route = validPaths.get(index);
         }
         return route;
     }
-
-    private void moveToEntrance() {
-        setTarget(new Point(
-                Engine.getInstance().getMap().getEntrance().getPosX() / Tile.SIZE,
-                Engine.getInstance().getMap().getEntrance().getPosY() / Tile.SIZE
-                )
-        );
+    public void addPassenger(Tourist tourist)
+    {
+        passengers.add(tourist);
+        tourist.setJeep(this);
     }
 
-    private void moveToExit() {
-        setTarget(new Point(
-                        Engine.getInstance().getMap().getExit().getPosX() / Tile.SIZE,
-                        Engine.getInstance().getMap().getExit().getPosY() / Tile.SIZE
-                )
-        );
-    }
-
-    public void spawnTourist() {
-        this.passengers.add(FXGL.entityBuilder()
-                .at(this.position.getX(), this.position.getY())
-                .view(new Rectangle(20, 20, Color.BEIGE))
-                .build()
-        );
+    public void handleSatisfactions()
+    {
+        for(Tourist tourist : passengers)
+        {
+            tourist.handleSatisfaction();
+        }
     }
     // endregion
     
@@ -87,7 +97,7 @@ public class Jeep extends EntityLogic implements Purchasable {
     // endregion
 
     // region Getters and Setters
-    private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/humans/Ranger.png")).toString());
+    private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/jeep/Jeep_f_0_m_0.png")).toString());
     @Override
     protected Image getImage() {
         return IMAGE;

@@ -2,23 +2,14 @@ stages:
   - build
   - test
 
-image: eclipse-temurin:21
+image: maven:3.9.5-eclipse-temurin-21-alpine
 
-before_script:
-  - apt-get update && apt-get install -y wget tar
-  - wget https://dlcdn.apache.org/maven/maven-3/3.9.5/binaries/apache-maven-3.9.5-bin.tar.gz
-  - tar -xzf apache-maven-3.9.5-bin.tar.gz
-  - export PATH="$PWD/apache-maven-3.9.5/bin:$PATH"
-  - mvn --version
 build-job:      
   stage: build
   script:
     mvn --batch-mode --errors clean compile
-    
 
-#unit-test-job:   
-#  stage: test    
-#  script:
-#    - echo "Running unit tests... This will take about 60 seconds."
-#    - sleep 60
-#    - echo "Code coverage is 90%"
+test-job:
+  stage: test
+  script:
+    mvn test

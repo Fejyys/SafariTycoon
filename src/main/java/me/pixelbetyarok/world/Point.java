@@ -1,6 +1,9 @@
 package me.pixelbetyarok.world;
 
+import me.pixelbetyarok.core.Engine;
+
 import java.util.Objects;
+import java.util.Random;
 
 public class Point {
     // region fields
@@ -60,4 +63,9 @@ public class Point {
         return Math.abs(this.x - other.x) + Math.abs(this.y - other.y);
     }
 
+    public static Point randPoint()
+    {
+        Random rand = new Random();
+        return new Point(rand.nextInt(Engine.MAP_WIDTH), rand.nextInt(Engine.MAP_HEIGHT));
+    }
 }

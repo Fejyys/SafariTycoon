@@ -16,6 +16,7 @@ public class Ranger extends EntityLogic implements Purchasable {
     // region Constructor
     public Ranger(Point position) {
         super(position);
+        baseSpeed = 1.0;
     }
     // endregion
 
@@ -41,8 +42,14 @@ public class Ranger extends EntityLogic implements Purchasable {
     }
 
     @Override
-    public boolean onUpdate(double tpf) {
-    return false;
+    public boolean onUpdate(double tpf)
+    {
+
+        if(super.onUpdate(tpf))
+        {
+            setTarget(Point.randPoint());
+        }
+        return false;
     }
     // endregion
 
