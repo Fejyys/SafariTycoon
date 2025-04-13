@@ -82,6 +82,10 @@ public class GameMenuController implements UIController
     private Button removeButton;
     @FXML
     private Button jeepButton;
+    @FXML
+    private Slider feeSlider;
+    @FXML
+    private Label feeLabel;
     private Button  selectedButton;
     private CursorOption cursorBehaviour = CursorOption.NONE;
 
@@ -91,7 +95,7 @@ public class GameMenuController implements UIController
     public void initialize()
     {
 
-
+        feeLabel.setText("Fee: 50$");
 
         menubutton.setOnAction(e -> FXGL.getGameController().gotoGameMenu());
         mapGridPane.setHgap(0);
@@ -163,8 +167,11 @@ public class GameMenuController implements UIController
         bottomLine.setStroke(Color.RED);
         bottomLine.setStrokeWidth(2);
         minimapViewBottom.getChildren().add(bottomLine);
-
-
+        feeSlider.valueProperty().addListener((observable,oldValue,newValue)
+     -> {
+            feeLabel.setText("Fee: " + newValue.intValue() + "$");
+            Engine.getInstance().setEntranceFee(newValue.intValue());
+        });
         updateMoneyDisplay(); //Initial update of Money
 
         //For further update, use:
