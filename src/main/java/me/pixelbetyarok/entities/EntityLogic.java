@@ -182,7 +182,7 @@ public abstract class EntityLogic {
     // endregion
     public Group getGroup() {throw new UnsupportedOperationException("Not implemented");}
 
-    public void die(){};
+    public void die() {throw new UnsupportedOperationException("Not implemented");}
     public boolean handleNeeds() { throw new UnsupportedOperationException("Not implemented"); }
     public boolean increaseAge() { throw new UnsupportedOperationException("Not implemented"); }
 }
