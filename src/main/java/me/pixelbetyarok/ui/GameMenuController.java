@@ -22,7 +22,7 @@ import java.util.GregorianCalendar;
 
 public class GameMenuController implements UIController
 {
-    public static GameMenuController instance;
+    private static GameMenuController instance;
 
     public Line bottomLine;
     public Line topLine;
@@ -89,6 +89,9 @@ public class GameMenuController implements UIController
     private Button  selectedButton;
     private CursorOption cursorBehaviour = CursorOption.NONE;
 
+    public static GameMenuController getInstance() {
+        return instance;
+    }
 
 
     // TODO: Fill out FXML IDs, link buttons to their functions and create empty methods for their actions.
@@ -292,6 +295,10 @@ public class GameMenuController implements UIController
         moneyLabel.setText(String.format("%,d $", money));
     }
 
+    public CursorOption getCursorBehaviour()
+    {
+        return cursorBehaviour;
+    }
     @Override
     public void init() {
     }

@@ -26,6 +26,14 @@ public class Gepard extends Carnivore {
         // TODO: implement buy
     }
 
+    public static Class<? extends Carnivore> fromString(String string)
+    {
+        if(string.equals("gepard"))
+        {
+        return Gepard.class;
+        }
+        return null;
+    }
     @Override
     public void sell() {
         // TODO: implement sell

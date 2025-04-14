@@ -333,7 +333,7 @@ public class Engine {
         removedAnimals.clear();
         removedGroups.clear();
         time = newTime;
-        GameMenuController.instance.updateTime(newCalendar);
+        GameMenuController.getInstance().updateTime(newCalendar);
     }
 
     public void addToRemovedAnimals(Animal animal)

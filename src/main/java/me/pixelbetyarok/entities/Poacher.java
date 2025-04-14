@@ -30,6 +30,10 @@ public class Poacher extends EntityLogic {
     // region functions
 
 
+    public void die()
+    {
+        Engine.getInstance().removePoacher(this);
+    }
     @Override
     public void handleSeenEntities(HashSet<EntityLogic> seenEntities) {
         super.handleSeenEntities(seenEntities);

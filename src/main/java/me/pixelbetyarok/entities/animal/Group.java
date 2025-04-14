@@ -67,13 +67,11 @@ public class Group {
 
     public String toString()
     {
-        String name = animalType.getSimpleName() + ": " + animals + "Target: " + center + " " + currentAction;
-        return name;
+        return animalType.getSimpleName() + ": " + animals + "Target: " + center + " " + currentAction;
     }
     public void subsumeGroup(Group group) {
         if(this.animals.size()+group.getAnimals().size() <= 20 && this.getId() < group.getId() && !this.animals.isEmpty())
         {
-        System.out.println("Merge happened between: " + this + group);
 
             ArrayList<Animal> animalsToRemove = new ArrayList<>(group.getAnimals());
             for(Animal animal : animalsToRemove)
@@ -89,7 +87,6 @@ public class Group {
 
     public void onUpdate(double tpf)
     {
-       System.out.println(center + " " +  currentAction + " " + this);
         if(currentAction == Decision.REST && resttime > 0)
         {
             resttime -= tpf * Engine.getInstance().getGameSpeed().getModifier();

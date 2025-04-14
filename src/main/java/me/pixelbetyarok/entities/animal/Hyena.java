@@ -32,7 +32,14 @@ public class Hyena extends Carnivore {
     }
 
     // endregion
-
+    public static Class<? extends Carnivore> fromString(String string)
+    {
+        if(string.equals("hyena"))
+        {
+            return Hyena.class;
+        }
+        return null;
+    }
     // region Getters and Setters
     public int getMaxAge()
     {
