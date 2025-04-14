@@ -124,7 +124,7 @@ public class Ranger extends EntityLogic implements Purchasable {
                     aimTime = 3;
                 }
             }
-            if(entity.getClass() == targetType && this.target == null)
+            if(targetType != null && entity.getClass() == targetType && this.target == null)
             {
                 this.target = entity;
                 aimTime = 3;

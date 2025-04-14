@@ -33,6 +33,7 @@ public class Poacher extends EntityLogic {
     public void die()
     {
         Engine.getInstance().removePoacher(this);
+        Engine.getInstance().despawn(this);
     }
     @Override
     public void handleSeenEntities(HashSet<EntityLogic> seenEntities) {
