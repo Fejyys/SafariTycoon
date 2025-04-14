@@ -38,6 +38,7 @@ public class Jeep extends EntityLogic implements Purchasable {
 
         for (EntityLogic entity : seenEntities)
         {
+            if(entity instanceof Poacher) ((Poacher) entity).seen();
             if(entity instanceof Jeep || entity instanceof Ranger || entity instanceof Poacher ) continue;
             else
             {

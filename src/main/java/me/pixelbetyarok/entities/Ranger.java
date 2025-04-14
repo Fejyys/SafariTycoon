@@ -5,6 +5,7 @@ import me.pixelbetyarok.entities.animal.Gepard;
 import me.pixelbetyarok.interfaces.Purchasable;
 import me.pixelbetyarok.world.Point;
 
+import java.util.HashSet;
 import java.util.Objects;
 
 public class Ranger extends EntityLogic implements Purchasable {
@@ -51,6 +52,17 @@ public class Ranger extends EntityLogic implements Purchasable {
         }
         return false;
     }
+
+    @Override
+    public void handleSeenEntities(HashSet<EntityLogic> seenEntities) {
+        super.handleSeenEntities(seenEntities);
+        for (EntityLogic entity : seenEntities)
+        {
+            if(entity instanceof Poacher)
+                ((Poacher) entity).seen();
+        }
+    }
+
     // endregion
 
     // region Getters and Setters

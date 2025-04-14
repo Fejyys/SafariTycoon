@@ -33,6 +33,7 @@ public abstract class Animal extends EntityLogic implements Purchasable {
         thirst = maxNeeds;
 
         this.group = new Group(this);
+        this.group.act(Decision.WANDER);
     }
 
     public Animal(Point position, Animal parent) {
@@ -126,7 +127,6 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     // endregion
     
     // region Getters and Setters
-    // TODO: choosing new Group leader based on seniority?    
     public int getAge() {
         return age;
     }
@@ -144,8 +144,15 @@ public abstract class Animal extends EntityLogic implements Purchasable {
         return group;
     }
 
+    public void die()
+    {
+        Engine.getInstance().getMap().getTile(getTilePosition()).removeEntity(this);
+        Engine.getInstance().addToRemovedAnimals(this);
+        Engine.getInstance().despawn(this);
+    }
+
     public void removeGroup() {
-        group = new Group(this);
+        this.group = new Group(this);
     }
 
     // TODO: Add getters and setters

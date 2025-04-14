@@ -75,6 +75,7 @@ public class Tile {
     public void addEntity(EntityLogic entity) {
         this.entities.add(entity);
     }
+
     public void removeEntity(EntityLogic entity) {
         this.entities.remove(entity);
     }

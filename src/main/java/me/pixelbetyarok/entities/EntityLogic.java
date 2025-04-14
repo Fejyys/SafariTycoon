@@ -36,7 +36,6 @@ public abstract class EntityLogic {
     public EntityLogic(Point position) {
         this.position = position;
         Engine.getInstance().getMap().getTile(position).addEntity(this);
-
         this.posX = position.getX() * Tile.SIZE;
         this.posY = position.getY() * Tile.SIZE;
         this.pathToTarget = new ArrayList<>();

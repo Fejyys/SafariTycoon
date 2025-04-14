@@ -34,6 +34,7 @@ public class Engine {
     private LinkedList<Tourist> tourists;
     private ArrayList<Group> groups;
     private transient HashSet<Group> removedGroups;
+    private transient HashSet<Animal> removedAnimals;
     private Integer timeWin;
     private GameSpeed speed;
     private Map map;
@@ -61,6 +62,7 @@ public class Engine {
         jeeps = new ArrayList<>();
         validPaths = new ArrayList<>();
         tourists = new LinkedList<>();
+        removedAnimals = new HashSet<>();
         removedGroups = new HashSet<>();
         speed = GameSpeed.HOUR;
         entrance = map.getEntrance();
@@ -268,13 +270,12 @@ public class Engine {
         GregorianCalendar newCalendar = new GregorianCalendar();
         newCalendar.setTime(newDate);
 
-        HashSet<Animal> deadAnimals = new HashSet<>();
 
         if(oldCalendar.get(Calendar.DAY_OF_YEAR) != newCalendar.get(Calendar.DAY_OF_YEAR)) {
             for(Group group : groups) {
                 for(Animal animal : group.getAnimals()) {
                     if(animal.handleNeeds()) continue;
-                    deadAnimals.add(animal);
+                    animal.die();
                 }
             }
             if(hasValidPaths && !tourists.isEmpty())
@@ -295,26 +296,16 @@ public class Engine {
             }
         }
         if(oldCalendar.get(Calendar.MONTH) != newCalendar.get(Calendar.MONTH)) {
-            //TODO: Handle wages
-            //TODO: Randomize chance of poacher spawning and handle its spawn here.
+            if(Math.random() > 0.9) spawn("poacher",0,0); // 10% chance for Poacher spawning.
         }
         if(oldCalendar.get(Calendar.YEAR) != newCalendar.get(Calendar.YEAR)) {
             for(Group group : groups) {
                 for(Animal animal : group.getAnimals()) {
                     if(animal.increaseAge()) continue;
-                    deadAnimals.add(animal);
+                    animal.die();
                 }
 
             }
-        }
-
-        for(Animal animal : deadAnimals) {
-            if(animal.getGroup().getAnimals().size() == 1)
-            {
-                groups.remove(animal.getGroup());
-            }
-            animal.getGroup().removeAnimal(animal);
-            despawn(animal);
         }
         HashSet<Jeep> arrivedJeeps = new HashSet<>();
         for(Jeep jeep : jeeps)
@@ -334,14 +325,21 @@ public class Engine {
         for(Poacher poacher : new ArrayList<>(poachers)) poacher.onUpdate(tpf);
         for(Ranger ranger : new ArrayList<>(rangers)) ranger.onUpdate(tpf);
 
+        for(Animal animal : removedAnimals) {
+            animal.getGroup().removeAnimal(animal);
+            despawn(animal);
+        }
         groups.removeAll(removedGroups);
+        removedAnimals.clear();
         removedGroups.clear();
         time = newTime;
-
-        // TODO: Handle animal needs, entity movements, tourists spawning.
         GameMenuController.instance.updateTime(newCalendar);
     }
 
+    public void addToRemovedAnimals(Animal animal)
+    {
+        removedAnimals.add(animal);
+    }
     public void buyJeep()
     {
      if(money.moreThanOrEqual(250) && jeepAmount < 15)
