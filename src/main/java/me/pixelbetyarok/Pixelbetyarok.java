@@ -123,6 +123,16 @@ public class Pixelbetyarok extends GameApplication {
             e.printStackTrace();
 
         }
+        if (Engine.getInstance().getMap().getExit().getPosY() == 0
+                || Engine.getInstance().getMap().getExit().getPosY() ==
+                Engine.getInstance().getMap().getTiles().size() - 1){
+            Engine.getInstance().getMap().getExit().updateView("/textures/nature/vertical.png");
+        }
+        if (Engine.getInstance().getMap().getEntrance().getPosY() == 0
+                || Engine.getInstance().getMap().getEntrance().getPosY() ==
+                Engine.getInstance().getMap().getTiles().size() - 1){
+            Engine.getInstance().getMap().getEntrance().updateView("/textures/nature/vertical.png");
+        }
     }
 
     @Override

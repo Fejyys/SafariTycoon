@@ -200,22 +200,22 @@ public class GameMenuController implements UIController
             case CursorOption.TREE -> Engine.getInstance().buyLand(tile,Nature.TREE);
             case CursorOption.ROAD -> {
                 ArrayList<ArrayList<Tile>> tiles = Engine.getInstance().getMap().getTiles();
-                handleRoadPurchase(tile, 1);
+                handleRoadPurchase(tile);
                 if (tile.getPosY() - 1 >= 0){
                     Tile tileAbove = tiles.get(tile.getPosY() - 1).get(tile.getPosX());
-                    if(tileAbove.getNature() == Nature.ROAD){handleRoadPurchase(tileAbove, 0);}
+                    if(tileAbove.getNature() == Nature.ROAD){handleRoadPurchase(tileAbove);}
                 }
                 if (tile.getPosY() + 1 <= tiles.size() - 1){
                     Tile tileBelow = tiles.get(tile.getPosY() + 1).get(tile.getPosX());
-                    if(tileBelow.getNature() == Nature.ROAD){handleRoadPurchase(tileBelow, 0);}
+                    if(tileBelow.getNature() == Nature.ROAD){handleRoadPurchase(tileBelow);}
                 }
                 if (tile.getPosX() - 1 >= 0){
                     Tile tileLeft = tiles.get(tile.getPosY()).get(tile.getPosX() - 1);
-                    if(tileLeft.getNature() == Nature.ROAD){handleRoadPurchase(tileLeft, 0);}
+                    if(tileLeft.getNature() == Nature.ROAD){handleRoadPurchase(tileLeft);}
                 }
                 if (tile.getPosX() + 1 <= tiles.get(tile.getPosY()).size() - 1){
                     Tile tileRight = tiles.get(tile.getPosY()).get(tile.getPosX() + 1);
-                    if(tileRight.getNature() == Nature.ROAD){handleRoadPurchase(tileRight, 0);}
+                    if(tileRight.getNature() == Nature.ROAD){handleRoadPurchase(tileRight);}
                 }
             }
             case CursorOption.REMOVE -> Engine.getInstance().buyLand(tile,Nature.EMPTY);
@@ -329,10 +329,9 @@ public class GameMenuController implements UIController
         Engine.getInstance().setSpeed(GameSpeed.valueOf(clickedButton.getUserData().toString()));
     }
 
-    public void handleRoadPurchase(Tile tile, int index){
+    public void handleRoadPurchase(Tile tile){
 
         ArrayList<ArrayList<Tile>> tiles = Engine.getInstance().getMap().getTiles();
-        ArrayList<Tile> environment = new ArrayList<Tile>();
 
         Tile tileAbove = null;
         Tile tileBelow = null;
@@ -414,6 +413,19 @@ public class GameMenuController implements UIController
         }
 
         Engine.getInstance().buyLand(tile, Nature.ROAD);
+
+        if (tile.equals(Engine.getInstance().getMap().getExit())
+        || tile.equals(Engine.getInstance().getMap().getEntrance())) {
+            if (tile.getPosY() == 0){
+                top = true;
+            } else if (tile.getPosY() == Engine.getInstance().getMap().getTiles().size() - 1){
+                bottom = true;
+            } else if (tile.getPosX() == 0){
+                left = true;
+            } else if (tile.getPosX() == Engine.getInstance().getMap().getTiles().get(tile.getPosY()).size() - 1){
+                right = true;
+            }
+        }
 
         tile.updateView(fileName(top, bottom, left, right));
 
