@@ -85,7 +85,6 @@ public class Ranger extends EntityLogic implements Purchasable {
             {
                 this.target = null;
             }
-            System.out.println("Target is:" + targetType);
         });
     }
     @Override
