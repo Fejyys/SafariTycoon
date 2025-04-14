@@ -14,5 +14,10 @@ public abstract class Carnivore extends Animal {
     private void hunt(Herbivore herbivore) {
         // TODO: implement hunt
     }
+
+    public static Class<? extends Carnivore> fromString(String string)
+    {
+        return null;
+    };
     // endregion
 }

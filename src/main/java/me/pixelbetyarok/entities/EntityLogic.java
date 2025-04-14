@@ -36,7 +36,6 @@ public abstract class EntityLogic {
     public EntityLogic(Point position) {
         this.position = position;
         Engine.getInstance().getMap().getTile(position).addEntity(this);
-
         this.posX = position.getX() * Tile.SIZE;
         this.posY = position.getY() * Tile.SIZE;
         this.pathToTarget = new ArrayList<>();
@@ -183,6 +182,7 @@ public abstract class EntityLogic {
     // endregion
     public Group getGroup() {throw new UnsupportedOperationException("Not implemented");}
 
+    public void die() {throw new UnsupportedOperationException("Not implemented");}
     public boolean handleNeeds() { throw new UnsupportedOperationException("Not implemented"); }
     public boolean increaseAge() { throw new UnsupportedOperationException("Not implemented"); }
 }
