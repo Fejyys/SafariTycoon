@@ -86,7 +86,7 @@ public class MapGenerator {
                         int ny = y + dy;
                         if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
                             tiles.get(ny).get(nx).setNature(Nature.WATER);
-                            tiles.get(ny).get(nx).updateView();
+                            tiles.get(ny).get(nx).updateView("");
                         }
                     }
                 }
@@ -155,10 +155,10 @@ public class MapGenerator {
 
         tiles.get(entranceY).get(entranceX).setNature(Nature.ROAD);
         tiles.get(entranceY).get(entranceX).setUnmodifiable();
-        tiles.get(entranceY).get(entranceX).updateView();
+        tiles.get(entranceY).get(entranceX).updateView("");
         tiles.get(exitY).get(exitX).setNature(Nature.ROAD);
         tiles.get(exitY).get(exitX).setUnmodifiable();
-        tiles.get(exitY).get(exitX).updateView();
+        tiles.get(exitY).get(exitX).updateView("");
 
         return new ArrayList<>(Arrays.asList(
                 tiles.get(entranceY).get(entranceX),

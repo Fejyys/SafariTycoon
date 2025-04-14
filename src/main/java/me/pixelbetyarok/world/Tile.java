@@ -44,7 +44,7 @@ public class Tile {
 
         resetResource();
 
-        updateView();
+        updateView("");
     }
     // endregion
 
@@ -61,7 +61,7 @@ public class Tile {
             case WATER -> 0;
         };
 
-        updateView();
+        updateView("");
     }
     // endregion
 
@@ -109,13 +109,20 @@ public class Tile {
         return view;
     }
 
-    public void updateView()
+    public void updateView(String url)
     {
         setMovementSpeed();
+
         if(view == null) view = new StackPane();
+
         view.getChildren().removeAll();
         view.getChildren().add(new ImageView(terrain.getTextureImage()));
-        view.getChildren().add(new ImageView(nature.getTextureImage()));
+
+        if (url.equals("")) {
+            view.getChildren().add(new ImageView(nature.getTextureImage()));
+        } else {
+            view.getChildren().add(new ImageView(url));
+        }
     }
 
     public void setMovementSpeed()
@@ -150,7 +157,7 @@ public class Tile {
         {
             this.nature = Nature.EMPTY;
             resource = 0;
-            updateView();
+            updateView("");
         }
     }
     // endregion

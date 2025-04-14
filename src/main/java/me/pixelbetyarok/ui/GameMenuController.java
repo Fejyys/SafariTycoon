@@ -198,12 +198,30 @@ public class GameMenuController implements UIController
             case CursorOption.BUSH -> Engine.getInstance().buyLand(tile,Nature.BUSH);
             case CursorOption.WATER -> Engine.getInstance().buyLand(tile,Nature.WATER);
             case CursorOption.TREE -> Engine.getInstance().buyLand(tile,Nature.TREE);
-            case CursorOption.ROAD -> Engine.getInstance().buyLand(tile,Nature.ROAD);
+            case CursorOption.ROAD -> {
+                ArrayList<ArrayList<Tile>> tiles = Engine.getInstance().getMap().getTiles();
+                handleRoadPurchase(tile, 1);
+                if (tile.getPosY() - 1 >= 0){
+                    Tile tileAbove = tiles.get(tile.getPosY() - 1).get(tile.getPosX());
+                    if(tileAbove.getNature() == Nature.ROAD){handleRoadPurchase(tileAbove, 0);}
+                }
+                if (tile.getPosY() + 1 <= tiles.size() - 1){
+                    Tile tileBelow = tiles.get(tile.getPosY() + 1).get(tile.getPosX());
+                    if(tileBelow.getNature() == Nature.ROAD){handleRoadPurchase(tileBelow, 0);}
+                }
+                if (tile.getPosX() - 1 >= 0){
+                    Tile tileLeft = tiles.get(tile.getPosY()).get(tile.getPosX() - 1);
+                    if(tileLeft.getNature() == Nature.ROAD){handleRoadPurchase(tileLeft, 0);}
+                }
+                if (tile.getPosX() + 1 <= tiles.get(tile.getPosY()).size() - 1){
+                    Tile tileRight = tiles.get(tile.getPosY()).get(tile.getPosX() + 1);
+                    if(tileRight.getNature() == Nature.ROAD){handleRoadPurchase(tileRight, 0);}
+                }
+            }
             case CursorOption.REMOVE -> Engine.getInstance().buyLand(tile,Nature.EMPTY);
             default ->
             {
              Engine.getInstance().buyEntity(tile, cursorBehaviour);
-
             }
         }
         minimapGridPane.getChildren().clear();
@@ -211,8 +229,9 @@ public class GameMenuController implements UIController
         GridPane minimapPane = minimap.renderMinimap(Engine.getInstance().getMap());
         minimapGridPane.getChildren().add(minimapPane);
         updateMoneyDisplay();
-        tile.updateView();
-
+        if (!(tile.getNature() == Nature.ROAD)){
+            tile.updateView("");
+        }
     }
 
 
@@ -308,5 +327,136 @@ public class GameMenuController implements UIController
 
         Button clickedButton = (Button) actionEvent.getSource();
         Engine.getInstance().setSpeed(GameSpeed.valueOf(clickedButton.getUserData().toString()));
+    }
+
+    public void handleRoadPurchase(Tile tile, int index){
+
+        ArrayList<ArrayList<Tile>> tiles = Engine.getInstance().getMap().getTiles();
+        ArrayList<Tile> environment = new ArrayList<Tile>();
+
+        Tile tileAbove = null;
+        Tile tileBelow = null;
+        Tile tileLeft = null;
+        Tile tileRight = null;
+
+        boolean top = false;
+        boolean bottom = false;
+        boolean left = false;
+        boolean right = false;
+
+        if(tile.getPosX() > 0 && tile.getPosX() < tiles.get(tile.getPosY()).size() - 1 && tile.getPosY() > 0 && tile.getPosY() < tiles.size() - 1) {
+
+            tileAbove = tiles.get(tile.getPosY() - 1).get(tile.getPosX());
+            tileBelow = tiles.get(tile.getPosY() + 1).get(tile.getPosX());
+            tileLeft = tiles.get(tile.getPosY()).get(tile.getPosX() - 1);
+            tileRight = tiles.get(tile.getPosY()).get(tile.getPosX() + 1);
+
+        } else if (tile.getPosX() == 0 && tile.getPosY() == 0) {
+
+            tileBelow = tiles.get(1).get(0);
+            tileRight = tiles.get(0).get(1);
+
+        } else if (tile.getPosX() == 0 && tile.getPosY() == tiles.size() - 1) {
+
+            tileAbove = tiles.get(tiles.size() - 2).get(0);
+            tileRight = tiles.get(tiles.size() - 1).get(1);
+
+        } else if (tile.getPosX() == tiles.get(tile.getPosY()).size() - 1 && tile.getPosY() == 0) {
+
+            tileBelow = tiles.get(1).get(tiles.get(tile.getPosY()).size() - 1);
+            tileLeft = tiles.get(0).get(tiles.get(tile.getPosY()).size() - 2);
+
+        } else if (tile.getPosX() == tiles.get(tile.getPosY()).size() - 1 && tile.getPosY() == tiles.size() - 1) {
+
+            tileAbove = tiles.get(tiles.size() - 2).get(tiles.get(tile.getPosY()).size() - 1);
+            tileLeft = tiles.get(tiles.size() - 1).get(tiles.get(tile.getPosY()).size() - 2);
+
+        } else if (tile.getPosX() == 0) {
+
+            tileAbove = tiles.get(tile.getPosY() - 1).get(0);
+            tileRight = tiles.get(tile.getPosY()).get(1);
+            tileBelow = tiles.get(tile.getPosY() + 1).get(0);
+
+        } else if (tile.getPosY() == 0) {
+
+            tileLeft = tiles.get(0).get(tile.getPosX() - 1);
+            tileRight = tiles.get(0).get(tile.getPosX() + 1);
+            tileBelow = tiles.get(1).get(tile.getPosX());
+
+        } else if (tile.getPosX() == tiles.get(tile.getPosY()).size() - 1) {
+
+            tileAbove = tiles.get(tile.getPosY() - 1).get(tiles.get(tile.getPosY()).size() - 1);
+            tileLeft = tiles.get(tile.getPosY()).get(tiles.get(tile.getPosY()).size() - 2);
+            tileBelow = tiles.get(tile.getPosY() + 1).get(tiles.get(tile.getPosY()).size() - 1);
+
+        } else if (tile.getPosY() == tiles.size() - 1) {
+
+            tileLeft = tiles.get(tiles.size() - 1).get(tile.getPosX() - 1);
+            tileRight = tiles.get(tiles.size() - 1).get(tile.getPosX() + 1);
+            tileAbove = tiles.get(tiles.size() - 2).get(tile.getPosX());
+
+        }
+
+        if (tileAbove != null){
+            top = tileAbove.getNature() == Nature.ROAD;
+        }
+
+        if (tileBelow != null){
+            bottom = tileBelow.getNature() == Nature.ROAD;
+        }
+
+        if (tileLeft != null){
+            left = tileLeft.getNature() == Nature.ROAD;
+        }
+
+        if (tileRight != null){
+            right = tileRight.getNature() == Nature.ROAD;
+        }
+
+        Engine.getInstance().buyLand(tile, Nature.ROAD);
+
+        tile.updateView(fileName(top, bottom, left, right));
+
+    }
+
+    private String fileName (boolean above, boolean below, boolean left, boolean right) {
+        StringBuilder sb = new StringBuilder("/textures/nature/");
+        int a = 0;
+        int b = 0;
+        int l = 0;
+        int r = 0;
+        if (above){a = 1;}
+        if (below){b = 1;}
+        if (left){l = 1;}
+        if (right){r = 1;}
+        switch (a + b + l + r){
+            case 4 ->  {
+                sb.append("cross");
+            }
+            case 3 ->  {
+                sb.append("t-");
+                if(!above){sb.append("d");}
+                if(!below){sb.append("u");}
+                if(!left){sb.append("r");}
+                if(!right){sb.append("l");}
+            }
+            case 2 ->  {
+                if(above && below){
+                    sb.append("vertical");
+                } else if(left && right){
+                    sb.append("horizontal");
+                } else {
+                    sb.append("turn-");
+                    if (right){sb.append("r");} else {sb.append("l");}
+                    if (above){sb.append("u");} else {sb.append("d");}
+                }
+            }
+            case 1 ->  {
+                if(above || below){sb.append("vertical");} else {sb.append("horizontal");}
+            }
+            case 0 -> sb.append("horizontal");
+        }
+        sb.append(".png");
+        return sb.toString();
     }
 }
