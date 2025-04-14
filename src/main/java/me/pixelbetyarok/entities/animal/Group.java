@@ -58,7 +58,7 @@ public class Group {
         }
 
         radius -= 0.1;
-        if(radius < 1) radius = 1;
+        radius = Math.max(radius, 1);
     }
     public int getId()
     {
