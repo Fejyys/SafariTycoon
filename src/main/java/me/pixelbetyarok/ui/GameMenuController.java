@@ -191,10 +191,10 @@ public class GameMenuController implements UIController
             case CursorOption.NONE -> {
                 return;
             }
-            case CursorOption.GRASS -> Engine.getInstance().buyLand(tile,Nature.GRASS, "", 0);
-            case CursorOption.BUSH -> Engine.getInstance().buyLand(tile,Nature.BUSH,"", 0);
-            case CursorOption.WATER -> Engine.getInstance().buyLand(tile,Nature.WATER, "", 0);
-            case CursorOption.TREE -> Engine.getInstance().buyLand(tile,Nature.TREE, "", 0);
+            case CursorOption.GRASS -> Engine.getInstance().buyLand(tile,Nature.GRASS);
+            case CursorOption.BUSH -> Engine.getInstance().buyLand(tile,Nature.BUSH);
+            case CursorOption.WATER -> Engine.getInstance().buyLand(tile,Nature.WATER);
+            case CursorOption.TREE -> Engine.getInstance().buyLand(tile,Nature.TREE);
             case CursorOption.ROAD -> {
                 ArrayList<ArrayList<Tile>> tiles = Engine.getInstance().getMap().getTiles();
                 handleRoadPurchase(tile, 1);
@@ -215,11 +215,10 @@ public class GameMenuController implements UIController
                     if(tileRight.getNature() == Nature.ROAD){handleRoadPurchase(tileRight, 0);}
                 }
             }
-            case CursorOption.REMOVE -> Engine.getInstance().buyLand(tile,Nature.EMPTY, "", 0);
+            case CursorOption.REMOVE -> Engine.getInstance().buyLand(tile,Nature.EMPTY);
             default ->
             {
              Engine.getInstance().buyEntity(tile, cursorBehaviour);
-
             }
         }
         minimapGridPane.getChildren().clear();
@@ -228,7 +227,7 @@ public class GameMenuController implements UIController
         minimapGridPane.getChildren().add(minimapPane);
         updateMoneyDisplay();
         if (!(tile.getNature() == Nature.ROAD)){
-            tile.updateView();
+            tile.updateView("");
         }
     }
 
@@ -324,294 +323,133 @@ public class GameMenuController implements UIController
     }
 
     public void handleRoadPurchase(Tile tile, int index){
-        Nature nature = Nature.EMPTY;
-        if(index == 1){
-            nature = Nature.ROAD;
-        }
+
         ArrayList<ArrayList<Tile>> tiles = Engine.getInstance().getMap().getTiles();
+        ArrayList<Tile> environment = new ArrayList<Tile>();
+
+        Tile tileAbove = null;
+        Tile tileBelow = null;
+        Tile tileLeft = null;
+        Tile tileRight = null;
+
+        boolean top = false;
+        boolean bottom = false;
+        boolean left = false;
+        boolean right = false;
+
         if(tile.getPosX() > 0 && tile.getPosX() < tiles.get(tile.getPosY()).size() - 1 && tile.getPosY() > 0 && tile.getPosY() < tiles.size() - 1) {
-            Tile tileAbove = tiles.get(tile.getPosY() - 1).get(tile.getPosX());
-            Tile tileBelow = tiles.get(tile.getPosY() + 1).get(tile.getPosX());
-            Tile tileLeft = tiles.get(tile.getPosY()).get(tile.getPosX() - 1);
-            Tile tileRight = tiles.get(tile.getPosY()).get(tile.getPosX() + 1);
 
-            boolean top = tileAbove.getNature() == Nature.ROAD;
-            boolean bottom = tileBelow.getNature() == Nature.ROAD;
-            boolean left = tileLeft.getNature() == Nature.ROAD;
-            boolean right = tileRight.getNature() == Nature.ROAD;
+            tileAbove = tiles.get(tile.getPosY() - 1).get(tile.getPosX());
+            tileBelow = tiles.get(tile.getPosY() + 1).get(tile.getPosX());
+            tileLeft = tiles.get(tile.getPosY()).get(tile.getPosX() - 1);
+            tileRight = tiles.get(tile.getPosY()).get(tile.getPosX() + 1);
 
-            if (top && bottom && left && right) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/cross.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/cross.png").toString(), 0);
-                }
-            } else if (top && bottom && left && !right) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/t-l.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/t-l.png").toString(), 0);
-                }
-            } else if (top && bottom && !left && right) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/t-r.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/t-r.png").toString(), 0);
-                }
-            } else if (top && !bottom && left && right) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/t-u.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/t-u.png").toString(), 0);
-                }
-            } else if (!top && bottom && left && right) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/t-d.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/t-d.png").toString(), 0);
-                }
-            } else if (top && !bottom && left && !right) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/turn-lu.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/turn-lu.png").toString(), 0);
-                }
-            } else if (top && !bottom && !left && right) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/turn-ru.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/turn-ru.png").toString(), 0);
-                }
-            } else if (!top && bottom && left && !right) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/turn-ld.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/turn-ld.png").toString(), 0);
-                }
-            } else if (!top && bottom && !left && right) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/turn-rd.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/turn-rd.png").toString(), 0);
-                }
-            } else if (top || bottom) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/vertical.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/vertical.png").toString(), 0);
-                }
-            } else {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/horizontal.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/horizontal.png").toString(), 0);
-                }
-            }
         } else if (tile.getPosX() == 0 && tile.getPosY() == 0) {
-            Tile tileBelow = tiles.get(1).get(0);
-            Tile tileRight = tiles.get(0).get(1);
-            boolean bottom = tileBelow.getNature() == Nature.ROAD;
-            boolean right = tileRight.getNature() == Nature.ROAD;
-            if (right && bottom) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/turn-rd.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/turn-rd.png").toString(), 0);
-                }
-            } else if (bottom) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/vertical.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/vertical.png").toString(), 0);
-                }
-            } else {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/horizontal.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/horizontal.png").toString(), 0);
-                }
-            }
+
+            tileBelow = tiles.get(1).get(0);
+            tileRight = tiles.get(0).get(1);
+
         } else if (tile.getPosX() == 0 && tile.getPosY() == tiles.size() - 1) {
-            Tile tileAbove = tiles.get(tiles.size() - 2).get(0);
-            Tile tileRight = tiles.get(tiles.size() - 1).get(1);
-            boolean above = tileAbove.getNature() == Nature.ROAD;
-            boolean right = tileRight.getNature() == Nature.ROAD;
-            if (right && above) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/turn-ru.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/turn-ru.png").toString(), 0);
-                }
-            } else if (above) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/vertical.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/vertical.png").toString(), 0);
-                }
-            } else {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/horizontal.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/horizontal.png").toString(), 0);
-                }
-            }
+
+            tileAbove = tiles.get(tiles.size() - 2).get(0);
+            tileRight = tiles.get(tiles.size() - 1).get(1);
+
         } else if (tile.getPosX() == tiles.get(tile.getPosY()).size() - 1 && tile.getPosY() == 0) {
-            Tile tileBelow = tiles.get(1).get(tiles.get(tile.getPosY()).size() - 1);
-            Tile tileLeft = tiles.get(0).get(tiles.get(tile.getPosY()).size() - 2);
-            boolean bottom = tileBelow.getNature() == Nature.ROAD;
-            boolean left = tileLeft.getNature() == Nature.ROAD;
-            if (left && bottom) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/turn-ld.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/turn-ld.png").toString(), 0);
-                }
-            } else if (bottom) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/vertical.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/vertical.png").toString(), 0);
-                }
-            } else {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/horizontal.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/horizontal.png").toString(), 0);
-                }
-            }
+
+            tileBelow = tiles.get(1).get(tiles.get(tile.getPosY()).size() - 1);
+            tileLeft = tiles.get(0).get(tiles.get(tile.getPosY()).size() - 2);
+
         } else if (tile.getPosX() == tiles.get(tile.getPosY()).size() - 1 && tile.getPosY() == tiles.size() - 1) {
-            Tile tileAbove = tiles.get(tiles.size() - 2).get(tiles.get(tile.getPosY()).size() - 1);
-            Tile tileLeft = tiles.get(tiles.size() - 1).get(tiles.get(tile.getPosY()).size() - 2);
-            boolean above = tileAbove.getNature() == Nature.ROAD;
-            boolean left = tileLeft.getNature() == Nature.ROAD;
-            if (left && above) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/turn-lu.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/turn-lu.png").toString(), 0);
-                }
-            } else if (above) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/vertical.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/vertical.png").toString(), 0);
-                }
-            } else {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/horizontal.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/horizontal.png").toString(), 0);
-                }
-            }
+
+            tileAbove = tiles.get(tiles.size() - 2).get(tiles.get(tile.getPosY()).size() - 1);
+            tileLeft = tiles.get(tiles.size() - 1).get(tiles.get(tile.getPosY()).size() - 2);
+
         } else if (tile.getPosX() == 0) {
-            Tile tileAbove = tiles.get(tile.getPosY() - 1).get(0);
-            Tile tileRight = tiles.get(tile.getPosY()).get(1);
-            Tile tileBelow = tiles.get(tile.getPosY() + 1).get(0);
-            boolean above = tileAbove.getNature() == Nature.ROAD;
-            boolean right = tileRight.getNature() == Nature.ROAD;
-            boolean below = tileBelow.getNature() == Nature.ROAD;
-            if (right && above && below) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/t-r.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/t-r.png").toString(), 0);
-                }
-            } else if (above && right) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/turn-ru.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/turn-ru.png").toString(), 0);
-                }
-            } else if (below && right){
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/turn-rd.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/turn-rd.png").toString(), 0);
-                }
-            } else if (above && below){
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/vertical.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/vertical.png").toString(), 0);
-                }
-            } else {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/horizontal.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/horizontal.png").toString(), 0);
-                }
-            }
+
+            tileAbove = tiles.get(tile.getPosY() - 1).get(0);
+            tileRight = tiles.get(tile.getPosY()).get(1);
+            tileBelow = tiles.get(tile.getPosY() + 1).get(0);
+
         } else if (tile.getPosY() == 0) {
-            Tile tileLeft = tiles.get(0).get(tile.getPosX() - 1);
-            Tile tileRight = tiles.get(0).get(tile.getPosX() + 1);
-            Tile tileBelow = tiles.get(1).get(tile.getPosX());
-            boolean left = tileLeft.getNature() == Nature.ROAD;
-            boolean right = tileRight.getNature() == Nature.ROAD;
-            boolean below = tileBelow.getNature() == Nature.ROAD;
-            if (right && left && below) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/t-d.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/t-d.png").toString(), 0);
-                }
-            } else if (!right && !left && below) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/vertical.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/vertical.png").toString(), 0);
-                }
-            } else if (below && right){
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/turn-rd.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/turn-rd.png").toString(), 0);
-                }
-            } else if (left && below){
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/turn-ld.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/turn-ld.png").toString(), 0);
-                }
-            } else {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/horizontal.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/horizontal.png").toString(), 0);
-                }
-            }
+
+            tileLeft = tiles.get(0).get(tile.getPosX() - 1);
+            tileRight = tiles.get(0).get(tile.getPosX() + 1);
+            tileBelow = tiles.get(1).get(tile.getPosX());
+
         } else if (tile.getPosX() == tiles.get(tile.getPosY()).size() - 1) {
-            Tile tileAbove = tiles.get(tile.getPosY() - 1).get(tiles.get(tile.getPosY()).size() - 1);
-            Tile tileLeft = tiles.get(tile.getPosY()).get(tiles.get(tile.getPosY()).size() - 2);
-            Tile tileBelow = tiles.get(tile.getPosY() + 1).get(tiles.get(tile.getPosY()).size() - 1);
-            boolean above = tileAbove.getNature() == Nature.ROAD;
-            boolean left = tileLeft.getNature() == Nature.ROAD;
-            boolean below = tileBelow.getNature() == Nature.ROAD;
-            if (left && above && below) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/t-l.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/t-l.png").toString(), 0);
-                }
-            } else if (above && left) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/turn-lu.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/turn-lu.png").toString(), 0);
-                }
-            } else if (below && left){
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/turn-ld.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/turn-ld.png").toString(), 0);
-                }
-            } else if (above && below){
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/vertical.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/vertical.png").toString(), 0);
-                }
-            } else {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/horizontal.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/horizontal.png").toString(), 0);
-                }
-            }
+
+            tileAbove = tiles.get(tile.getPosY() - 1).get(tiles.get(tile.getPosY()).size() - 1);
+            tileLeft = tiles.get(tile.getPosY()).get(tiles.get(tile.getPosY()).size() - 2);
+            tileBelow = tiles.get(tile.getPosY() + 1).get(tiles.get(tile.getPosY()).size() - 1);
+
         } else if (tile.getPosY() == tiles.size() - 1) {
-            Tile tileLeft = tiles.get(tiles.size() - 1).get(tile.getPosX() - 1);
-            Tile tileRight = tiles.get(tiles.size() - 1).get(tile.getPosX() + 1);
-            Tile tileAbove = tiles.get(tiles.size() - 2).get(tile.getPosX());
-            boolean left = tileLeft.getNature() == Nature.ROAD;
-            boolean right = tileRight.getNature() == Nature.ROAD;
-            boolean above = tileAbove.getNature() == Nature.ROAD;
-            if (right && left && above) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/t-u.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/t-u.png").toString(), 0);
-                }
-            } else if (!right && !left && above) {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/vertical.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/vertical.png").toString(), 0);
-                }
-            } else if (above && right){
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/turn-ru.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/turn-ru.png").toString(), 0);
-                }
-            } else if (left && above){
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/turn-lu.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/turn-lu.png").toString(), 0);
-                }
-            } else {
-                Engine.getInstance().buyLand(tile, nature, getClass().getResource("/textures/nature/horizontal.png").toString(), index);
-                if (index == 0){
-                    Engine.getInstance().buyLand(tile, Nature.ROAD, getClass().getResource("/textures/nature/horizontal.png").toString(), 0);
+
+            tileLeft = tiles.get(tiles.size() - 1).get(tile.getPosX() - 1);
+            tileRight = tiles.get(tiles.size() - 1).get(tile.getPosX() + 1);
+            tileAbove = tiles.get(tiles.size() - 2).get(tile.getPosX());
+
+        }
+
+        if (tileAbove != null){
+            top = tileAbove.getNature() == Nature.ROAD;
+        }
+
+        if (tileBelow != null){
+            bottom = tileBelow.getNature() == Nature.ROAD;
+        }
+
+        if (tileLeft != null){
+            left = tileLeft.getNature() == Nature.ROAD;
+        }
+
+        if (tileRight != null){
+            right = tileRight.getNature() == Nature.ROAD;
+        }
+
+        Engine.getInstance().buyLand(tile, Nature.ROAD);
+
+        tile.updateView(fileName(top, bottom, left, right));
+
+    }
+
+    private String fileName (boolean above, boolean below, boolean left, boolean right) {
+        StringBuilder sb = new StringBuilder("/textures/nature/");
+        int a = 0;
+        int b = 0;
+        int l = 0;
+        int r = 0;
+        if (above){a = 1;}
+        if (below){b = 1;}
+        if (left){l = 1;}
+        if (right){r = 1;}
+        switch (a + b + l + r){
+            case 4 ->  {
+                sb.append("cross");
+            }
+            case 3 ->  {
+                sb.append("t-");
+                if(!above){sb.append("d");}
+                if(!below){sb.append("u");}
+                if(!left){sb.append("r");}
+                if(!right){sb.append("l");}
+            }
+            case 2 ->  {
+                if(above && below){
+                    sb.append("vertical");
+                } else if(left && right){
+                    sb.append("horizontal");
+                } else {
+                    sb.append("turn-");
+                    if (right){sb.append("r");} else {sb.append("l");}
+                    if (above){sb.append("u");} else {sb.append("d");}
                 }
             }
+            case 1 ->  {
+                if(above || below){sb.append("vertical");} else {sb.append("horizontal");}
+            }
+            case 0 -> sb.append("horizontal");
         }
+        sb.append(".png");
+        return sb.toString();
     }
 }

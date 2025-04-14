@@ -94,7 +94,7 @@ public class Engine {
         }
     }
 
-    public void buyLand(Tile tile, Nature nature, String url, int index) {
+    public void buyLand(Tile tile, Nature nature) {
         if(tile.getNature() != nature && tile != map.getEntrance() && tile != map.getExit()) {
             switch (nature) {
                 case Nature.GRASS -> {
@@ -116,10 +116,9 @@ public class Engine {
                     }
                 }
                 case Nature.ROAD -> {
-                    if (money.moreThanOrEqual(100*index)) {
+                    if (money.moreThanOrEqual(100)) {
                         tile.setNature(Nature.ROAD);
-                        tile.changeView(url);
-                        money.changeMoney(-100*index);
+                        money.changeMoney(-100);
                     }
                 }
                 case Nature.WATER -> {
