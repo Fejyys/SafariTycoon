@@ -188,24 +188,24 @@ public class Pixelbetyarok extends GameApplication {
 
             if (mapViewportOffset.getX() < 0){
                 minimapViewLeft.setOpacity(0);
-                GameMenuController.getInstance().topLine.setEndX(220 + mapViewportOffset.getX()/5.9);
-                GameMenuController.getInstance().bottomLine.setEndX(220 + mapViewportOffset.getX()/5.9);
+                GameMenuController.getInstance().getTopLine().setEndX(220 + mapViewportOffset.getX()/5.9);
+                GameMenuController.getInstance().getBottomLine().setEndX(220 + mapViewportOffset.getX()/5.9);
             } else {
                 minimapViewLeft.setOpacity(1);
                 minimapViewBottom.setTranslateX(mapViewportOffset.getX()/5.9 + 4);
                 minimapViewTop.setTranslateX(mapViewportOffset.getX()/5.9 + 4);
-                GameMenuController.getInstance().topLine.setEndX(220);
-                GameMenuController.getInstance().bottomLine.setEndX(220);
+                GameMenuController.getInstance().getTopLine().setEndX(220);
+                GameMenuController.getInstance().getBottomLine().setEndX(220);
             }
 
             if (mapViewportOffset.getY() > 425){
                 minimapViewBottom.setOpacity(0);
-                GameMenuController.getInstance().rightLine.setEndY(196 - mapViewportOffset.getY()/5.9);
-                GameMenuController.getInstance().leftLine.setEndY(196 - mapViewportOffset.getY()/5.9);
+                GameMenuController.getInstance().getRightLine().setEndY(196 - mapViewportOffset.getY()/5.9);
+                GameMenuController.getInstance().getLeftLine().setEndY(196 - mapViewportOffset.getY()/5.9);
             } else {
                 minimapViewBottom.setOpacity(1);
-                GameMenuController.getInstance().rightLine.setEndY(125);
-                GameMenuController.getInstance().leftLine.setEndY(125);
+                GameMenuController.getInstance().getRightLine().setEndY(125);
+                GameMenuController.getInstance().getLeftLine().setEndY(125);
             }
 
 
