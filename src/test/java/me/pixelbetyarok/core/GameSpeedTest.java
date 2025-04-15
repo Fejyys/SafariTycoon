@@ -19,7 +19,6 @@ public class GameSpeedTest {
     @Test
     public void testDayModifiers() {
         assertEquals(3.0, GameSpeed.DAY.getModifier(), "DAY modifier should be 3.0");
-
     }
 
     @Test
