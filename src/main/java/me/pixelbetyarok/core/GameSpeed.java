@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 public enum GameSpeed implements Serializable {
     PAUSE(0.0),
-    HOUR( 1.0),
+    HOUR(1.0),
     DAY(3.0),
     WEEK(10.0);
 
