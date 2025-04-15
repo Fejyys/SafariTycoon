@@ -8,6 +8,7 @@ import me.pixelbetyarok.world.Map;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
+import java.util.HashMap;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -48,6 +49,29 @@ public class Engine implements Serializable {
     private double satisfaction;
     private ArrayList<ArrayList<Point>> validPaths;
     private int jeepAmount;
+
+    private int winningMonths = 0;
+    private boolean winLevelsKeptIndex = true;
+    private int herbivores = 0;
+    private int carnivores = 0;
+    private boolean herbivoresChanged = false;
+    private boolean carnivoresChanged = false;
+    private boolean moneychanged = false;
+    private boolean gameWon = false;
+    private boolean gameLost = false;
+
+    private HashMap<String, Integer> winConditions = new HashMap<>() {{
+        put("visitors", 80);
+        put("herbivores", 20);
+        put("carnivores", 20);
+        put("money", 50000);
+    }};
+    private HashMap<Difficulty, Integer> difficultyWinTimes = new HashMap<>() {{
+        put(Difficulty.EASY, 3);
+        put(Difficulty.MEDIUM, 6);
+        put(Difficulty.HARD, 12);
+        put(null, 0);
+    }};
 
     // endregion
 
@@ -199,9 +223,47 @@ public class Engine implements Serializable {
 
     }
     // region functions
-    public int gameOverCondition() {
+    public int gameOverCondition(Difficulty difficulty) {
+        if(gameLost){
+            return 2;
+        }
+        if(gameWon){
+            return 1;
+        }
+        if ((money.getMoney() <= 0 || (herbivores == 0 && carnivores == 0))
+                && herbivoresChanged && carnivoresChanged && moneychanged) {
+            gameLost = true;
+            return 2;
+        }
+        if (winningMonths >= difficultyWinTimes.get(difficulty)) {
+            gameWon = true;
+            return 1;
+        }
         return 0;
-        // TODO: implement gameover/win condition
+    }
+
+    public void winningMonthCounter(int herbivores, int carnivores, GregorianCalendar oldCalendar, GregorianCalendar newCalendar){
+        winLevelsKeptIndex = winLevelsKeptIndex && money.getMoney() >= winConditions.get("money") &&
+                visitors >= winConditions.get("visitors") && herbivores >= winConditions.get("herbivores") &&
+                carnivores >= winConditions.get("carnivores");
+        if(oldCalendar.get(Calendar.DAY_OF_YEAR) != newCalendar.get(Calendar.DAY_OF_YEAR)) {
+            if (winLevelsKeptIndex){
+                winningMonths++;
+            } else {
+                winningMonths = 0;
+                winLevelsKeptIndex = true;
+            }
+        }
+    }
+
+    public int animalTypeCount(Class<? extends Animal> animalType) {
+        int count = 0;
+        for (Group group : groups){
+            if (group.getAnimalType().equals(animalType)) {
+                count += group.getAnimals().size();
+            }
+        }
+        return count;
     }
 
     // endregion
@@ -349,6 +411,22 @@ public class Engine implements Serializable {
         removedGroups.clear();
         time = newTime;
         GameMenuController.getInstance().updateTime(newCalendar);
+
+        carnivores = animalTypeCount(Lion.class) + animalTypeCount(Gepard.class) + animalTypeCount(Hyena.class);
+        herbivores = animalTypeCount(Zebra.class) + animalTypeCount(Elephant.class) + animalTypeCount(Giraffe.class);
+
+        carnivoresChanged = carnivores > 0 || carnivoresChanged;
+        herbivoresChanged = herbivores > 0 || herbivoresChanged;
+        moneychanged = moneychanged || money.getMoney() != 0;
+
+        winningMonthCounter(herbivores, carnivores, oldCalendar, newCalendar);
+
+        switch (gameOverCondition(DIFFICULTY)){
+            case 0 -> {}
+            case 1 -> {System.out.println("WIN !!");}
+            case 2 -> {System.out.println("LOSE !!");}
+            default -> {}
+        }
     }
 
     public void addToRemovedAnimals(Animal animal)
