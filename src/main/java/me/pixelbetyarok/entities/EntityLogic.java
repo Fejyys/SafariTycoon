@@ -185,4 +185,12 @@ public abstract class EntityLogic {
     public void die() {throw new UnsupportedOperationException("Not implemented");}
     public boolean handleNeeds() { throw new UnsupportedOperationException("Not implemented"); }
     public boolean increaseAge() { throw new UnsupportedOperationException("Not implemented"); }
+
+    //getters and setters
+
+    public Point getPosition() { return position; }
+
+    public int getSightRange() { return sightRange; }
+
+    //end getters and setters
 }
