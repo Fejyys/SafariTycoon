@@ -64,8 +64,6 @@ public class Pixelbetyarok extends GameApplication {
     @Override
     protected void initGame() {
         super.initGame();
-
-        getGameWorld().addEntityFactory(new GameEntityFactory());
     }
 
     @Override
