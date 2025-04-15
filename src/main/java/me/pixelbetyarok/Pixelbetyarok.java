@@ -5,27 +5,14 @@ import com.almasb.fxgl.app.GameSettings;
 import com.almasb.fxgl.dsl.FXGL;
 import com.almasb.fxgl.input.Input;
 import com.almasb.fxgl.input.UserAction;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
-import me.pixelbetyarok.core.Difficulty;
 import me.pixelbetyarok.core.Engine;
-import me.pixelbetyarok.core.GameSpeed;
-import me.pixelbetyarok.entities.factory.EntityType;
-import me.pixelbetyarok.entities.factory.GameEntityFactory;
-import me.pixelbetyarok.ui.CursorOption;
 import me.pixelbetyarok.ui.ParkSceneFactory;
-import me.pixelbetyarok.util.Decision;
-import me.pixelbetyarok.util.serialization.EnumTypeAdapter;
-import me.pixelbetyarok.util.serialization.PolymorphicListTypeAdapterFactory;
-import me.pixelbetyarok.util.serialization.RuntimeTypeAdapterFactory;
-import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
-import me.pixelbetyarok.world.Terrain;
 import me.pixelbetyarok.world.Tile;
 import me.pixelbetyarok.ui.GameMenuController;
 
@@ -37,17 +24,6 @@ import static com.almasb.fxgl.dsl.FXGLForKtKt.*;
 public class Pixelbetyarok extends GameApplication {
 
     private static Pixelbetyarok instance;
-    private static final Gson gsonInstance = new GsonBuilder()
-            .registerTypeAdapterFactory(new RuntimeTypeAdapterFactory<>(Engine.class, "@type"))
-            .registerTypeAdapterFactory(new PolymorphicListTypeAdapterFactory<>(Engine.class, "@type"))
-            .registerTypeAdapter(Difficulty.class, new EnumTypeAdapter<>(Difficulty.class))
-            .registerTypeAdapter(GameSpeed.class, new EnumTypeAdapter<>(GameSpeed.class))
-            .registerTypeAdapter(EntityType.class, new EnumTypeAdapter<>(EntityType.class))
-            .registerTypeAdapter(CursorOption.class, new EnumTypeAdapter<>(CursorOption.class))
-            .registerTypeAdapter(Decision.class, new EnumTypeAdapter<>(Decision.class))
-            .registerTypeAdapter(Nature.class, new EnumTypeAdapter<>(Nature.class))
-            .registerTypeAdapter(Terrain.class, new EnumTypeAdapter<>(Terrain.class))
-            .create();
 
     private static final int MAP_PADDING = 200;
     private static final int MAP_MOVEMENT_SPEED = 20;
@@ -62,21 +38,15 @@ public class Pixelbetyarok extends GameApplication {
     private GridPane minimapViewBottom;
     private Pane entityPane;
 
+    private Node previousGameUI = null;
+
 
     public static Pixelbetyarok getInstance() {
         return instance;
     }
 
-    public static Gson getGsonInstance() {
-        return gsonInstance;
-    }
-
     public Point getMapViewportOffset() {
         return mapViewportOffset;
-    }
-
-    public Pane getEntityPane() {
-        return entityPane;
     }
 
     @Override
@@ -94,8 +64,6 @@ public class Pixelbetyarok extends GameApplication {
     @Override
     protected void initGame() {
         super.initGame();
-
-        getGameWorld().addEntityFactory(new GameEntityFactory());
     }
 
     @Override
@@ -104,8 +72,13 @@ public class Pixelbetyarok extends GameApplication {
         super.initUI();
         try
         {
+            if(previousGameUI != null) {
+                FXGL.getGameScene().getContentRoot().getChildren().remove(previousGameUI);
+            }
+            previousGameUI = null;
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/assets/game-ui.fxml"));
-            Node gameUI = loader.load();
+            Node gameUI = previousGameUI != null ? previousGameUI : loader.load();
+
             mapGridPane = (GridPane) gameUI.lookup("#mapGridPane");
             minimapGridPane = (GridPane) gameUI.lookup("#minimapGridPane");
             minimapViewLeft = (GridPane) gameUI.lookup("#minimapViewLeft");
@@ -113,6 +86,8 @@ public class Pixelbetyarok extends GameApplication {
             minimapViewTop = (GridPane) gameUI.lookup("#minimapViewTop");
             minimapViewBottom = (GridPane) gameUI.lookup("#minimapViewBottom");
             entityPane = (Pane) gameUI.lookup("#entityPane");
+
+            previousGameUI = gameUI;
             FXGL.getGameScene().getContentRoot().getChildren().add(gameUI);
 
             GameMenuController.getInstance().updateMoneyDisplay();
@@ -210,24 +185,24 @@ public class Pixelbetyarok extends GameApplication {
 
             if (mapViewportOffset.getX() < 0){
                 minimapViewLeft.setOpacity(0);
-                GameMenuController.getInstance().topLine.setEndX(220 + mapViewportOffset.getX()/5.9);
-                GameMenuController.getInstance().bottomLine.setEndX(220 + mapViewportOffset.getX()/5.9);
+                GameMenuController.getInstance().getTopLine().setEndX(220 + mapViewportOffset.getX()/5.9);
+                GameMenuController.getInstance().getBottomLine().setEndX(220 + mapViewportOffset.getX()/5.9);
             } else {
                 minimapViewLeft.setOpacity(1);
                 minimapViewBottom.setTranslateX(mapViewportOffset.getX()/5.9 + 4);
                 minimapViewTop.setTranslateX(mapViewportOffset.getX()/5.9 + 4);
-                GameMenuController.getInstance().topLine.setEndX(220);
-                GameMenuController.getInstance().bottomLine.setEndX(220);
+                GameMenuController.getInstance().getTopLine().setEndX(220);
+                GameMenuController.getInstance().getBottomLine().setEndX(220);
             }
 
             if (mapViewportOffset.getY() > 425){
                 minimapViewBottom.setOpacity(0);
-                GameMenuController.getInstance().rightLine.setEndY(196 - mapViewportOffset.getY()/5.9);
-                GameMenuController.getInstance().leftLine.setEndY(196 - mapViewportOffset.getY()/5.9);
+                GameMenuController.getInstance().getRightLine().setEndY(196 - mapViewportOffset.getY()/5.9);
+                GameMenuController.getInstance().getLeftLine().setEndY(196 - mapViewportOffset.getY()/5.9);
             } else {
                 minimapViewBottom.setOpacity(1);
-                GameMenuController.getInstance().rightLine.setEndY(125);
-                GameMenuController.getInstance().leftLine.setEndY(125);
+                GameMenuController.getInstance().getRightLine().setEndY(125);
+                GameMenuController.getInstance().getLeftLine().setEndY(125);
             }
 
 

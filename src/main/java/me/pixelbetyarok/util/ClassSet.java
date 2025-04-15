@@ -1,8 +1,9 @@
 package me.pixelbetyarok.util;
 
+import java.io.Serializable;
 import java.util.*;
 
-public class ClassSet<T> {
+public class ClassSet<T> implements Serializable {
     private final Map<Class<? extends T>, T> map = new HashMap<>();
 
     public boolean add(T obj) {

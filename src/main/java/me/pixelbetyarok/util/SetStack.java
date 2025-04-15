@@ -1,11 +1,12 @@
 package me.pixelbetyarok.util;
 
+import java.io.Serializable;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.Set;
 import java.util.Stack;
 
-public class SetStack<T>{
+public class SetStack<T> implements Serializable {
     private LinkedList<T> front;
     private HashSet<T> back;
 

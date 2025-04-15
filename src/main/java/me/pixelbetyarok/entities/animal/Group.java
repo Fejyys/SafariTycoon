@@ -6,12 +6,13 @@ import me.pixelbetyarok.util.Decision;
 import me.pixelbetyarok.util.SetStack;
 import me.pixelbetyarok.world.Point;
 
+import java.io.Serializable;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Random;
 
-public class Group {
+public class Group implements Serializable {
     // region fields
     private Point center;
     private final ArrayList<Animal> animals;
@@ -109,7 +110,8 @@ public class Group {
                     boolean full = true;
                     for(Animal animal : animals)
                     {
-                        full = full && animal.eat(tpf);
+                        boolean result = animal.eat(tpf);
+                        full = full && result;
                     }
                     if(full)
                     {
@@ -121,7 +123,8 @@ public class Group {
                     full = true;
                     for(Animal animal : animals)
                     {
-                        full = full && animal.drink(tpf);
+                        boolean result = animal.drink(tpf);
+                        full = full && result;
                     }
                     if(full)
                     {
@@ -138,7 +141,8 @@ public class Group {
         boolean arrived = true;
         for(Animal animal : new ArrayList<>(animals))
         {
-            arrived = arrived && animal.onUpdate(tpf);
+            boolean result = animal.onUpdate(tpf);
+            arrived = arrived && result;
         }
         return arrived;
     }

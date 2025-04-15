@@ -1,7 +1,8 @@
 package me.pixelbetyarok.util;
 
-public enum Decision
-{
+import java.io.Serializable;
+
+public enum Decision implements Serializable {
     FLEE(1),
     HUNT(2),
     HUNGER(2),

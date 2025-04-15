@@ -1,22 +1,23 @@
 package me.pixelbetyarok.core;
 
-import me.pixelbetyarok.Pixelbetyarok;
 import me.pixelbetyarok.entities.*;
-import me.pixelbetyarok.entities.animal.Animal;
-import me.pixelbetyarok.entities.animal.Group;
+import me.pixelbetyarok.entities.animal.*;
 import me.pixelbetyarok.ui.CursorOption;
 import me.pixelbetyarok.ui.GameMenuController;
-import me.pixelbetyarok.entities.factory.GameEntityComponent;
 import me.pixelbetyarok.world.Map;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
-import com.almasb.fxgl.dsl.FXGL;
+
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.*;
 
-public class Engine {
+public class Engine implements Serializable {
 
     // region fields
+    @Serial
+    private static final long serialVersionUID = 1L;
     public static final int WIDTH = 1280;
     public static final int HEIGHT = 720;
     public static final int MAP_WIDTH = 32;
@@ -33,8 +34,8 @@ public class Engine {
     private ArrayList<Jeep> jeeps;
     private LinkedList<Tourist> tourists;
     private ArrayList<Group> groups;
-    private transient HashSet<Group> removedGroups;
-    private transient HashSet<Animal> removedAnimals;
+    private HashSet<Group> removedGroups;
+    private HashSet<Animal> removedAnimals;
     private Integer timeWin;
     private GameSpeed speed;
     private Map map;
@@ -84,17 +85,31 @@ public class Engine {
     }
     public static void setDeserializedInstance(Engine instance) {
         Engine.instance = instance;
-        for(Group group : instance.groups) {
-            for(Animal animal : group.getAnimals()) {
-                animal.setGroup(group);
-                animal.createView();
+    }
+
+    public void initViewAfterDeserialization() {
+        for(ArrayList<Tile> row : map.getTiles()) {
+            for(Tile tile : row) {
+                tile.updateView("");
             }
         }
-        for(Poacher poacher : instance.poachers) {
-            poacher.createView();
+        for(Group group : groups) {
+            for(Animal animal : group.getAnimals()) {
+                animal.createView();
+                GameMenuController.getInstance().getEntityPane().getChildren().add(animal.getView());
+            }
         }
-        for(Ranger ranger : instance.rangers) {
+        for(Poacher poacher : poachers) {
+            poacher.createView();
+            GameMenuController.getInstance().getEntityPane().getChildren().add(poacher.getView());
+        }
+        for(Ranger ranger : rangers) {
             ranger.createView();
+            GameMenuController.getInstance().getEntityPane().getChildren().add(ranger.getView());
+        }
+        for(Jeep jeep : jeeps) {
+            jeep.createView();
+            GameMenuController.getInstance().getEntityPane().getChildren().add(jeep.getView());
         }
     }
 
@@ -350,23 +365,52 @@ public class Engine {
     }
 
     public EntityLogic spawn(String entityName, int coordX, int coordY) {
-        EntityLogic spawnedEntity = FXGL.spawn(entityName, coordX, coordY).getComponent(GameEntityComponent.class).getLogic();
-        if(spawnedEntity instanceof Animal animal) {
-            Group group = new Group(animal);
-            groups.add(group);
+        Point spawnPosition = new Point(coordX, coordY);
+        EntityLogic spawnedEntity = null;
+        switch(entityName) {
+            case "elephant":
+                spawnedEntity = new Elephant(spawnPosition);
+                break;
+            case "lion":
+                spawnedEntity = new Lion(spawnPosition);
+                break;
+            case "gepard":
+                spawnedEntity = new Gepard(spawnPosition);
+                break;
+            case "zebra":
+                spawnedEntity = new Zebra(spawnPosition);
+                break;
+            case "giraffe":
+                spawnedEntity = new Giraffe(spawnPosition);
+                break;
+            case "hyena":
+                spawnedEntity = new Hyena(spawnPosition);
+                break;
+            case "jeep":
+                spawnedEntity = new Jeep(spawnPosition);
+                break;
+            case "ranger":
+                spawnedEntity = new Ranger(spawnPosition);
+                break;
+            case "poacher":
+                spawnedEntity = new Poacher(spawnPosition);
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown entity name: " + entityName);
         }
-        else if(spawnedEntity instanceof Ranger ranger)
-            rangers.add(ranger);
-        else if(spawnedEntity instanceof Poacher poacher)
-            poachers.add(poacher);
-        else if(spawnedEntity instanceof Jeep jeep)
-            jeeps.add(jeep);
-        Pixelbetyarok.getInstance().getEntityPane().getChildren().add(spawnedEntity.getView());
+        switch (spawnedEntity) {
+            case Animal animal -> groups.add(animal.getGroup());
+            case Ranger ranger -> rangers.add(ranger);
+            case Poacher poacher -> poachers.add(poacher);
+            case Jeep jeep -> jeeps.add(jeep);
+            default -> {}
+        }
+        GameMenuController.getInstance().getEntityPane().getChildren().add(spawnedEntity.getView());
         return spawnedEntity;
     }
 
     public void despawn(EntityLogic entity) {
-        Pixelbetyarok.getInstance().getEntityPane().getChildren().remove(entity.getView());
+        GameMenuController.getInstance().getEntityPane().getChildren().remove(entity.getView());
     }
 
     public void buyEntity(Tile tile, CursorOption cursorBehaviour)

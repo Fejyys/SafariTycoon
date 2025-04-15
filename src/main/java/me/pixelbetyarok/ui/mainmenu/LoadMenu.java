@@ -42,9 +42,13 @@ public class LoadMenu extends Pane {
         btnStart.setPrefSize(265,55);
         btnStart.setOnAction(e -> {
             if(selectedFile == null) return;
-            try(FileReader fileReader = new FileReader(selectedFile)) {
-                root.loadGame(Pixelbetyarok.getGsonInstance().fromJson(fileReader, Engine.class));
-            } catch (IOException ex) {
+            try(FileInputStream fileInputStream = new FileInputStream(selectedFile)) {
+                ObjectInputStream fileReader = new ObjectInputStream(fileInputStream);
+                Object deserializedObject = fileReader.readObject();
+                if(!(deserializedObject instanceof Engine deserializedEngine))
+                    throw new RuntimeException("Deserialized save file is not an instance of Engine!");
+                root.loadGame(deserializedEngine);
+            } catch (IOException | ClassNotFoundException ex) {
                 throw new RuntimeException(ex);
             }
         });
@@ -69,8 +73,8 @@ public class LoadMenu extends Pane {
         File savesDirectory = new File(System.getProperty("user.home") + "/.pixelbetyarok/saves/");
         if(!savesDirectory.mkdirs()) {
             for(File file : Objects.requireNonNull(savesDirectory.listFiles())) {
-                if(!file.isFile() || !file.getName().endsWith(".json")) continue;
-                String saveName = file.getName().substring(0, file.getName().length() - ".json".length()).split("_", 2)[1];
+                if(!file.isFile() || !file.getName().endsWith(".bin")) continue;
+                String saveName = file.getName().substring(0, file.getName().length() - ".bin".length()).split("_", 2)[1];
                 Button loadButton = new Button(saveName);
                 loadButton.setOnAction(event -> {
                     if(selectedLoadButton != null) {

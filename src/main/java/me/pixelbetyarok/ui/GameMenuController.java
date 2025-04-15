@@ -24,10 +24,10 @@ public class GameMenuController implements UIController
 {
     private static GameMenuController instance;
 
-    public Line bottomLine;
-    public Line topLine;
-    public Line leftLine;
-    public Line rightLine;
+    private Line bottomLine;
+    private Line topLine;
+    private Line leftLine;
+    private Line rightLine;
 
     @FXML
     private Label timeLabel;
@@ -39,15 +39,17 @@ public class GameMenuController implements UIController
     @FXML
     private GridPane mapGridPane;
     @FXML
+    private Pane entityPane;
+    @FXML
     private GridPane minimapGridPane;
     @FXML
-    public GridPane minimapViewLeft;
+    private GridPane minimapViewLeft;
     @FXML
-    public GridPane minimapViewRight;
+    private GridPane minimapViewRight;
     @FXML
-    public GridPane minimapViewTop;
+    private GridPane minimapViewTop;
     @FXML
-    public GridPane minimapViewBottom;
+    private GridPane minimapViewBottom;
     @FXML
     private Label moneyLabel;
 
@@ -86,17 +88,33 @@ public class GameMenuController implements UIController
     private Slider feeSlider;
     @FXML
     private Label feeLabel;
-    private Button  selectedButton;
+    private Button selectedButton;
     private CursorOption cursorBehaviour = CursorOption.NONE;
 
     public static GameMenuController getInstance() {
         return instance;
     }
 
+    public Line getBottomLine() {
+        return bottomLine;
+    }
+
+    public Line getTopLine() {
+        return topLine;
+    }
+
+    public Line getRightLine() {
+        return rightLine;
+    }
+
+    public Line getLeftLine() {
+        return leftLine;
+    }
 
     // TODO: Fill out FXML IDs, link buttons to their functions and create empty methods for their actions.
     public void initialize()
     {
+        Engine.getInstance().initViewAfterDeserialization();
 
         feeLabel.setText("Fee: 50$");
 
@@ -470,5 +488,9 @@ public class GameMenuController implements UIController
         }
         sb.append(".png");
         return sb.toString();
+    }
+
+    public Pane getEntityPane() {
+        return entityPane;
     }
 }

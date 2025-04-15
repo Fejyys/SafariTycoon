@@ -10,12 +10,13 @@ import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 
-public abstract class EntityLogic {
+public abstract class EntityLogic implements Serializable {
     // region fields
     protected Point position;
     protected ArrayList<Point> pathToTarget;

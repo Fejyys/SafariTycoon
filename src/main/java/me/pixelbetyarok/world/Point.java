@@ -2,10 +2,11 @@ package me.pixelbetyarok.world;
 
 import me.pixelbetyarok.core.Engine;
 
+import java.io.Serializable;
 import java.util.Objects;
 import java.util.Random;
 
-public class Point {
+public class Point implements Serializable {
     // region fields
     private int x;
     private int y;

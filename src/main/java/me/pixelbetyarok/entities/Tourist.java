@@ -7,13 +7,14 @@ import me.pixelbetyarok.entities.animal.Gepard;
 import me.pixelbetyarok.util.ClassSet;
 import me.pixelbetyarok.world.Point;
 
+import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Objects;
 
-public class Tourist {
+public class Tourist implements Serializable {
     // region fields
     private double satisfaction;
-    private transient Jeep jeep;
+    private Jeep jeep;
     private HashSet<EntityLogic> uniqueAnimals;
     private ClassSet<EntityLogic> animalTypes;
     // endregion
