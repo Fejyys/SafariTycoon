@@ -66,7 +66,7 @@ public class Engine implements Serializable {
         put("carnivores", 20);
         put("money", 50000);
     }};
-    private HashMap<Difficulty, Integer> difficultyWinTimes = new HashMap<>() {{
+    private static final HashMap<Difficulty, Integer> difficultyWinTimes = new HashMap<>() {{
         put(Difficulty.EASY, 3);
         put(Difficulty.MEDIUM, 6);
         put(Difficulty.HARD, 12);
