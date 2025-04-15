@@ -142,6 +142,7 @@ public abstract class Animal extends EntityLogic implements Purchasable {
 
     public void die()
     {
+        super.die();
         Engine.getInstance().getMap().getTile(getTilePosition()).removeEntity(this);
         Engine.getInstance().addToRemovedAnimals(this);
         Engine.getInstance().despawn(this);

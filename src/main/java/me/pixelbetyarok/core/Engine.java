@@ -114,7 +114,7 @@ public class Engine implements Serializable {
     }
 
     public void buyLand(Tile tile, Nature nature) {
-        if(tile.getNature() != nature && tile != map.getEntrance() && tile != map.getExit()) {
+        if(tile.getNature() != nature && tile != entrance && tile != exit) {
             switch (nature) {
                 case Nature.GRASS -> {
                     if (money.moreThanOrEqual(300)) {
@@ -150,7 +150,7 @@ public class Engine implements Serializable {
             }
 
         }
-        validPaths = checkForValidPaths(getMap().getEntrance());
+        validPaths = checkForValidPaths(entrance);
         getInstance().hasValidPaths = !getInstance().getValidPaths().isEmpty();
         if(!hasValidPaths)
         {
@@ -277,7 +277,7 @@ public class Engine implements Serializable {
     public void onUpdate(double tpf)
     {
         if(speed == GameSpeed.PAUSE) return;
-        double newTime = time + tpf * speed.getTimeModifier();
+        double newTime = time + tpf * speed.getModifier();
         Date oldDate = new Date((long) (time * 24 * 60 * 60 * 1000));
         Date newDate = new Date((long) (newTime * 24 * 60 * 60 * 1000));
         GregorianCalendar oldCalendar = new GregorianCalendar();

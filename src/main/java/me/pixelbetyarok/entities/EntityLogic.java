@@ -27,6 +27,7 @@ public abstract class EntityLogic implements Serializable {
     protected double baseSpeed;
     protected double rotation = Math.random();
     protected transient Pane view;
+    protected boolean isAlive;
     protected Point lastTile;
     protected HashSet<EntityLogic> inSight;
     // endregion
@@ -42,6 +43,7 @@ public abstract class EntityLogic implements Serializable {
         this.pathToTarget = new ArrayList<>();
         this.baseSpeed = 1;
         this.sightRange = 2;
+        this.isAlive = true;
         this.target = null;
         Random rand = new Random();
         setTarget(new Point(rand.nextInt(Engine.MAP_WIDTH), rand.nextInt(Engine.MAP_HEIGHT)));
@@ -161,6 +163,9 @@ public abstract class EntityLogic implements Serializable {
                     currentTile.getMovementSpeed() *
                     Engine.getInstance().getGameSpeed().getModifier();
 
+
+            moveX = Math.signum(dx) * Math.min(Math.abs(moveX), Math.abs(dx));
+            moveY = Math.signum(dy) * Math.min(Math.abs(moveY), Math.abs(dy));
             posX += moveX;
             posY += moveY;
 
@@ -183,10 +188,15 @@ public abstract class EntityLogic implements Serializable {
     // endregion
     public Group getGroup() {throw new UnsupportedOperationException("Not implemented");}
 
-    public void die() {throw new UnsupportedOperationException("Not implemented");}
+    public void die() {this.isAlive = false;}
     public boolean handleNeeds() { throw new UnsupportedOperationException("Not implemented"); }
     public boolean increaseAge() { throw new UnsupportedOperationException("Not implemented"); }
 
+
+    public boolean isAlive()
+    {
+        return isAlive;
+    }
     //getters and setters
 
     public Point getPosition() { return position; }
