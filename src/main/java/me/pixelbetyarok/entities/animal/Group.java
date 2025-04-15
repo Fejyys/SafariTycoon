@@ -168,6 +168,8 @@ public class Group implements Serializable {
     public void rememberFood(Point tile) {
         foodMemory.push(tile);
     }
+
+    public Class<? extends Animal> getAnimalType() {return animalType;}
     // endregion
 
     public void addDecision(Decision decision)
