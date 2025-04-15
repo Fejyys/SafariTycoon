@@ -110,7 +110,8 @@ public class Group implements Serializable {
                     boolean full = true;
                     for(Animal animal : animals)
                     {
-                        full = full && animal.eat(tpf);
+                        boolean result = animal.eat(tpf);
+                        full = full && result;
                     }
                     if(full)
                     {
@@ -122,7 +123,8 @@ public class Group implements Serializable {
                     full = true;
                     for(Animal animal : animals)
                     {
-                        full = full && animal.drink(tpf);
+                        boolean result = animal.drink(tpf);
+                        full = full && result;
                     }
                     if(full)
                     {
@@ -139,7 +141,8 @@ public class Group implements Serializable {
         boolean arrived = true;
         for(Animal animal : new ArrayList<>(animals))
         {
-            arrived = arrived && animal.onUpdate(tpf);
+            boolean result = animal.onUpdate(tpf);
+            arrived = arrived && result;
         }
         return arrived;
     }
