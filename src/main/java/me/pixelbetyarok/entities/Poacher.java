@@ -32,6 +32,7 @@ public class Poacher extends EntityLogic {
 
     public void die()
     {
+        super.die();
         Engine.getInstance().removePoacher(this);
         Engine.getInstance().despawn(this);
     }

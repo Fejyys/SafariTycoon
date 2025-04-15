@@ -102,11 +102,11 @@ public class Ranger extends EntityLogic implements Purchasable {
     @Override
     public void handleSeenEntities(HashSet<EntityLogic> seenEntities) {
         super.handleSeenEntities(seenEntities);
-        if(this.target != null && seenEntities.contains(target) && aimTime < 0)
+        if(target != null && seenEntities.contains(target) && aimTime < 0 && target.isAlive())
         {
             target.die();
             Engine.getInstance().getMoney().changeMoney(100);
-            this.target = null;
+            target = null;
         }
         else if(!seenEntities.contains(target))
         {
@@ -120,13 +120,13 @@ public class Ranger extends EntityLogic implements Purchasable {
                 if(target == null)
                 {
                     this.target = entity;
-                    aimTime = 3;
+                    aimTime = 1.5;
                 }
             }
             if(targetType != null && entity.getClass() == targetType && this.target == null)
             {
                 this.target = entity;
-                aimTime = 3;
+                aimTime = 1.5;
             }
         }
     }
