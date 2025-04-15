@@ -60,7 +60,7 @@ public class Engine implements Serializable {
     private boolean gameWon = false;
     private boolean gameLost = false;
 
-    private HashMap<String, Integer> winConditions = new HashMap<>() {{
+    private static final HashMap<String, Integer> winConditions = new HashMap<>() {{
         put("visitors", 80);
         put("herbivores", 20);
         put("carnivores", 20);
