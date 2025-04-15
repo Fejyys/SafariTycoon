@@ -1,6 +1,8 @@
 package me.pixelbetyarok.core;
 
-public enum Difficulty {
+import java.io.Serializable;
+
+public enum Difficulty implements Serializable {
     EASY(1.0),
     MEDIUM(1.5),
     HARD(2.0);

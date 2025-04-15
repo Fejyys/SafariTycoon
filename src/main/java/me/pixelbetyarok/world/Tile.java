@@ -5,9 +5,10 @@ import javafx.scene.layout.StackPane;
 import me.pixelbetyarok.entities.EntityLogic;
 import me.pixelbetyarok.interfaces.Purchasable;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class Tile {
+public class Tile implements Serializable {
     // region fields
     public static final int SIZE = 64;
     private double resource;
@@ -18,7 +19,6 @@ public class Tile {
     private final int viewRange;
     private Nature nature;
     private final Terrain terrain;
-    private boolean modifiable = true;
     private ArrayList<EntityLogic> entities;
     // endregion
     private transient StackPane view = new StackPane();
@@ -139,8 +139,6 @@ public class Tile {
 
     }
     public double getHeight() { return height; }
-
-    public void setUnmodifiable() { this.modifiable = false; }
 
     public int getPosX() {
         return posX;

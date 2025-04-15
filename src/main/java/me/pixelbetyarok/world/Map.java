@@ -1,8 +1,9 @@
 package me.pixelbetyarok.world;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class Map {
+public class Map implements Serializable {
 
     // region fields
     private ArrayList<ArrayList<Tile>> tiles;

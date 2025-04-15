@@ -11,12 +11,16 @@ import me.pixelbetyarok.world.Map;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
-import com.almasb.fxgl.dsl.FXGL;
+
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.*;
 
-public class Engine {
+public class Engine implements Serializable {
 
     // region fields
+    @Serial
+    private static final long serialVersionUID = 1L;
     public static final int WIDTH = 1280;
     public static final int HEIGHT = 720;
     public static final int MAP_WIDTH = 32;

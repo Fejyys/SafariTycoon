@@ -1,6 +1,8 @@
 package me.pixelbetyarok.core;
 
-public enum GameSpeed {
+import java.io.Serializable;
+
+public enum GameSpeed implements Serializable {
     PAUSE(0.0, 0.0),
     HOUR(0.5, 0.25),
     DAY(1.0, 6.0),

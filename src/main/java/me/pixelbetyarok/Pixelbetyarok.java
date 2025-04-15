@@ -5,8 +5,6 @@ import com.almasb.fxgl.app.GameSettings;
 import com.almasb.fxgl.dsl.FXGL;
 import com.almasb.fxgl.input.Input;
 import com.almasb.fxgl.input.UserAction;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.input.KeyCode;
@@ -62,21 +60,15 @@ public class Pixelbetyarok extends GameApplication {
     private GridPane minimapViewBottom;
     private Pane entityPane;
 
+    private Node previousGameUI = null;
+
 
     public static Pixelbetyarok getInstance() {
         return instance;
     }
 
-    public static Gson getGsonInstance() {
-        return gsonInstance;
-    }
-
     public Point getMapViewportOffset() {
         return mapViewportOffset;
-    }
-
-    public Pane getEntityPane() {
-        return entityPane;
     }
 
     @Override
@@ -104,8 +96,13 @@ public class Pixelbetyarok extends GameApplication {
         super.initUI();
         try
         {
+            if(previousGameUI != null) {
+                FXGL.getGameScene().getContentRoot().getChildren().remove(previousGameUI);
+            }
+            previousGameUI = null;
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/assets/game-ui.fxml"));
-            Node gameUI = loader.load();
+            Node gameUI = previousGameUI != null ? previousGameUI : loader.load();
+
             mapGridPane = (GridPane) gameUI.lookup("#mapGridPane");
             minimapGridPane = (GridPane) gameUI.lookup("#minimapGridPane");
             minimapViewLeft = (GridPane) gameUI.lookup("#minimapViewLeft");
@@ -113,6 +110,8 @@ public class Pixelbetyarok extends GameApplication {
             minimapViewTop = (GridPane) gameUI.lookup("#minimapViewTop");
             minimapViewBottom = (GridPane) gameUI.lookup("#minimapViewBottom");
             entityPane = (Pane) gameUI.lookup("#entityPane");
+
+            previousGameUI = gameUI;
             FXGL.getGameScene().getContentRoot().getChildren().add(gameUI);
 
             GameMenuController.getInstance().updateMoneyDisplay();

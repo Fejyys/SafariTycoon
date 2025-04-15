@@ -1,6 +1,8 @@
 package me.pixelbetyarok.ui;
 
-public enum CursorOption
+import java.io.Serializable;
+
+public enum CursorOption implements Serializable
 {
     ROAD,
     GRASS,

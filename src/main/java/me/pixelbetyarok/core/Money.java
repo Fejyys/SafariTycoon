@@ -2,7 +2,9 @@ package me.pixelbetyarok.core;
 
 import me.pixelbetyarok.ui.GameMenuController;
 
-public class Money {
+import java.io.Serializable;
+
+public class Money implements Serializable {
 
     private int money;
 

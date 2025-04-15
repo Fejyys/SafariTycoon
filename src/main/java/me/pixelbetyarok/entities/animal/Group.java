@@ -6,12 +6,13 @@ import me.pixelbetyarok.util.Decision;
 import me.pixelbetyarok.util.SetStack;
 import me.pixelbetyarok.world.Point;
 
+import java.io.Serializable;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Random;
 
-public class Group {
+public class Group implements Serializable {
     // region fields
     private Point center;
     private final ArrayList<Animal> animals;
