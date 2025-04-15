@@ -35,17 +35,6 @@ import static com.almasb.fxgl.dsl.FXGLForKtKt.*;
 public class Pixelbetyarok extends GameApplication {
 
     private static Pixelbetyarok instance;
-    private static final Gson gsonInstance = new GsonBuilder()
-            .registerTypeAdapterFactory(new RuntimeTypeAdapterFactory<>(Engine.class, "@type"))
-            .registerTypeAdapterFactory(new PolymorphicListTypeAdapterFactory<>(Engine.class, "@type"))
-            .registerTypeAdapter(Difficulty.class, new EnumTypeAdapter<>(Difficulty.class))
-            .registerTypeAdapter(GameSpeed.class, new EnumTypeAdapter<>(GameSpeed.class))
-            .registerTypeAdapter(EntityType.class, new EnumTypeAdapter<>(EntityType.class))
-            .registerTypeAdapter(CursorOption.class, new EnumTypeAdapter<>(CursorOption.class))
-            .registerTypeAdapter(Decision.class, new EnumTypeAdapter<>(Decision.class))
-            .registerTypeAdapter(Nature.class, new EnumTypeAdapter<>(Nature.class))
-            .registerTypeAdapter(Terrain.class, new EnumTypeAdapter<>(Terrain.class))
-            .create();
 
     private static final int MAP_PADDING = 200;
     private static final int MAP_MOVEMENT_SPEED = 20;

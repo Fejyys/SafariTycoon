@@ -97,6 +97,7 @@ public class GameMenuController implements UIController
     // TODO: Fill out FXML IDs, link buttons to their functions and create empty methods for their actions.
     public void initialize()
     {
+        Engine.getInstance().initViewAfterDeserialization();
 
         feeLabel.setText("Fee: 50$");
 
@@ -458,5 +459,9 @@ public class GameMenuController implements UIController
         }
         sb.append(".png");
         return sb.toString();
+    }
+
+    public Pane getEntityPane() {
+        return entityPane;
     }
 }

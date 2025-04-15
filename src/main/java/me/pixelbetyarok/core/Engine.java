@@ -88,17 +88,27 @@ public class Engine implements Serializable {
     }
     public static void setDeserializedInstance(Engine instance) {
         Engine.instance = instance;
-        for(Group group : instance.groups) {
-            for(Animal animal : group.getAnimals()) {
-                animal.setGroup(group);
-                animal.createView();
+    }
+
+    public void initViewAfterDeserialization() {
+        for(ArrayList<Tile> row : map.getTiles()) {
+            for(Tile tile : row) {
+                tile.updateView("");
             }
         }
-        for(Poacher poacher : instance.poachers) {
-            poacher.createView();
+        for(Group group : groups) {
+            for(Animal animal : group.getAnimals()) {
+                animal.createView();
+                GameMenuController.getInstance().getEntityPane().getChildren().add(animal.getView());
+            }
         }
-        for(Ranger ranger : instance.rangers) {
+        for(Poacher poacher : poachers) {
+            poacher.createView();
+            GameMenuController.getInstance().getEntityPane().getChildren().add(poacher.getView());
+        }
+        for(Ranger ranger : rangers) {
             ranger.createView();
+            GameMenuController.getInstance().getEntityPane().getChildren().add(ranger.getView());
         }
     }
 
