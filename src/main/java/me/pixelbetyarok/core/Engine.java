@@ -37,8 +37,8 @@ public class Engine implements Serializable {
     private ArrayList<Jeep> jeeps;
     private LinkedList<Tourist> tourists;
     private ArrayList<Group> groups;
-    private transient HashSet<Group> removedGroups;
-    private transient HashSet<Animal> removedAnimals;
+    private HashSet<Group> removedGroups;
+    private HashSet<Animal> removedAnimals;
     private Integer timeWin;
     private GameSpeed speed;
     private Map map;
