@@ -107,6 +107,10 @@ public class Engine implements Serializable {
             ranger.createView();
             GameMenuController.getInstance().getEntityPane().getChildren().add(ranger.getView());
         }
+        for(Jeep jeep : jeeps) {
+            jeep.createView();
+            GameMenuController.getInstance().getEntityPane().getChildren().add(jeep.getView());
+        }
     }
 
     public void buyLand(Tile tile, Nature nature) {
