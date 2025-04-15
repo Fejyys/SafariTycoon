@@ -131,10 +131,6 @@ public abstract class Animal extends EntityLogic implements Purchasable {
         return age;
     }
 
-    public Point getPosition() {
-        return position;
-    }
-
     public void setGroup(Group group) {
         this.group = group;
     }
@@ -154,6 +150,10 @@ public abstract class Animal extends EntityLogic implements Purchasable {
     public void removeGroup() {
         this.group = new Group(this);
     }
+
+    public double getHunger() {return hunger;}
+
+    public double getThirst() {return thirst;}
 
     // TODO: Add getters and setters
     // endregion

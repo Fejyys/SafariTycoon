@@ -107,5 +107,8 @@ public class Jeep extends EntityLogic implements Purchasable {
     protected int getSize() {
         return 56;
     }
+    public ArrayList<Tourist> getPassengers() {
+        return passengers;
+    }
     // endregion    
 }

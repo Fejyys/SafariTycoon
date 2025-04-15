@@ -33,6 +33,7 @@ public enum CursorOption
             case "Hyena" -> HYENA;
             case "Lion" -> LION;
             case "Ranger" -> RANGER;
+            case null -> NONE;
             default -> NONE;
         };
     }
