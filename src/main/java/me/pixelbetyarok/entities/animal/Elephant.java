@@ -21,18 +21,6 @@ public class Elephant extends Herbivore {
     // region functions
     // endregion
 
-    // region Purchasable
-    @Override
-    public void buy() {
-        // TODO: implement buy
-    }
-
-    @Override
-    public void sell() {
-        // TODO: implement sell
-    }
-    // endregion
-
     // region Getters and Setters
     private static final Image IMAGE = new Image(Objects.requireNonNull(Elephant.class.getResource("/assets/graphics/animal/herbivore/Elephant.png")).toString());
     @Override

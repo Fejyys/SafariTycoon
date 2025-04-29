@@ -19,17 +19,6 @@ public class Hyena extends Carnivore {
     // region functions
     // TODO: Add functions
     // endregion
-    
-    // region Purchasable
-    @Override
-    public void buy() {
-        // TODO: implement buy
-    }
-
-    @Override
-    public void sell() {
-        // TODO: implement sell
-    }
 
     // endregion
     public static Class<? extends Carnivore> fromString(String string)
