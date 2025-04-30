@@ -1,25 +1,13 @@
 package me.pixelbetyarok.entities;
 
-import com.almasb.fxgl.core.collection.grid.NeighborDirection;
-import com.almasb.fxgl.dsl.FXGL;
-import com.almasb.fxgl.entity.Entity;
-import com.almasb.fxgl.pathfinding.CellState;
-import com.almasb.fxgl.pathfinding.astar.AStarCell;
-import com.almasb.fxgl.pathfinding.astar.AStarGrid;
-import com.almasb.fxgl.pathfinding.astar.AStarPathfinder;
 import javafx.scene.image.Image;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.entities.animal.Gepard;
-import me.pixelbetyarok.interfaces.Purchasable;
-import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
-import me.pixelbetyarok.world.Tile;
 
 import java.util.*;
 
-public class Jeep extends EntityLogic implements Purchasable {
+public class Jeep extends EntityLogic {
     // region fields
     private ArrayList<Tourist> passengers;
     private ArrayList<Point> route;
@@ -85,18 +73,6 @@ public class Jeep extends EntityLogic implements Purchasable {
     }
     // endregion
     
-    // region Purchasable
-    @Override
-    public void buy() {
-        // TODO: implement buy
-    }
-
-    @Override
-    public void sell() {
-        // TODO: implement sell
-    }
-    // endregion
-
     // region Getters and Setters
     private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/jeep/Jeep_f_0_m_0.png")).toString());
     @Override

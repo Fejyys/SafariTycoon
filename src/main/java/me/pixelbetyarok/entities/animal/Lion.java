@@ -20,17 +20,6 @@ public class Lion extends Carnivore {
     // region functions
     // endregion
     
-    // region Purchasable
-    @Override
-    public void buy() {
-        // TODO: implement buy
-    }
-
-    @Override
-    public void sell() {
-        // TODO: implement sell
-    }
-
     public static Class<? extends Carnivore> fromString(String string)
     {
         if(string.equals("lion"))
