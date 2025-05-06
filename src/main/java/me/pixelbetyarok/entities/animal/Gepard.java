@@ -57,6 +57,11 @@ public class Gepard extends Carnivore {
     protected int getSize() {
         return 44;
     }
+    @Override
+    protected int getSellPrice()
+    {
+        return 50;
+    }
     // endregion
     
 }

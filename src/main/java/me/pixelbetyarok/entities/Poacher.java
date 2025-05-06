@@ -41,7 +41,7 @@ public class Poacher extends EntityLogic {
         super.handleSeenEntities(seenEntities);
         if(this.target != null && aimTime < 0 && seenEntities.contains(this.target))
         {
-            Engine.getInstance().addToRemovedAnimals(this.target);
+            this.target.die();
             this.target = null;
         }
         else if(!seenEntities.contains(this.target))

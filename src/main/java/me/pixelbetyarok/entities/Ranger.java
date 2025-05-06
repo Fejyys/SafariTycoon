@@ -17,7 +17,8 @@ import java.util.Objects;
 
 public class Ranger extends EntityLogic implements Purchasable {
     // region fields
-    private int salary;
+    private static final int salary = 150;
+    private static int salaryWithDifficulty = 0;
     private Class<? extends EntityLogic> targetType;
     private EntityLogic target;
     private double aimTime;
@@ -26,7 +27,6 @@ public class Ranger extends EntityLogic implements Purchasable {
     // region Constructor
     public Ranger(Point position) {
         super(position);
-        salary = 150;
         baseSpeed = 1.0;
     }
     // endregion

@@ -49,6 +49,12 @@ public class Giraffe extends Herbivore {
     protected int getSize() {
         return 52;
     }
+
+    @Override
+    protected int getSellPrice()
+    {
+        return 60;
+    }
     // endregion
     
 }

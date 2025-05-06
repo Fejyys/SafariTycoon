@@ -47,6 +47,12 @@ public class Zebra extends Herbivore {
     protected int getSize() {
         return 52;
     }
+
+    @Override
+    protected int getSellPrice()
+    {
+        return 50;
+    }
     // endregion
     
 }

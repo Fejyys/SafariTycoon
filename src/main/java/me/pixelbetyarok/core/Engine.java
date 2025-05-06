@@ -80,7 +80,6 @@ public class Engine implements Serializable {
         this.seed = seed;
         map = MapGenerator.generateMap(seed, MAP_WIDTH, MAP_HEIGHT);
         this.DIFFICULTY = null;
-        money = new Money(9876);
         rangers = new ArrayList<>();
         poachers = new ArrayList<>();
         groups = new ArrayList<>();
@@ -101,6 +100,7 @@ public class Engine implements Serializable {
         instance = new Engine(seed);
         instance.DIFFICULTY = difficulty;
         instance.gameName = gameName;
+        instance.money = new Money(12500-1250*difficulty.getModifier());
     }
     public static Engine getInstance() {
         if(instance == null)
@@ -373,7 +373,11 @@ public class Engine implements Serializable {
             }
         }
         if(oldCalendar.get(Calendar.MONTH) != newCalendar.get(Calendar.MONTH)) {
-            if(Math.random() > 0.9) spawn("poacher",0,0); // 10% chance for Poacher spawning.
+            for (Ranger ranger : rangers)
+            {
+                //TODO: Ranger salary
+            }
+            if(Math.random() > 0.95) spawn("poacher",0,0); // 5% chance for Poacher spawning each month.
         }
         if(oldCalendar.get(Calendar.YEAR) != newCalendar.get(Calendar.YEAR)) {
             for(Group group : groups) {
@@ -512,6 +516,10 @@ public class Engine implements Serializable {
         }
     }
 
+    public void sellEntity(CursorOption cursorBehaviour)
+    {
+
+    }
     public ArrayList<ArrayList<Point>> getValidPaths() {
         return validPaths;
     }

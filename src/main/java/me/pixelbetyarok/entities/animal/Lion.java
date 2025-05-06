@@ -57,6 +57,12 @@ public class Lion extends Carnivore {
     protected int getSize() {
         return 48;
     }
+
+    @Override
+    protected int getSellPrice()
+    {
+        return 75;
+    }
     // endregion
     
 }
