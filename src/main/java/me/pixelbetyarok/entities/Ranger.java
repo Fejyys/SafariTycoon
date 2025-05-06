@@ -17,8 +17,7 @@ import java.util.Objects;
 
 public class Ranger extends EntityLogic implements Purchasable {
     // region fields
-    private static final int salary = 150;
-    private static int salaryWithDifficulty = 0;
+    private static final int salary = 50;
     private Class<? extends EntityLogic> targetType;
     private EntityLogic target;
     private double aimTime;
@@ -134,6 +133,10 @@ public class Ranger extends EntityLogic implements Purchasable {
     // endregion
 
     // region Getters and Setters
+    public static int getSalary()
+    {
+        return salary*Engine.getInstance().getDifficulty().getModifier();
+    }
     private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/humans/Ranger.png")).toString());
     @Override
     protected Image getImage() {

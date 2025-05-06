@@ -37,6 +37,7 @@ public class Engine implements Serializable {
     private ArrayList<Group> groups;
     private HashSet<Group> removedGroups;
     private HashSet<Animal> removedAnimals;
+    private HashSet<Ranger> removedRangers;
     private Integer timeWin;
     private GameSpeed speed;
     private Map map;
@@ -87,6 +88,7 @@ public class Engine implements Serializable {
         validPaths = new ArrayList<>();
         tourists = new LinkedList<>();
         removedAnimals = new HashSet<>();
+        removedRangers = new HashSet<>();
         removedGroups = new HashSet<>();
         speed = GameSpeed.HOUR;
         entrance = map.getEntrance();
@@ -373,9 +375,17 @@ public class Engine implements Serializable {
             }
         }
         if(oldCalendar.get(Calendar.MONTH) != newCalendar.get(Calendar.MONTH)) {
-            for (Ranger ranger : rangers)
+            int salary = Ranger.getSalary();
+            for(Ranger ranger : rangers)
             {
-                //TODO: Ranger salary
+                if(!getMoney().moreThanOrEqual(salary))
+                {
+                 removedRangers.add(ranger);
+                }
+                else
+                {
+                    getMoney().changeMoney(-salary);
+                }
             }
             if(Math.random() > 0.95) spawn("poacher",0,0); // 5% chance for Poacher spawning each month.
         }
@@ -410,8 +420,14 @@ public class Engine implements Serializable {
             animal.getGroup().removeAnimal(animal);
             despawn(animal);
         }
+        for(Ranger ranger : removedRangers)
+        {
+            rangers.remove(ranger);
+            despawn(ranger);
+        }
         groups.removeAll(removedGroups);
         removedAnimals.clear();
+        removedRangers.clear();
         removedGroups.clear();
         time = newTime;
         GameMenuController.getInstance().updateTime(newCalendar);
