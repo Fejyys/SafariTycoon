@@ -555,7 +555,6 @@ public class Engine implements Serializable {
     public void removeJeep(Jeep jeep)
     {
         jeeps.remove(jeep);
-        // TODO: Handle passenger satisfaction before removing.
         despawn(jeep);
     }
     public void addToRemovedGroups(Group group)
