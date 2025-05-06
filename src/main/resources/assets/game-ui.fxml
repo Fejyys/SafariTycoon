@@ -249,7 +249,7 @@
          </left>
          <right>
             <HBox alignment="CENTER_LEFT" spacing="15.0" BorderPane.alignment="CENTER">
-               <Label alignment="CENTER" style="&#10;" text="XX%" textAlignment="CENTER" textFill="#9f9f9f">
+               <Label fx:id="satisfactionLevel" alignment="CENTER" style="&#10;" text="50%" textAlignment="CENTER" textFill="#9f9f9f">
                   <font>
                      <Font size="18.0" />
                   </font>

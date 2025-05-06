@@ -27,7 +27,7 @@ public class Engine implements Serializable {
     public static final int MINIMAP_HEIGHT = 202;
     // region fields
     private String gameName;
-    private int entranceFee; // TODO: implement entrance fee
+    private int entranceFee;
     private double time;
     private int visitors;
     private ArrayList<Ranger> rangers;
@@ -48,6 +48,7 @@ public class Engine implements Serializable {
     private Tile exit;
     private boolean hasValidPaths;
     private double satisfaction;
+    private LinkedList<Integer> lastFifty;
     private ArrayList<ArrayList<Point>> validPaths;
     private int jeepAmount;
 
@@ -91,6 +92,13 @@ public class Engine implements Serializable {
         removedRangers = new HashSet<>();
         removedGroups = new HashSet<>();
         speed = GameSpeed.HOUR;
+        satisfaction = 0.5;
+        lastFifty = new LinkedList<>();
+        for (int i = 0; i < 50; i++)
+        {
+         lastFifty.add(50);
+        }
+        entranceFee = 50;
         entrance = map.getEntrance();
         exit = map.getExit();
         jeepAmount = 0;
@@ -370,8 +378,8 @@ public class Engine implements Serializable {
         }
         if(oldCalendar.get(Calendar.WEEK_OF_YEAR) != newCalendar.get(Calendar.WEEK_OF_YEAR))
         {
-            if(jeepAmount > 0) {
-                tourists.add(new Tourist());
+            if(jeepAmount > 0 && Math.random() > (1-satisfaction)*entranceFee/100.) {
+                tourists.add(new Tourist(entranceFee));
             }
         }
         if(oldCalendar.get(Calendar.MONTH) != newCalendar.get(Calendar.MONTH)) {
@@ -553,6 +561,14 @@ public class Engine implements Serializable {
     public void addToRemovedGroups(Group group)
     {
         removedGroups.add(group);
+    }
+    public void addToSatisfaction(int sat)
+    {
+    lastFifty.poll();
+    lastFifty.push(sat);
+    satisfaction = lastFifty.stream().mapToDouble(n -> n / 100.).sum();
+    satisfaction /= 50.;
+    GameMenuController.getInstance().updateSatisfaction(satisfaction);
     }
 
 }
