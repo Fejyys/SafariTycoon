@@ -1,5 +1,7 @@
 package me.pixelbetyarok.entities.animal;
 
+import me.pixelbetyarok.entities.EntityLogic;
+import me.pixelbetyarok.util.Decision;
 import me.pixelbetyarok.world.Point;
 
 public abstract class Carnivore extends Animal {
@@ -10,14 +12,29 @@ public abstract class Carnivore extends Animal {
         super(position);
     }
 
+
     // region functions
     private void hunt(Herbivore herbivore) {
         // TODO: implement hunt
+    }
+
+    @Override
+    protected void handleOpposing(EntityLogic entity) {
+        if(entity instanceof Herbivore && hunger < 300)
+        {
+         // group.designateTarget(entity);
+        }
     }
 
     public static Class<? extends Carnivore> fromString(String string)
     {
         return null;
     };
+
+    @Override
+    public Decision getFoodDecision()
+    {
+        return Decision.HUNT;
+    }
     // endregion
 }
