@@ -4,7 +4,6 @@ package me.pixelbetyarok.entities.animal;
 import javafx.scene.input.MouseEvent;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.entities.EntityLogic;
-import me.pixelbetyarok.interfaces.Purchasable;
 import me.pixelbetyarok.ui.CursorOption;
 import me.pixelbetyarok.ui.GameMenuController;
 import me.pixelbetyarok.util.Decision;
