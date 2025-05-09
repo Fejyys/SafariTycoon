@@ -12,13 +12,10 @@ import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
 
-import javax.swing.text.html.parser.Entity;
-import java.util.ArrayList;
-
 import java.util.HashSet;
 import java.util.Random;
 
-public abstract class Animal extends EntityLogic implements Purchasable {
+public abstract class Animal extends EntityLogic {
     // region fields
     protected int age;
     protected double hunger;

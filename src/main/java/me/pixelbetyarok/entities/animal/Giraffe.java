@@ -20,19 +20,7 @@ public class Giraffe extends Herbivore {
     // region functions
     // TODO: Add functions
     // endregion
-    
-    // region Purchasable
-    @Override
-    public void buy() {
-        // TODO: implement buy
-    }
 
-    @Override
-    public void sell() {
-        // TODO: implement sell
-    }
-
-    // endregion
 
     // region Getters and Setters
     public int getMaxAge()

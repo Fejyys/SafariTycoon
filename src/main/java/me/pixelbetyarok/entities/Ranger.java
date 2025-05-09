@@ -6,7 +6,6 @@ import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.entities.animal.Hyena;
 import me.pixelbetyarok.entities.animal.Gepard;
 import me.pixelbetyarok.entities.animal.Lion;
-import me.pixelbetyarok.interfaces.Purchasable;
 import me.pixelbetyarok.ui.CursorOption;
 import me.pixelbetyarok.ui.GameMenuController;
 import me.pixelbetyarok.world.Point;
@@ -15,7 +14,7 @@ import java.util.HashSet;
 import java.util.Objects;
 
 
-public class Ranger extends EntityLogic implements Purchasable {
+public class Ranger extends EntityLogic {
     // region fields
     private static final int salary = 50;
     private Class<? extends EntityLogic> targetType;
@@ -40,17 +39,6 @@ public class Ranger extends EntityLogic implements Purchasable {
     }
     // endregion
     
-    // region Purchasable
-    @Override
-    public void buy() {
-        // TODO: implement buy
-    }
-
-    @Override
-    public void sell() {
-        // TODO: implement sell
-    }
-
     public void createView()
     {
         super.createView();

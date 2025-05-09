@@ -20,12 +20,6 @@ public class Gepard extends Carnivore {
     // TODO: Add functions
     // endregion
     
-    // region Purchasable
-    @Override
-    public void buy() {
-        // TODO: implement buy
-    }
-
     public static Class<? extends Carnivore> fromString(String string)
     {
         if(string.equals("gepard"))
@@ -34,13 +28,6 @@ public class Gepard extends Carnivore {
         }
         return null;
     }
-    @Override
-    public void sell() {
-        // TODO: implement sell
-    }
-
-
-    // endregion
 
     // region Getters and Setters
     public int getMaxAge()
