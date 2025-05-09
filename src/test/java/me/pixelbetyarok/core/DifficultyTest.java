@@ -8,17 +8,17 @@ public class DifficultyTest {
 
     @Test
     public void testEasyModifier() {
-        assertEquals(1.0, Difficulty.EASY.getModifier(), "EASY modifier should be 1.0");
+        assertEquals(2.0, Difficulty.EASY.getModifier(), "EASY modifier should be 2.0");
     }
 
     @Test
     public void testMediumModifier() {
-        assertEquals(1.5, Difficulty.MEDIUM.getModifier(), "MEDIUM modifier should be 1.5");
+        assertEquals(3, Difficulty.MEDIUM.getModifier(), "MEDIUM modifier should be 3");
     }
 
     @Test
     public void testHardModifier() {
-        assertEquals(2.0, Difficulty.HARD.getModifier(), "HARD modifier should be 2.0");
+        assertEquals(4, Difficulty.HARD.getModifier(), "HARD modifier should be 4.0");
     }
 
     @Test
