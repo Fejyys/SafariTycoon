@@ -2,10 +2,12 @@ package me.pixelbetyarok.util;
 
 import java.io.Serializable;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class ClassSet<T> implements Serializable {
     private final Map<Class<? extends T>, T> map = new HashMap<>();
 
+    @SuppressWarnings("unchecked")
     public boolean add(T obj) {
         return map.putIfAbsent((Class<? extends T>) obj.getClass(), obj) == null;
     }
@@ -28,6 +30,6 @@ public class ClassSet<T> implements Serializable {
 
     @Override
     public String toString() {
-        return map.values().toString();
+        return "ClassSet{" + map.values().stream().map(Object::toString).collect(Collectors.joining(",")) + "}";
     }
 }
