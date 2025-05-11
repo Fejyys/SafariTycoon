@@ -27,7 +27,7 @@ public class Engine implements Serializable {
     public static final int MINIMAP_HEIGHT = 202;
     // region fields
     private String gameName;
-    private int entranceFee; // TODO: implement entrance fee
+    private int entranceFee;
     private double time;
     private int visitors;
     private ArrayList<Ranger> rangers;
@@ -37,6 +37,7 @@ public class Engine implements Serializable {
     private ArrayList<Group> groups;
     private HashSet<Group> removedGroups;
     private HashSet<Animal> removedAnimals;
+    private HashSet<Ranger> removedRangers;
     private Integer timeWin;
     private GameSpeed speed;
     private Map map;
@@ -47,6 +48,7 @@ public class Engine implements Serializable {
     private Tile exit;
     private boolean hasValidPaths;
     private double satisfaction;
+    private LinkedList<Integer> lastFifty;
     private ArrayList<ArrayList<Point>> validPaths;
     private int jeepAmount;
 
@@ -80,7 +82,6 @@ public class Engine implements Serializable {
         this.seed = seed;
         map = MapGenerator.generateMap(seed, MAP_WIDTH, MAP_HEIGHT);
         this.DIFFICULTY = null;
-        money = new Money(9876);
         rangers = new ArrayList<>();
         poachers = new ArrayList<>();
         groups = new ArrayList<>();
@@ -88,8 +89,16 @@ public class Engine implements Serializable {
         validPaths = new ArrayList<>();
         tourists = new LinkedList<>();
         removedAnimals = new HashSet<>();
+        removedRangers = new HashSet<>();
         removedGroups = new HashSet<>();
         speed = GameSpeed.HOUR;
+        satisfaction = 0.5;
+        lastFifty = new LinkedList<>();
+        for (int i = 0; i < 50; i++)
+        {
+         lastFifty.add(50);
+        }
+        entranceFee = 50;
         entrance = map.getEntrance();
         exit = map.getExit();
         jeepAmount = 0;
@@ -101,6 +110,7 @@ public class Engine implements Serializable {
         instance = new Engine(seed);
         instance.DIFFICULTY = difficulty;
         instance.gameName = gameName;
+        instance.money = new Money(12500-1250*difficulty.getModifier());
     }
     public static Engine getInstance() {
         if(instance == null)
@@ -368,12 +378,24 @@ public class Engine implements Serializable {
         }
         if(oldCalendar.get(Calendar.WEEK_OF_YEAR) != newCalendar.get(Calendar.WEEK_OF_YEAR))
         {
-            if(jeepAmount > 0) {
-                tourists.add(new Tourist());
+            if(jeepAmount > 0 && Math.random() > (1-satisfaction)*entranceFee/100.) {
+                tourists.add(new Tourist(entranceFee));
             }
         }
         if(oldCalendar.get(Calendar.MONTH) != newCalendar.get(Calendar.MONTH)) {
-            if(Math.random() > 0.9) spawn("poacher",0,0); // 10% chance for Poacher spawning.
+            int salary = Ranger.getSalary();
+            for(Ranger ranger : rangers)
+            {
+                if(!getMoney().moreThanOrEqual(salary))
+                {
+                 removedRangers.add(ranger);
+                }
+                else
+                {
+                    getMoney().changeMoney(-salary);
+                }
+            }
+            if(Math.random() > 0.95) spawn("poacher",0,0); // 5% chance for Poacher spawning each month.
         }
         if(oldCalendar.get(Calendar.YEAR) != newCalendar.get(Calendar.YEAR)) {
             for(Group group : groups) {
@@ -406,8 +428,14 @@ public class Engine implements Serializable {
             animal.getGroup().removeAnimal(animal);
             despawn(animal);
         }
+        for(Ranger ranger : removedRangers)
+        {
+            rangers.remove(ranger);
+            despawn(ranger);
+        }
         groups.removeAll(removedGroups);
         removedAnimals.clear();
+        removedRangers.clear();
         removedGroups.clear();
         time = newTime;
         GameMenuController.getInstance().updateTime(newCalendar);
@@ -512,6 +540,10 @@ public class Engine implements Serializable {
         }
     }
 
+    public void sellEntity(CursorOption cursorBehaviour)
+    {
+
+    }
     public ArrayList<ArrayList<Point>> getValidPaths() {
         return validPaths;
     }
@@ -523,12 +555,19 @@ public class Engine implements Serializable {
     public void removeJeep(Jeep jeep)
     {
         jeeps.remove(jeep);
-        // TODO: Handle passenger satisfaction before removing.
         despawn(jeep);
     }
     public void addToRemovedGroups(Group group)
     {
         removedGroups.add(group);
+    }
+    public void addToSatisfaction(int sat)
+    {
+    lastFifty.poll();
+    lastFifty.push(sat);
+    satisfaction = lastFifty.stream().mapToDouble(n -> n / 100.).sum();
+    satisfaction /= 50.;
+    GameMenuController.getInstance().updateSatisfaction(satisfaction);
     }
 
 }

@@ -44,6 +44,12 @@ public class Hyena extends Carnivore {
     protected int getSize() {
         return 40;
     }
+
+    @Override
+    protected int getSellPrice()
+    {
+        return 60;
+    }
     // endregion
     
 }

@@ -1,8 +1,11 @@
 package me.pixelbetyarok.entities.animal;
 
 
+import javafx.scene.input.MouseEvent;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.entities.EntityLogic;
+import me.pixelbetyarok.ui.CursorOption;
+import me.pixelbetyarok.ui.GameMenuController;
 import me.pixelbetyarok.util.Decision;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
@@ -131,6 +134,21 @@ public abstract class Animal extends EntityLogic {
         this.group = group;
     }
 
+
+    public void createView()
+    {
+        super.createView();
+        getView().addEventHandler(MouseEvent.MOUSE_CLICKED, e ->
+        {
+            CursorOption cursorOption = GameMenuController.getInstance().getCursorBehaviour();
+            if (cursorOption == CursorOption.REMOVE) {
+                this.die();
+                Engine.getInstance().getMoney().changeMoney(getSellPrice());
+            }
+        });
+    }
+
+    protected abstract int getSellPrice();
     @Override
     public Group getGroup() {
         return group;

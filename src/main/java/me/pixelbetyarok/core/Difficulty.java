@@ -3,17 +3,17 @@ package me.pixelbetyarok.core;
 import java.io.Serializable;
 
 public enum Difficulty implements Serializable {
-    EASY(1.0),
-    MEDIUM(1.5),
-    HARD(2.0);
+    EASY(2),
+    MEDIUM(3),
+    HARD(4);
 
-    private final double modifier;
+    private final int modifier;
 
-    Difficulty(double modifier) {
+    Difficulty(int modifier) {
         this.modifier = modifier;
     }
 
-    public double getModifier() {
+    public int getModifier() {
         return modifier;
     }
 }

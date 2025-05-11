@@ -23,6 +23,7 @@ import java.util.GregorianCalendar;
 public class GameMenuController implements UIController
 {
     private static GameMenuController instance;
+    public Label satisfactionLevel;
 
     private Line bottomLine;
     private Line topLine;
@@ -509,6 +510,10 @@ public class GameMenuController implements UIController
         return sb.toString();
     }
 
+    public void updateSatisfaction(double satisfaction)
+    {
+        satisfactionLevel.setText(satisfaction*100 + "%");
+    }
     public Pane getEntityPane() {
         return entityPane;
     }

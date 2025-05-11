@@ -16,7 +16,7 @@ import java.util.Objects;
 
 public class Ranger extends EntityLogic {
     // region fields
-    private int salary;
+    private static final int SALARY = 50;
     private Class<? extends EntityLogic> targetType;
     private EntityLogic target;
     private double aimTime;
@@ -25,7 +25,6 @@ public class Ranger extends EntityLogic {
     // region Constructor
     public Ranger(Point position) {
         super(position);
-        salary = 150;
         baseSpeed = 1.0;
     }
     // endregion
@@ -122,6 +121,10 @@ public class Ranger extends EntityLogic {
     // endregion
 
     // region Getters and Setters
+    public static int getSalary()
+    {
+        return SALARY * Engine.getInstance().getDifficulty().getModifier();
+    }
     private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/humans/Ranger.png")).toString());
     @Override
     protected Image getImage() {

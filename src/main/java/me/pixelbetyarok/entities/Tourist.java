@@ -13,23 +13,21 @@ import java.util.Objects;
 
 public class Tourist implements Serializable {
     // region fields
-    private double satisfaction;
+    private int satisfaction;
+    private int entranceFee;
     private Jeep jeep;
     private HashSet<EntityLogic> uniqueAnimals;
     private ClassSet<EntityLogic> animalTypes;
     // endregion
 
     // region Constructor
-    public Tourist() {
+    public Tourist(int entranceFee) {
         super();
         satisfaction = 25;
+        this.entranceFee = entranceFee;
         uniqueAnimals = new HashSet<>();
         animalTypes = new ClassSet<>();
         jeep = null;
-    }
-    public void onUpdate(double tpf)
-    {
-        if(jeep == null) satisfaction-=tpf*Engine.getInstance().getDifficulty().getModifier();
     }
 
     public void setJeep(Jeep jeep)
@@ -51,6 +49,8 @@ public class Tourist implements Serializable {
         satisfaction += 5*animalTypes.size();
         satisfaction = Math.clamp(satisfaction, 0, 100);
         if(satisfaction > 90) Engine.getInstance().getMoney().changeMoney(25);
+        Engine.getInstance().getMoney().changeMoney(entranceFee);
+        Engine.getInstance().addToSatisfaction(satisfaction);
     }
     // endregion
 

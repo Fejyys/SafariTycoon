@@ -31,5 +31,11 @@ public class Elephant extends Herbivore {
     protected int getSize() {
         return 64;
     }
+
+    @Override
+    protected int getSellPrice()
+    {
+        return 75;
+    }
     // endregion
 }
