@@ -1,15 +1,37 @@
-stages:
-  - build
-  - test
+image: maven:latest
 
-image: maven:3.9.5-eclipse-temurin-21-alpine
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+  GITLAB_ADVANCED_SAST_ENABLED: true
 
-build-job:      
+cache:
+  key: maven-build
+  paths:
+    - .m2/repository
+
+build:
   stage: build
   script:
-    mvn --batch-mode --errors clean compile
+    - mvn compile
 
-test-job:
+test:
   stage: test
   script:
-    mvn test
+    - mvn test jacoco:report
+    - apt-get update -yqq && apt-get install -yqq libxml2-utils
+    - |
+      COVERAGE=$(xmllint --xpath "string(//report/counter[@type='LINE']/@covered)" target/site/jacoco/jacoco.xml)
+      MISSED=$(xmllint --xpath "string(//report/counter[@type='LINE']/@missed)" target/site/jacoco/jacoco.xml)
+      TOTAL=$((COVERAGE + MISSED))
+      PERCENT=$((100 * COVERAGE / TOTAL))
+      echo "TOTAL_COVERAGE=$PERCENT%"
+  artifacts:
+    paths:
+      - target/surefire-reports/
+      - target/site/jacoco/
+    reports:
+      junit: target/surefire-reports/*.xml
+      coverage_report:
+        coverage_format: jacoco
+        path: target/site/jacoco/jacoco.xml
+  coverage: '/TOTAL_COVERAGE=(\d+)%/'
