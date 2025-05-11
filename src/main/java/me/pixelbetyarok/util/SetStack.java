@@ -3,12 +3,10 @@ package me.pixelbetyarok.util;
 import java.io.Serializable;
 import java.util.HashSet;
 import java.util.LinkedList;
-import java.util.Set;
-import java.util.Stack;
 
 public class SetStack<T> implements Serializable {
-    private LinkedList<T> front;
-    private HashSet<T> back;
+    private final LinkedList<T> front;
+    private final HashSet<T> back;
 
     public SetStack()
     {
@@ -28,7 +26,7 @@ public class SetStack<T> implements Serializable {
             front.addFirst(value);
             back.add(value);
         }
-        else if(!front.peek().equals(value))
+        else if(!front.isEmpty() && !front.peek().equals(value))
         {
             front.remove(value);
             front.push(value);
@@ -39,7 +37,6 @@ public class SetStack<T> implements Serializable {
     {
         if(!front.isEmpty())
         {
-
             T value = front.pollFirst();
             back.remove(value);
             return value;
@@ -48,6 +45,6 @@ public class SetStack<T> implements Serializable {
     }
 
     public String toString() {
-        return "front: " + front.toString() + "\nback: " + back.toString();
+        return "SetStack{front=" + front + ", back=" + back + "}";
     }
 }
