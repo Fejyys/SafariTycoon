@@ -14,9 +14,26 @@ public enum Nature implements Serializable {
     ROAD(Objects.requireNonNull(Nature.class.getResource("/textures/nature/horizontal.png"))),
     WATER(Objects.requireNonNull(Nature.class.getResource("/textures/nature/water.png")));
 
-    private final transient Image textureImage;
+    private transient Image textureImage; // Made non-final
+
     Nature(URL textureURL) {
-        textureImage = new Image(textureURL.toString());
+        try {
+            this.textureImage = new Image(textureURL.toString());
+        } catch (RuntimeException e) {
+            if (e.getMessage() != null && (e.getMessage().contains("Internal graphics not initialized yet") || e.getMessage().contains("Toolkit not initialized"))) {
+                // JavaFX not initialized, set image to null
+                this.textureImage = null;
+            } else {
+                throw e; // Re-throw other RuntimeExceptions
+            }
+        } catch (NoClassDefFoundError e) {
+            // JavaFX classes not found, set image to null
+            this.textureImage = null;
+        }
+         catch (ExceptionInInitializerError e) {
+            // Error during JavaFX static initialization, set image to null
+            this.textureImage = null;
+        }
     }
 
     public Image getTextureImage() {

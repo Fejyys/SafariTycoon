@@ -208,7 +208,8 @@ public class Engine implements Serializable {
     }
     private static void dfs(ArrayList<ArrayList<Tile>> map, int x, int y, boolean[][] visited, ArrayList<Point> currentPath, ArrayList<ArrayList<Point>> validPaths)
     {
-        if(x < 0 || y < 0 || x >= MAP_WIDTH || y >= MAP_HEIGHT || visited[x][y] || map.get(y).get(x).getNature() != Nature.ROAD)
+        // Corrected boundary checks to use map dimensions
+        if(y < 0 || y >= map.size() || x < 0 || x >= map.get(y).size() || visited[x][y] || map.get(y).get(x).getNature() != Nature.ROAD)
         {
             return;
         }
@@ -440,14 +441,16 @@ public class Engine implements Serializable {
 
         winningMonthCounter(herbivores, carnivores, oldCalendar, newCalendar);
 
-        switch (gameOverCondition(DIFFICULTY)){
-            case WIN -> {
-                // GameMenuController.getInstance().showWinScreen();
-                break;
-            }
-            case LOSE -> {
-                // GameMenuController.getInstance().showLoseScreen();
-                break;
+        // Handle null result from gameOverCondition
+        GameResult currentResult = gameOverCondition(DIFFICULTY);
+        if (currentResult != null) {
+            switch (currentResult){
+                case WIN:
+                    // GameMenuController.getInstance().showWinScreen();
+                    break;
+                case LOSE:
+                    // GameMenuController.getInstance().showLoseScreen();
+                    break;
             }
         }
     }
@@ -528,6 +531,11 @@ public class Engine implements Serializable {
             case GIRAFFE -> {cost = 125; entityName = "giraffe";}
             case ZEBRA -> {cost = 100; entityName = "zebra";}
             case RANGER -> {cost = 250; entityName = "ranger";}
+            default -> {
+                // Handle other cases, e.g., do nothing or throw an exception
+                // For now, do nothing to satisfy compiler for exhaustive switch
+                return; // Or set entityName to something that spawn handles gracefully or throws
+            }
         }
         if(money.moreThanOrEqual(cost)) {
             spawn(entityName, coordX, coordY);
@@ -559,7 +567,7 @@ public class Engine implements Serializable {
     public void addToSatisfaction(int sat)
     {
     lastFifty.poll();
-    lastFifty.push(sat);
+    lastFifty.add(sat); // Changed from push(sat) to add(sat) for correct sliding window
     satisfaction = lastFifty.stream().mapToDouble(n -> n / 100.).sum();
     satisfaction /= 50.;
     GameMenuController.getInstance().updateSatisfaction(satisfaction);

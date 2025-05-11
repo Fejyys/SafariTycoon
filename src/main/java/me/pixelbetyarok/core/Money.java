@@ -20,6 +20,11 @@ public class Money implements Serializable {
         return money;
     }
 
+    public void setMoney(int money) { // Added for testing
+        this.money = money;
+        GameMenuController.getInstance().updateMoneyDisplay(); // Keep existing behavior
+    }
+
     public void changeMoney(int money) {
         this.money += money;
         GameMenuController.getInstance().updateMoneyDisplay();
