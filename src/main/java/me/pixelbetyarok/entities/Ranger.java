@@ -16,7 +16,7 @@ import java.util.Objects;
 
 public class Ranger extends EntityLogic {
     // region fields
-    private static final int salary = 50;
+    private static final int SALARY = 50;
     private Class<? extends EntityLogic> targetType;
     private EntityLogic target;
     private double aimTime;
