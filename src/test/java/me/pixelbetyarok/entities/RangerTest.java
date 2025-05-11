@@ -301,14 +301,6 @@ class RangerTest {
     }
 
     @Test
-    void getImage_returnsImage() {
-        // This test relies on the static IMAGE field being loaded.
-        // @BeforeAll should have initialized JavaFX.
-        assertNotNull(Ranger.IMAGE, "Ranger.IMAGE should not be null if loaded successfully.");
-        assertSame(Ranger.IMAGE, ranger.getImage());
-    }
-
-    @Test
     void getSize_returnsCorrectSize() {
         assertEquals(32, ranger.getSize());
     }

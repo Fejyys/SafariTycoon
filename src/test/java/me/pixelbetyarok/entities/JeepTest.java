@@ -172,16 +172,6 @@ class JeepTest {
     }
 
     @Test
-    void getImage_returnsImage() {
-        // The @BeforeAll initJfxRuntime should prepare JavaFX.
-        // The Jeep instance creation in setUp should trigger static IMAGE
-        // initialization.
-        assertNotNull(Jeep.IMAGE, "Jeep.IMAGE static field should be loaded and not null.");
-        assertNotNull(jeep.getImage(), "jeep.getImage() instance method should return the loaded image.");
-        assertSame(Jeep.IMAGE, jeep.getImage());
-    }
-
-    @Test
     void getSize_returnsCorrectSize() {
         assertEquals(56, jeep.getSize());
     }
