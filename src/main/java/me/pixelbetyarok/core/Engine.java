@@ -59,8 +59,7 @@ public class Engine implements Serializable {
     private boolean herbivoresChanged = false;
     private boolean carnivoresChanged = false;
     private boolean moneychanged = false;
-    private boolean gameWon = false;
-    private boolean gameLost = false;
+    private GameResult gameResult;
 
     private static final HashMap<String, Integer> winConditions = new HashMap<>() {{
         put("visitors", 80);
@@ -233,23 +232,15 @@ public class Engine implements Serializable {
 
     }
     // region functions
-    public int gameOverCondition(Difficulty difficulty) {
-        if(gameLost){
-            return 2;
-        }
-        if(gameWon){
-            return 1;
-        }
+    public GameResult gameOverCondition(Difficulty difficulty) {
+        if (gameResult != null) return gameResult;
         if ((money.getMoney() <= 0 || (herbivores == 0 && carnivores == 0))
                 && herbivoresChanged && carnivoresChanged && moneychanged) {
-            gameLost = true;
-            return 2;
+            gameResult = GameResult.LOSE;
+        } else if (winningMonths >= difficultyWinTimes.get(difficulty)) {
+            gameResult = GameResult.WIN;
         }
-        if (winningMonths >= difficultyWinTimes.get(difficulty)) {
-            gameWon = true;
-            return 1;
-        }
-        return 0;
+        return gameResult;
     }
 
     public void winningMonthCounter(int herbivores, int carnivores, GregorianCalendar oldCalendar, GregorianCalendar newCalendar){
@@ -450,10 +441,14 @@ public class Engine implements Serializable {
         winningMonthCounter(herbivores, carnivores, oldCalendar, newCalendar);
 
         switch (gameOverCondition(DIFFICULTY)){
-            case 0 -> {}
-            case 1 -> {System.out.println("WIN !!");}
-            case 2 -> {System.out.println("LOSE !!");}
-            default -> {}
+            case WIN -> {
+                // GameMenuController.getInstance().showWinScreen();
+                break;
+            }
+            case LOSE -> {
+                // GameMenuController.getInstance().showLoseScreen();
+                break;
+            }
         }
     }
 
