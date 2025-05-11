@@ -13,9 +13,9 @@ public class Elephant extends Herbivore {
     public Elephant(Point position) {
         super(position);
     }
+
     // endregion
-    public int getMaxAge()
-    {
+    public int getMaxAge() {
         return 25;
     }
     // region functions
@@ -26,7 +26,9 @@ public class Elephant extends Herbivore {
 
     static {
         try {
-            IMAGE = new Image(Objects.requireNonNull(Elephant.class.getResource("/assets/graphics/animal/herbivore/Elephant.png")).toString());
+            IMAGE = new Image(
+                    Objects.requireNonNull(Elephant.class.getResource("/assets/graphics/animal/herbivore/Elephant.png"))
+                            .toString());
         } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {
             System.err.println("Error loading Elephant image: " + e.getMessage());
             IMAGE = null; // Or a placeholder image
@@ -37,14 +39,14 @@ public class Elephant extends Herbivore {
     protected Image getImage() {
         return IMAGE;
     }
+
     @Override
     protected int getSize() {
         return 64;
     }
 
     @Override
-    protected int getSellPrice()
-    {
+    protected int getSellPrice() {
         return 75;
     }
     // endregion

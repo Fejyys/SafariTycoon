@@ -20,7 +20,8 @@ public enum Nature implements Serializable {
         try {
             this.textureImage = new Image(textureURL.toString());
         } catch (RuntimeException e) {
-            if (e.getMessage() != null && (e.getMessage().contains("Internal graphics not initialized yet") || e.getMessage().contains("Toolkit not initialized"))) {
+            if (e.getMessage() != null && (e.getMessage().contains("Internal graphics not initialized yet")
+                    || e.getMessage().contains("Toolkit not initialized"))) {
                 // JavaFX not initialized, set image to null
                 this.textureImage = null;
             } else {
@@ -29,8 +30,7 @@ public enum Nature implements Serializable {
         } catch (NoClassDefFoundError e) {
             // JavaFX classes not found, set image to null
             this.textureImage = null;
-        }
-         catch (ExceptionInInitializerError e) {
+        } catch (ExceptionInInitializerError e) {
             // Error during JavaFX static initialization, set image to null
             this.textureImage = null;
         }

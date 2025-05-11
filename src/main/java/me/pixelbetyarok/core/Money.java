@@ -8,13 +8,13 @@ public class Money implements Serializable {
 
     private int money;
 
-    //Constructor
+    // Constructor
 
     public Money(int money) {
         this.money = money;
     }
 
-    //Getter, *setter* (more like changer)
+    // Getter, *setter* (more like changer)
 
     public int getMoney() {
         return money;
@@ -30,7 +30,7 @@ public class Money implements Serializable {
         GameMenuController.getInstance().updateMoneyDisplay();
     }
 
-    //Functions
+    // Functions
 
     public boolean moreThanOrEqual(int money) {
         return this.money >= money;

@@ -30,26 +30,24 @@ public class Tourist implements Serializable {
         jeep = null;
     }
 
-    public void setJeep(Jeep jeep)
-    {
+    public void setJeep(Jeep jeep) {
         this.jeep = jeep;
     }
     // endregion
 
-
-    public void addAnimal(EntityLogic animal)
-    {
+    public void addAnimal(EntityLogic animal) {
         animalTypes.add(animal);
         uniqueAnimals.add(animal);
     }
+
     // region functions
-    public void handleSatisfaction()
-    {
+    public void handleSatisfaction() {
         satisfaction += uniqueAnimals.size();
-        satisfaction += 5*animalTypes.size();
+        satisfaction += 5 * animalTypes.size();
         satisfaction = Math.clamp(satisfaction, 0, 100);
-        if(satisfaction > 90) Engine.getInstance().getMoney().changeMoney(25);
-        Engine.getInstance().getMoney().changeMoney(entranceFee);
+        Engine.getInstance().getMoney().changeMoney(entranceFee); // Charge entrance fee first
+        if (satisfaction > 90)
+            Engine.getInstance().getMoney().changeMoney(25); // Then add bonus if applicable
         Engine.getInstance().addToSatisfaction(satisfaction);
     }
     // endregion

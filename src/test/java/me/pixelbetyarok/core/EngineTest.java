@@ -49,9 +49,10 @@ class EngineTest {
     @Mock
     private Map mapMock;
     // Tile mock was present but not consistently used for all tile interactions.
-    // For simplicity, direct Tile instantiation is used in tests where specific tile state is needed.
+    // For simplicity, direct Tile instantiation is used in tests where specific
+    // tile state is needed.
     // @Mock
-    // private Tile tileMock; 
+    // private Tile tileMock;
     @Mock
     private Money moneyMock; // This mock is not directly injected into Engine, so its usage is limited.
 
@@ -61,7 +62,7 @@ class EngineTest {
         // This is crucial because Engine heavily relies on it.
         mockedGameMenuController = Mockito.mockStatic(GameMenuController.class);
         mockedGameMenuController.when(GameMenuController::getInstance).thenReturn(gameMenuControllerMock);
-        
+
         // Mock getEntityPane() and getChildren() to avoid NullPointerExceptions
         Pane specificMockPane = mock(Pane.class);
         @SuppressWarnings("unchecked")
@@ -70,24 +71,25 @@ class EngineTest {
         Mockito.lenient().when(specificMockPane.getChildren()).thenReturn(mockChildren);
         Mockito.lenient().when(gameMenuControllerMock.getEntityPane()).thenReturn(specificMockPane);
 
-
         // Mock MapGenerator for controlled map creation
         mockedMapGenerator = Mockito.mockStatic(MapGenerator.class);
-        // This stub is likely used by all tests via Engine.createInstance(), so strict is okay.
+        // This stub is likely used by all tests via Engine.createInstance(), so strict
+        // is okay.
         when(MapGenerator.generateMap(anyLong(), anyInt(), anyInt())).thenReturn(mapMock);
         // Ensure Tile constructor calls in mocks match the actual constructor
         // Make stubs on mapMock lenient
-        Mockito.lenient().when(mapMock.getEntrance()).thenReturn(new Tile(0,0, 0.0, Terrain.PLAIN, Nature.ROAD)); 
-        Mockito.lenient().when(mapMock.getExit()).thenReturn(new Tile(1,0, 0.0, Terrain.PLAIN, Nature.ROAD)); 
+        Mockito.lenient().when(mapMock.getEntrance()).thenReturn(new Tile(0, 0, 0.0, Terrain.PLAIN, Nature.ROAD));
+        Mockito.lenient().when(mapMock.getExit()).thenReturn(new Tile(1, 0, 0.0, Terrain.PLAIN, Nature.ROAD));
         ArrayList<ArrayList<Tile>> tiles = new ArrayList<>();
         ArrayList<Tile> row = new ArrayList<>();
-        row.add(new Tile(0,0, 0.0, Terrain.PLAIN, Nature.ROAD));
-        row.add(new Tile(1,0, 0.0, Terrain.PLAIN, Nature.ROAD));
+        row.add(new Tile(0, 0, 0.0, Terrain.PLAIN, Nature.ROAD));
+        row.add(new Tile(1, 0, 0.0, Terrain.PLAIN, Nature.ROAD));
         tiles.add(row);
         Mockito.lenient().when(mapMock.getTiles()).thenReturn(tiles);
 
         // Ensure this line is uncommented and corrected, and make it lenient
-        Mockito.lenient().when(mapMock.getTile(Mockito.any(Point.class))).thenReturn(new Tile(0,0, 0.0, Terrain.PLAIN, Nature.EMPTY));
+        Mockito.lenient().when(mapMock.getTile(Mockito.any(Point.class)))
+                .thenReturn(new Tile(0, 0, 0.0, Terrain.PLAIN, Nature.EMPTY));
 
         // Create a new Engine instance for each test
         // The seed value 123L is arbitrary.
@@ -96,7 +98,8 @@ class EngineTest {
 
         // Replace the default Money object with a mock for better control in tests
         // This requires a setter or a way to inject the mock.
-        // For now, we'll assume Engine.money can be accessed or we test its effects indirectly.
+        // For now, we'll assume Engine.money can be accessed or we test its effects
+        // indirectly.
         // If direct replacement is not possible, tests for money will be more complex.
         // Let's try to mock the money object used by the engine instance.
         // This is a bit of a hack, ideally Money would be injectable.
@@ -143,14 +146,15 @@ class EngineTest {
         Tile testTile = new Tile(5, 5, 0.0, Terrain.PLAIN, Nature.EMPTY);
         // If mapMock.getTile is used by Engine.buyLand, it needs to be mocked.
         // Assuming buyLand directly modifies the passed Tile object for this test.
-        // when(mapMock.getTile(new Point(5,5))).thenReturn(testTile); 
+        // when(mapMock.getTile(new Point(5,5))).thenReturn(testTile);
         engine.getMoney().setMoney(10000); // Assuming Money has a setter for testing
 
         engine.buyLand(testTile, Nature.GRASS);
 
         assertEquals(Nature.GRASS, testTile.getNature());
         assertEquals(10000 - 300, engine.getMoney().getMoney());
-        // Note: The original verify for updateTime might be incorrect as buyLand doesn't directly call it.
+        // Note: The original verify for updateTime might be incorrect as buyLand
+        // doesn't directly call it.
         // It calls updateMoneyDisplay and potentially updateSatisfaction.
         // Corrected verification to times(2) as setMoney and changeMoney both call it.
         verify(gameMenuControllerMock, times(2)).updateMoneyDisplay();
@@ -174,36 +178,38 @@ class EngineTest {
         Tile testTile = new Tile(0, 1, 0.0, Terrain.PLAIN, Nature.EMPTY); // Next to entrance (0,0)
         engine.getMoney().setMoney(1000);
 
-        Tile entranceTile = new Tile(0,0, 0.0, Terrain.PLAIN, Nature.ROAD);
-        Tile exitTile = new Tile(0,2, 0.0, Terrain.PLAIN, Nature.ROAD); // Exit further away
-        // The following stub was previously removed, causing the AssertionFailedError.
-        // It's crucial for DFS to target the correct exit for this specific test case.
-        Mockito.lenient().when(mapMock.getExit()).thenReturn(exitTile);
-        // Mockito.lenient().when(mapMock.getEntrance()).thenReturn(entranceTile); // This remains correctly commented as it's unnecessary here.
+        // Define entrance and exit for this specific test
+        Tile entranceTile = new Tile(0, 0, 0.0, Terrain.PLAIN, Nature.ROAD);
+        Tile exitTile = new Tile(0, 2, 0.0, Terrain.PLAIN, Nature.ROAD); // Exit further away
 
-        // Adjust the mocked map tiles to reflect a scenario where testTile can connect entrance and exit
+        // Re-stub getEntrance() and getExit() for this test case
+        // Make them lenient as they might be called multiple times or not at all by
+        // other parts of Engine logic
+        Mockito.lenient().when(mapMock.getEntrance()).thenReturn(entranceTile);
+        Mockito.lenient().when(mapMock.getExit()).thenReturn(exitTile);
+
+        // Adjust the mocked map tiles to reflect a scenario where testTile can connect
+        // entrance and exit
         ArrayList<ArrayList<Tile>> currentTiles = new ArrayList<>();
         ArrayList<Tile> r0 = new ArrayList<>();
-        r0.add(entranceTile); // (0,0)
-        // r0.add(new Tile(1,0,0.0,Terrain.PLAIN, Nature.EMPTY)); // some other tile
+        r0.add(entranceTile); // Tile at (0,0)
         currentTiles.add(r0);
 
         ArrayList<Tile> r1 = new ArrayList<>();
-        r1.add(testTile); // (0,1) - this is the one we buy
-        // r1.add(new Tile(1,1,0.0,Terrain.PLAIN, Nature.EMPTY));
+        r1.add(testTile); // Tile at (0,1) - this is the one we buy
         currentTiles.add(r1);
 
         ArrayList<Tile> r2 = new ArrayList<>();
-        r2.add(exitTile); // (0,2)
-        // r2.add(new Tile(1,2,0.0,Terrain.PLAIN, Nature.EMPTY));
+        r2.add(exitTile); // Tile at (0,2)
         currentTiles.add(r2);
-        // Make this re-stubbing lenient as well
+
         Mockito.lenient().when(mapMock.getTiles()).thenReturn(currentTiles);
 
         engine.buyLand(testTile, Nature.ROAD); // Buy the intermediate tile as road
 
         assertEquals(Nature.ROAD, testTile.getNature());
-        assertTrue((boolean) getPrivateField(engine, "hasValidPaths"), "Should have valid paths after creating a connecting road.");
+        assertTrue((boolean) getPrivateField(engine, "hasValidPaths"),
+                "Should have valid paths after creating a connecting road.");
     }
 
     @Test
@@ -254,7 +260,8 @@ class EngineTest {
         EntityLogic lion = engine.spawn("lion", 1, 1);
         assertNotNull(lion);
         assertTrue(lion instanceof Lion);
-        assertEquals(initialGroupCount + 1, ((ArrayList<?>) getPrivateField(engine, "groups")).size()); // Lion creates a new group
+        assertEquals(initialGroupCount + 1, ((ArrayList<?>) getPrivateField(engine, "groups")).size()); // Lion creates
+                                                                                                        // a new group
         // Money is not deducted by spawn directly, but by buyEntity
         verify(gameMenuControllerMock.getEntityPane().getChildren(), times(1)).add(lion.getView());
     }
@@ -269,7 +276,7 @@ class EngineTest {
     @Test
     void testBuyEntity_SufficientFunds_Lion() {
         engine.getMoney().setMoney(1000);
-        Tile targetTile = new Tile(2,2, 0.0, Terrain.PLAIN, Nature.GRASS);
+        Tile targetTile = new Tile(2, 2, 0.0, Terrain.PLAIN, Nature.GRASS);
         ArrayList<?> initialGroups = getPrivateField(engine, "groups");
         int initialGroupCount = initialGroups.size();
 
@@ -284,7 +291,7 @@ class EngineTest {
     @Test
     void testBuyEntity_InsufficientFunds_Lion() {
         engine.getMoney().setMoney(100); // Lion costs 150
-        Tile targetTile = new Tile(2,2, 0.0, Terrain.PLAIN, Nature.GRASS);
+        Tile targetTile = new Tile(2, 2, 0.0, Terrain.PLAIN, Nature.GRASS);
         ArrayList<?> initialGroups = getPrivateField(engine, "groups");
         int initialGroupCount = initialGroups.size();
         long moneyBefore = engine.getMoney().getMoney();
@@ -311,11 +318,12 @@ class EngineTest {
         engine.setSpeed(GameSpeed.PAUSE);
         engine.onUpdate(1.0);
         assertEquals(initialTime, engine.getTime(), 0.001);
-        // updateTime should not be called if paused and no other side effects trigger it
+        // updateTime should not be called if paused and no other side effects trigger
+        // it
         // However, the current Engine.onUpdate calls it even if paused, then returns.
         // This might be a slight inefficiency in Engine or a design choice.
         // For this test, we'll assert based on current behavior.
-         verify(gameMenuControllerMock, never()).updateTime(any(GregorianCalendar.class));
+        verify(gameMenuControllerMock, never()).updateTime(any(GregorianCalendar.class));
     }
 
     @Test
@@ -356,11 +364,10 @@ class EngineTest {
         GregorianCalendar newCal = new GregorianCalendar(2023, Calendar.JANUARY, 2);
 
         engine.winningMonthCounter(
-            winConditions.get("herbivores") + 5,
-            winConditions.get("carnivores") + 5,
-            oldCal,
-            newCal
-        );
+                winConditions.get("herbivores") + 5,
+                winConditions.get("carnivores") + 5,
+                oldCal,
+                newCal);
         assertEquals(1, (int) getPrivateField(engine, "winningMonths"));
     }
 
@@ -375,20 +382,19 @@ class EngineTest {
         GregorianCalendar newCal = new GregorianCalendar(2023, Calendar.JANUARY, 2);
 
         engine.winningMonthCounter(
-            winConditions.get("herbivores") - 5, // Too few herbivores
-            winConditions.get("carnivores") + 5,
-            oldCal,
-            newCal
-        );
+                winConditions.get("herbivores") - 5, // Too few herbivores
+                winConditions.get("carnivores") + 5,
+                oldCal,
+                newCal);
         assertEquals(0, (int) getPrivateField(engine, "winningMonths"));
     }
 
     @Test
     void testAnimalTypeCount() {
         // Spawn some animals
-        engine.spawn("lion", 1,1); // Creates a group with one lion
-        engine.spawn("lion", 1,2); // Creates another group with one lion
-        engine.spawn("elephant", 2,1);
+        engine.spawn("lion", 1, 1); // Creates a group with one lion
+        engine.spawn("lion", 1, 2); // Creates another group with one lion
+        engine.spawn("elephant", 2, 1);
 
         assertEquals(2, engine.animalTypeCount(Lion.class));
         assertEquals(1, engine.animalTypeCount(Elephant.class));
@@ -397,7 +403,7 @@ class EngineTest {
 
     @Test
     void testAddRemovePoacher() {
-        Poacher poacher = new Poacher(new me.pixelbetyarok.world.Point(0,0));
+        Poacher poacher = new Poacher(new me.pixelbetyarok.world.Point(0, 0));
         assertTrue(engine.getPoachers().isEmpty());
         engine.addPoacher(poacher);
         assertEquals(1, engine.getPoachers().size());
@@ -408,7 +414,7 @@ class EngineTest {
 
     @Test
     void testAddRemoveRanger() {
-        Ranger ranger = new Ranger(new me.pixelbetyarok.world.Point(0,0));
+        Ranger ranger = new Ranger(new me.pixelbetyarok.world.Point(0, 0));
         // Mock view creation for Ranger, getView() returns StackPane
 
         assertTrue(engine.getRangers().isEmpty());
@@ -436,11 +442,11 @@ class EngineTest {
         assertEquals(0.51, (double) getPrivateField(engine, "satisfaction"), 0.0001);
         verify(gameMenuControllerMock, times(1)).updateSatisfaction(0.51);
 
-        for(int i=0; i<50; i++) { // Fill with 0s
+        for (int i = 0; i < 50; i++) { // Fill with 0s
             engine.addToSatisfaction(0);
         }
         assertEquals(0.0, (double) getPrivateField(engine, "satisfaction"), 0.0001);
-        verify(gameMenuControllerMock, times(1+50)).updateSatisfaction(anyDouble()); // 1 initial + 50 in loop
+        verify(gameMenuControllerMock, times(1 + 50)).updateSatisfaction(anyDouble()); // 1 initial + 50 in loop
     }
 
     // Helper methods for reflection
