@@ -123,7 +123,7 @@ public class Ranger extends EntityLogic {
     // region Getters and Setters
     public static int getSalary()
     {
-        return salary*Engine.getInstance().getDifficulty().getModifier();
+        return SALARY * Engine.getInstance().getDifficulty().getModifier();
     }
     private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/humans/Ranger.png")).toString());
     @Override
