@@ -28,7 +28,7 @@ public abstract class Animal extends EntityLogic {
         super(position);
         age = 0;
         baseSpeed = 2;
-        hunger = 200;
+        hunger = maxNeeds;
         thirst = maxNeeds;
 
         this.group = new Group(this);
