@@ -59,13 +59,14 @@ public abstract class Animal extends EntityLogic {
 
     }
     // endregion
+    public abstract Decision getFoodDecision();
     // region functions
     @Override
     public boolean handleNeeds()
     {
         thirst-= Engine.getInstance().getDifficulty().getModifier()*1.66*((double) age /getMaxAge())/2;
         hunger-=Engine.getInstance().getDifficulty().getModifier()*1.25*((double) age /getMaxAge())/2;
-        if(hunger < 300) group.addDecision(Decision.HUNGER);
+        if(hunger < 300) group.addDecision(getFoodDecision());
         if(thirst < 250) group.addDecision(Decision.THIRST);
         return !(thirst <= 0) && !(hunger <= 0);
     }
@@ -94,12 +95,15 @@ public abstract class Animal extends EntityLogic {
     {
         for(EntityLogic entity : entities)
         {
+            handleOpposing(entity);
             if(entity.getClass() == getClass())
             {
                 this.group.subsumeGroup(entity.getGroup());
             }
         }
     }
+
+    protected abstract void handleOpposing(EntityLogic entity);
 
 
     public void rest() {
@@ -170,6 +174,10 @@ public abstract class Animal extends EntityLogic {
 
     public double getThirst() {return thirst;}
 
+    public void fillHunger()
+    {
+        hunger = maxNeeds;
+    }
     // TODO: Add getters and setters
     // endregion
 }

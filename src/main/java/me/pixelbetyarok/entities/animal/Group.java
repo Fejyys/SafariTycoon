@@ -20,6 +20,7 @@ public class Group implements Serializable {
     private final SetStack<Point> waterMemory;
     private Decision currentAction;
     private double radius;
+    private Herbivore huntTarget;
     private Class<? extends Animal> animalType;
     private double resttime;
     private int id;
@@ -37,6 +38,7 @@ public class Group implements Serializable {
         addDecision(Decision.WANDER);
         this.center = animal.getPosition();
         this.id = nextId++;
+        this.huntTarget = null;
         this.radius = 1;
     }
     // endregion
@@ -88,7 +90,7 @@ public class Group implements Serializable {
 
     public void onUpdate(double tpf)
     {
-        if(currentAction == Decision.REST && resttime > 0)
+        if(resttime > 0)
         {
             resttime -= tpf * Engine.getInstance().getGameSpeed().getModifier();
             return;
@@ -102,10 +104,10 @@ public class Group implements Serializable {
                     act(Decision.WANDER);
                     break;
                 case FLEE:
-
-                    //if(safe) addDecision(Decision.REST);
+                    currentAction = Decision.WANDER;
+                    resttime = 10;
+                    addDecision(Decision.WANDER);
                     break;
-                    // check if necessary to still flee, if not then continue with next in decisions
                 case HUNGER:
                     boolean full = true;
                     for(Animal animal : animals)
@@ -133,10 +135,31 @@ public class Group implements Serializable {
                     }
                     break;
                 case HUNT:
-                    // check if they reached the target, or if they need to continue chase
+                    act(Decision.HUNT);
+                    break;
             }
         }
     }
+
+    public void caught(EntityLogic entity)
+    {
+        entity.die();
+        feedGroup();
+        huntTarget = null;
+        currentAction = Decision.WANDER;
+        addDecision(Decision.REST);
+    }
+    private void feedGroup()
+    {
+        currentAction = Decision.WANDER;
+        addDecision(Decision.REST);
+        for(Animal animal : animals)
+        {
+            animal.fillHunger();
+        }
+
+    }
+
     private boolean moveInGroup(double tpf) {
         boolean arrived = true;
         for(Animal animal : new ArrayList<>(animals))
@@ -181,7 +204,6 @@ public class Group implements Serializable {
             act(currentAction);
         }
 
-
     }
     public void act(Decision decision)
     {
@@ -202,7 +224,17 @@ public class Group implements Serializable {
             }
             case FLEE ->
             {
-                // TODO: Implement vision, then implement running away based on vision.
+                for(Animal animal : animals)
+                {
+                    Random rand = new Random();
+                    double radius = 5;
+                    Point target = new Point(center.getX()+(int)rand.nextDouble(-radius,radius),(center.getY()+(int)rand.nextDouble(-radius,radius)));
+                    if(target.getX() > 0 && target.getY() > 0 && target.getX() < Engine.MAP_WIDTH && target.getY() < Engine.MAP_HEIGHT)
+                    {
+                        animal.setTarget(target);
+                    }
+                    else animal.setTarget(center);
+                }
             }
             case HUNGER ->
             {
@@ -233,8 +265,25 @@ public class Group implements Serializable {
             }
             case REST -> {
                 Random rand = new Random();
+                if(rand.nextDouble() < 0.1)
+                {
                 breed();
+                }
                 resttime = 20;
+            }
+            case HUNT -> {
+                if(huntTarget == null)
+                {
+                    act(Decision.WANDER);
+                    return;
+                }
+                else
+                {
+                    for(Animal animal : animals)
+                    {
+                        animal.setTarget(huntTarget.getTilePosition());
+                    }
+                }
             }
         }
     }
@@ -251,4 +300,26 @@ public class Group implements Serializable {
         }
     }
 
+
+    public void designateHuntTarget(Herbivore entity)
+    {
+    if(huntTarget == null)
+    {
+        huntTarget = entity;
+    }
+    else
+    {
+        int distToEntity = 2001;
+        int distToTarget = 2001;
+        for(Animal animal : animals)
+        {
+            distToEntity = Math.min(animal.getPosition().distanceTo(entity.getPosition()),distToEntity);
+            distToTarget = Math.max(animal.getPosition().distanceTo(huntTarget.getPosition()),distToTarget);
+        }
+        if(distToTarget > distToEntity)
+        {
+            huntTarget = entity;
+        }
+    }
+    }
 }

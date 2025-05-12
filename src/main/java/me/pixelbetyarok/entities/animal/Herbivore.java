@@ -2,6 +2,7 @@ package me.pixelbetyarok.entities.animal;
 
 import com.sun.source.tree.Tree;
 import me.pixelbetyarok.core.Engine;
+import me.pixelbetyarok.entities.EntityLogic;
 import me.pixelbetyarok.util.Decision;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
@@ -32,6 +33,15 @@ public abstract class Herbivore extends Animal {
             getGroup().rememberFood(new Point(tile.getPosX(), tile.getPosY()));
         }
     }
+
+    @Override
+    protected void handleOpposing(EntityLogic entity) {
+        if(entity instanceof Carnivore)
+        {
+            group.addDecision(Decision.FLEE);
+        }
+    }
+
     @Override
     public boolean eat(double tpf) {
         if(this.hunger >= maxNeeds)
@@ -51,5 +61,10 @@ public abstract class Herbivore extends Animal {
         return false;
     }
 
+    @Override
+    public Decision getFoodDecision()
+    {
+        return Decision.HUNGER;
+    }
     // endregion
 }

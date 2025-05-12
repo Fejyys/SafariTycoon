@@ -64,6 +64,20 @@ public class Point implements Serializable {
         return Math.abs(this.x - other.x) + Math.abs(this.y - other.y);
     }
 
+    public Point directionTo(Point other)
+    {
+        return new Point(this.x - other.x, this.y - other.y);
+    }
+
+    public static Point negate(Point other)
+    {
+        return new Point(-other.x, -other.y);
+    }
+
+    public Point add(Point other)
+    {
+        return new Point(Math.clamp(this.x + other.x,0,Engine.MAP_WIDTH), Math.clamp(this.y + other.y,0,Engine.MAP_HEIGHT));
+    }
     public static Point randPoint()
     {
         Random rand = new Random();
