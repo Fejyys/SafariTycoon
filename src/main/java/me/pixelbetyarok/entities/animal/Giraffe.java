@@ -28,7 +28,18 @@ public class Giraffe extends Herbivore {
         return 25;
     }
 
-    private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/animal/herbivore/Giraffe.png")).toString());
+    public static Image IMAGE;
+
+    static {
+        try {
+            IMAGE = new Image(
+                    Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/animal/herbivore/Giraffe.png"))
+                            .toString());
+        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {
+            IMAGE = null;
+        }
+    }
+
     @Override
     protected Image getImage() {
         return IMAGE;

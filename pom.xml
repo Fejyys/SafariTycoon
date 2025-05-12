@@ -15,6 +15,18 @@
             <version>5.11.4</version>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>5.17.0</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <version>5.5.0</version> <!-- Use the latest version -->
+            <scope>test</scope>
+        </dependency>
     </dependencies>
     <build>
         <plugins>
@@ -44,6 +56,32 @@
                         </goals>
                     </execution>
                 </executions>
+                <configuration>
+                    <excludes>
+                        <exclude>**/EntityLogic.createView*</exclude>
+                        <exclude>**/EntityLogic.getView*</exclude>
+                        <exclude>**/EntityLogic.setView*</exclude>
+                        <exclude>**/EntityLogic.view*</exclude>
+                        <exclude>**/Ranger.createView*</exclude>
+                        <exclude>**/Ranger.getView*</exclude>
+                        <exclude>**/Ranger.setView*</exclude>
+                        <exclude>**/Ranger.view*</exclude>
+                        <exclude>**/Poacher.createView*</exclude>
+                        <exclude>**/Poacher.getView*</exclude>
+                        <exclude>**/Poacher.setView*</exclude>
+                        <exclude>**/Poacher.view*</exclude>
+                        <exclude>**/Jeep.createView*</exclude>
+                        <exclude>**/Jeep.getView*</exclude>
+                        <exclude>**/Jeep.setView*</exclude>
+                        <exclude>**/Jeep.view*</exclude>
+                        <exclude>**/animal/Animal.createView*</exclude>
+                        <exclude>**/animal/Animal.getView*</exclude>
+                        <exclude>**/animal/Animal.setView*</exclude>
+                        <exclude>**/animal/Animal.view*</exclude>
+                        <exclude>**/ui/*</exclude>
+                        <exclude>me/pixelbetyarok/ui/*</exclude>
+                    </excludes>
+                </configuration>
             </plugin>
         </plugins>
     </build>
