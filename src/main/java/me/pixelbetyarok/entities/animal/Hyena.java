@@ -37,10 +37,10 @@ public class Hyena extends Carnivore {
 
     static {
         try {
-            IMAGE = new Image(Objects
-                    .requireNonNull(Hyena.class.getResource("/assets/graphics/animal/carnivore/Hyena.png")).toString());
+            IMAGE = new Image(
+                    Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/animal/carnivore/Hyena.png"))
+                            .toString());
         } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {
-            System.err.println("Error loading Hyena image: " + e.getMessage());
             IMAGE = null;
         }
     }

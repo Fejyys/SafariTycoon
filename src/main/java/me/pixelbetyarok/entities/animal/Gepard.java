@@ -32,16 +32,15 @@ public class Gepard extends Carnivore {
         return 10;
     }
 
-    public static Image IMAGE; // Changed from private static final to public static
+    public static Image IMAGE;
 
-    static { // Added static initializer block
+    static {
         try {
             IMAGE = new Image(
                     Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/animal/carnivore/Gepard.png"))
                             .toString());
         } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {
-            System.err.println("Error loading Gepard image: " + e.getMessage());
-            IMAGE = null; // Or a placeholder image
+            IMAGE = null;
         }
     }
 
