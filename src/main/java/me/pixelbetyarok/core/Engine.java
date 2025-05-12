@@ -193,6 +193,7 @@ public class Engine implements Serializable {
         if (!hasValidPaths) {
             for (Jeep jeep : jeeps) {
                 jeep.handleSatisfactions();
+
                 despawn(jeep);
             }
             jeeps = new ArrayList<>();
@@ -433,7 +434,7 @@ public class Engine implements Serializable {
         removedGroups.clear();
         time = newTime;
         GameMenuController.getInstance().updateTime(newCalendar);
-
+        GameMenuController.getInstance().updateObjectives(herbivores, carnivores, winningMonths);
         carnivores = animalTypeCount(Lion.class) + animalTypeCount(Gepard.class) + animalTypeCount(Hyena.class);
         herbivores = animalTypeCount(Zebra.class) + animalTypeCount(Elephant.class) + animalTypeCount(Giraffe.class);
 

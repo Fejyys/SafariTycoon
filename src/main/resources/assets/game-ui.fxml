@@ -254,8 +254,8 @@
                      <Font size="18.0" />
                   </font>
                </Label>
-               <ImageView fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
-                  <Image url="@placeholder-17-48.png" />
+               <ImageView fx:id="satisfactionImage" fitHeight="48.0" fitWidth="48.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
+                  <Image  url="@graphics/controls/neutral.png" />
                </ImageView>
                <Label fx:id="moneyLabel" alignment="CENTER" text="XXX XXX $$$" textAlignment="CENTER" textFill="#9f9f9f">
                   <font>
@@ -279,7 +279,7 @@
          <left>
             <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: Beige;" BorderPane.alignment="CENTER">
                <children>
-                  <TextArea blendMode="DARKEN" disable="true" editable="false" prefHeight="200.0" prefWidth="200.0" text="Objective:&#10;&#10;-XX Carnivores (current)&#10;&#10;-YY Herbivores (current)&#10;&#10;-ZZ% Satisfaction (current)" />
+                  <TextArea fx:id="objectives" blendMode="DARKEN" disable="true" editable="false" prefHeight="200.0" prefWidth="200.0" text="Objective:&#10;&#10;-XX Carnivores (current)&#10;&#10;-YY Herbivores (current)&#10;&#10;-ZZ% Satisfaction (current)" />
                </children>
             </Pane>
          </left>
