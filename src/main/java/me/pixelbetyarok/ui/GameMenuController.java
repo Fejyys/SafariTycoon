@@ -7,6 +7,8 @@ import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.geometry.Pos;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
@@ -78,6 +80,10 @@ public class GameMenuController implements UIController
     @FXML
     private MenuItem lionButton;
     @FXML
+    private ImageView satisfactionImage;
+    @FXML
+    private TextArea objectives;
+    @FXML
     private Button waterButton;
     @FXML
     private Button rangerButton;
@@ -94,6 +100,11 @@ public class GameMenuController implements UIController
 
     public static GameMenuController getInstance() {
         return instance;
+    }
+
+    public void updateObjectives(int herbivores, int carnivores, int winningMonths)
+    {
+        objectives.setText("Objective:\n\n-20 Carnivores (" + carnivores + ")\n\n-20 Herbivores ("+ herbivores+")\n\n Months spent fulfilling (" + winningMonths +")");
     }
 
     public Line getBottomLine() {
@@ -512,7 +523,19 @@ public class GameMenuController implements UIController
 
     public void updateSatisfaction(double satisfaction)
     {
-        satisfactionLevel.setText(satisfaction*100 + "%");
+        if(satisfaction > 0.75)
+        {
+            satisfactionImage.setImage(new Image("@graphics/controls/happy.jpg"));
+        }
+        else if(satisfaction > 0.4)
+        {
+            satisfactionImage.setImage(new Image("@graphics/controls/neutral.jpg"));
+        }
+        else
+        {
+            satisfactionImage.setImage(new Image("@graphics/controls/sad.jpg"));
+        }
+        satisfactionLevel.setText(Math.round(satisfaction*100) + "%");
     }
     public Pane getEntityPane() {
         return entityPane;
