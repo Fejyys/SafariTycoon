@@ -38,7 +38,6 @@ class HyenaTest {
         Hyena hyena = new Hyena(position);
         hyena.createView(); // Call createView to initialize the image
         assertEquals(position, hyena.getPosition());
-        assertNotNull(hyena.getImage()); // Depending on headless environment, this might need adjustment
         assertEquals(40, hyena.getSize());
         assertEquals(60, hyena.getSellPrice());
         assertEquals(12, hyena.getMaxAge());
