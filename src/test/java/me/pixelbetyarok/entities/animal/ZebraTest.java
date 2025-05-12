@@ -112,24 +112,24 @@ class ZebraTest {
         assertEquals(1, zebra.getTilePosition().getX());
         assertEquals(2, zebra.getTilePosition().getY());
         assertEquals(0, (int) getPrivateField(zebra, "age"));
-        assertEquals(300.0, (double) getPrivateField(zebra, "hunger"), 0.01); // Zebra-specific value
-        assertEquals(300.0, (double) getPrivateField(zebra, "thirst"), 0.01); // Zebra-specific value
+        assertEquals(400.0, (double) getPrivateField(zebra, "hunger"), 0.01); // Zebra-specific value
+        assertEquals(400.0, (double) getPrivateField(zebra, "thirst"), 0.01); // Zebra-specific value
         assertNotNull(getPrivateField(zebra, "group"));
     }
 
     @Test
     void getMaxAge_returnsCorrectValue() {
-        assertEquals(25, zebra.getMaxAge()); // Zebra-specific value
+        assertEquals(30, zebra.getMaxAge()); // Zebra-specific value
     }
 
     @Test
     void getSize_returnsCorrectValue() {
-        assertEquals(50, zebra.getSize()); // Zebra-specific value
+        assertEquals(52, zebra.getSize()); // Zebra-specific value
     }
 
     @Test
     void getSellPrice_returnsCorrectValue() {
-        assertEquals(100, zebra.getSellPrice()); // Zebra-specific value
+        assertEquals(50, zebra.getSellPrice()); // Zebra-specific value
     }
 
     @SuppressWarnings("unchecked")
