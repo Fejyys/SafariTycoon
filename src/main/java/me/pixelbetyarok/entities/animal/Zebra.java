@@ -26,7 +26,19 @@ public class Zebra extends Herbivore {
         return 30;
     }
 
-    private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/animal/herbivore/Zebra.png")).toString());
+    public static Image IMAGE; // Changed from private static final
+
+    static { // Added static initializer block
+        try {
+            IMAGE = new Image(
+                    Objects.requireNonNull(Zebra.class.getResource("/assets/graphics/animal/herbivore/Zebra.png"))
+                            .toString());
+        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {
+            System.err.println("Error loading Zebra image: " + e.getMessage());
+            IMAGE = null; // Or a placeholder image
+        }
+    }
+
     @Override
     protected Image getImage() {
         return IMAGE;
