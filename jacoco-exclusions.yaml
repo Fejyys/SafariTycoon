@@ -3,8 +3,9 @@
 
 # Exclude all createView and getView methods in any class
 - excludes:
-    - '**.createView'
-    - '**.getView'
-    - '**.setView'
-    - '**.view*'
-    - '**.*View*'
+      - "**.createView"
+      - "**.getView"
+      - "**.setView"
+      - "**.view*"
+      - "**.*View*"
+      - "me.pixelbetyarok.ui.*"
