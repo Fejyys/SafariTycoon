@@ -59,21 +59,24 @@ public class Engine implements Serializable {
     private boolean herbivoresChanged = false;
     private boolean carnivoresChanged = false;
     private boolean moneychanged = false;
-    private boolean gameWon = false;
-    private boolean gameLost = false;
+    private GameResult gameResult;
 
-    private static final HashMap<String, Integer> winConditions = new HashMap<>() {{
-        put("visitors", 80);
-        put("herbivores", 20);
-        put("carnivores", 20);
-        put("money", 50000);
-    }};
-    private static final HashMap<Difficulty, Integer> difficultyWinTimes = new HashMap<>() {{
-        put(Difficulty.EASY, 3);
-        put(Difficulty.MEDIUM, 6);
-        put(Difficulty.HARD, 12);
-        put(null, 0);
-    }};
+    private static final HashMap<String, Integer> winConditions = new HashMap<>() {
+        {
+            put("visitors", 80);
+            put("herbivores", 20);
+            put("carnivores", 20);
+            put("money", 50000);
+        }
+    };
+    private static final HashMap<Difficulty, Integer> difficultyWinTimes = new HashMap<>() {
+        {
+            put(Difficulty.EASY, 3);
+            put(Difficulty.MEDIUM, 6);
+            put(Difficulty.HARD, 12);
+            put(null, 0);
+        }
+    };
 
     // endregion
 
@@ -94,9 +97,8 @@ public class Engine implements Serializable {
         speed = GameSpeed.HOUR;
         satisfaction = 0.5;
         lastFifty = new LinkedList<>();
-        for (int i = 0; i < 50; i++)
-        {
-         lastFifty.add(50);
+        for (int i = 0; i < 50; i++) {
+            lastFifty.add(50);
         }
         entranceFee = 50;
         entrance = map.getEntrance();
@@ -105,50 +107,52 @@ public class Engine implements Serializable {
     }
 
     private static Engine instance;
-    public static void createInstance(String gameName, Difficulty difficulty, long seed)
-    {
+
+    public static void createInstance(String gameName, Difficulty difficulty, long seed) {
         instance = new Engine(seed);
         instance.DIFFICULTY = difficulty;
         instance.gameName = gameName;
-        instance.money = new Money(12500-1250*difficulty.getModifier());
+        instance.money = new Money(12500 - 1250 * difficulty.getModifier());
     }
+
     public static Engine getInstance() {
-        if(instance == null)
+        if (instance == null)
             throw new IllegalStateException("Engine has not been created");
         return instance;
     }
+
     public static void setDeserializedInstance(Engine instance) {
         Engine.instance = instance;
     }
 
     public void initViewAfterDeserialization() {
-        for(ArrayList<Tile> row : map.getTiles()) {
-            for(Tile tile : row) {
+        for (ArrayList<Tile> row : map.getTiles()) {
+            for (Tile tile : row) {
                 tile.updateView("");
             }
         }
-        for(Group group : groups) {
-            for(Animal animal : group.getAnimals()) {
+        for (Group group : groups) {
+            for (Animal animal : group.getAnimals()) {
                 animal.createView();
                 GameMenuController.getInstance().getEntityPane().getChildren().add(animal.getView());
             }
         }
-        for(Poacher poacher : poachers) {
+        for (Poacher poacher : poachers) {
             poacher.createView();
             GameMenuController.getInstance().getEntityPane().getChildren().add(poacher.getView());
         }
-        for(Ranger ranger : rangers) {
+        for (Ranger ranger : rangers) {
             ranger.createView();
             GameMenuController.getInstance().getEntityPane().getChildren().add(ranger.getView());
         }
-        for(Jeep jeep : jeeps) {
+        for (Jeep jeep : jeeps) {
             jeep.createView();
             GameMenuController.getInstance().getEntityPane().getChildren().add(jeep.getView());
         }
     }
 
     public void buyLand(Tile tile, Nature nature) {
-        if(tile.getNature() != nature && tile != entrance && tile != exit) {
+        if (tile.getNature() != nature && tile != entrance && tile != exit) {
             switch (nature) {
                 case Nature.GRASS -> {
                     if (money.moreThanOrEqual(300)) {
@@ -186,10 +190,8 @@ public class Engine implements Serializable {
         }
         validPaths = checkForValidPaths(entrance);
         getInstance().hasValidPaths = !getInstance().getValidPaths().isEmpty();
-        if(!hasValidPaths)
-        {
-            for(Jeep jeep : jeeps)
-            {
+        if (!hasValidPaths) {
+            for (Jeep jeep : jeeps) {
                 jeep.handleSatisfactions();
                 despawn(jeep);
             }
@@ -197,8 +199,7 @@ public class Engine implements Serializable {
         }
     }
 
-    public static ArrayList<ArrayList<Point>> checkForValidPaths(Tile startpos)
-    {
+    public static ArrayList<ArrayList<Point>> checkForValidPaths(Tile startpos) {
         ArrayList<ArrayList<Point>> validPaths = new ArrayList<>();
         boolean[][] visited = new boolean[MAP_WIDTH][MAP_HEIGHT];
 
@@ -207,57 +208,52 @@ public class Engine implements Serializable {
         dfs(map, startpos.getPosX(), startpos.getPosY(), visited, currentPath, validPaths);
         return validPaths;
     }
-    private static void dfs(ArrayList<ArrayList<Tile>> map, int x, int y, boolean[][] visited, ArrayList<Point> currentPath, ArrayList<ArrayList<Point>> validPaths)
-    {
-        if(x < 0 || y < 0 || x >= MAP_WIDTH || y >= MAP_HEIGHT || visited[x][y] || map.get(y).get(x).getNature() != Nature.ROAD)
-        {
+
+    private static void dfs(ArrayList<ArrayList<Tile>> map, int x, int y, boolean[][] visited,
+            ArrayList<Point> currentPath, ArrayList<ArrayList<Point>> validPaths) {
+        // Corrected boundary checks to use map dimensions
+        if (y < 0 || y >= map.size() || x < 0 || x >= map.get(y).size() || visited[x][y]
+                || map.get(y).get(x).getNature() != Nature.ROAD) {
             return;
         }
         currentPath.add(new Point(x, y));
         visited[x][y] = true;
 
-        if(x == Engine.getInstance().getMap().getExit().getPosX() && y == Engine.getInstance().getMap().getExit().getPosY())
-        {
+        if (x == Engine.getInstance().getMap().getExit().getPosX()
+                && y == Engine.getInstance().getMap().getExit().getPosY()) {
             validPaths.add(new ArrayList<>(currentPath));
-        }
-        else
-        {
-            dfs(map,x+1,y,visited,currentPath,validPaths);
-            dfs(map, x-1,y,visited,currentPath,validPaths);
-            dfs(map,x,y-1,visited,currentPath,validPaths);
-            dfs(map,x,y+1,visited,currentPath,validPaths);
+        } else {
+            dfs(map, x + 1, y, visited, currentPath, validPaths);
+            dfs(map, x - 1, y, visited, currentPath, validPaths);
+            dfs(map, x, y - 1, visited, currentPath, validPaths);
+            dfs(map, x, y + 1, visited, currentPath, validPaths);
         }
 
         currentPath.removeLast();
         visited[x][y] = false;
 
     }
+
     // region functions
-    public int gameOverCondition(Difficulty difficulty) {
-        if(gameLost){
-            return 2;
-        }
-        if(gameWon){
-            return 1;
-        }
+    public GameResult gameOverCondition(Difficulty difficulty) {
+        if (gameResult != null)
+            return gameResult;
         if ((money.getMoney() <= 0 || (herbivores == 0 && carnivores == 0))
                 && herbivoresChanged && carnivoresChanged && moneychanged) {
-            gameLost = true;
-            return 2;
+            gameResult = GameResult.LOSE;
+        } else if (winningMonths >= difficultyWinTimes.get(difficulty)) {
+            gameResult = GameResult.WIN;
         }
-        if (winningMonths >= difficultyWinTimes.get(difficulty)) {
-            gameWon = true;
-            return 1;
-        }
-        return 0;
+        return gameResult;
     }
 
-    public void winningMonthCounter(int herbivores, int carnivores, GregorianCalendar oldCalendar, GregorianCalendar newCalendar){
+    public void winningMonthCounter(int herbivores, int carnivores, GregorianCalendar oldCalendar,
+            GregorianCalendar newCalendar) {
         winLevelsKeptIndex = winLevelsKeptIndex && money.getMoney() >= winConditions.get("money") &&
                 visitors >= winConditions.get("visitors") && herbivores >= winConditions.get("herbivores") &&
                 carnivores >= winConditions.get("carnivores");
-        if(oldCalendar.get(Calendar.DAY_OF_YEAR) != newCalendar.get(Calendar.DAY_OF_YEAR)) {
-            if (winLevelsKeptIndex){
+        if (oldCalendar.get(Calendar.DAY_OF_YEAR) != newCalendar.get(Calendar.DAY_OF_YEAR)) {
+            if (winLevelsKeptIndex) {
                 winningMonths++;
             } else {
                 winningMonths = 0;
@@ -268,7 +264,7 @@ public class Engine implements Serializable {
 
     public int animalTypeCount(Class<? extends Animal> animalType) {
         int count = 0;
-        for (Group group : groups){
+        for (Group group : groups) {
             if (group.getAnimalType().equals(animalType)) {
                 count += group.getAnimals().size();
             }
@@ -328,10 +324,10 @@ public class Engine implements Serializable {
         this.visitors--;
     }
 
-    public Difficulty getDifficulty()
-    {
+    public Difficulty getDifficulty() {
         return DIFFICULTY;
     }
+
     public void setSpeed(GameSpeed speed) {
         this.speed = speed;
     }
@@ -340,15 +336,17 @@ public class Engine implements Serializable {
         return map;
     }
 
-    public GameSpeed getGameSpeed() { return speed; }
+    public GameSpeed getGameSpeed() {
+        return speed;
+    }
 
     public long getSeed() {
         return seed;
     }
 
-    public void onUpdate(double tpf)
-    {
-        if(speed == GameSpeed.PAUSE) return;
+    public void onUpdate(double tpf) {
+        if (speed == GameSpeed.PAUSE)
+            return;
         double newTime = time + tpf * speed.getModifier();
         Date oldDate = new Date((long) (time * 24 * 60 * 60 * 1000));
         Date newDate = new Date((long) (newTime * 24 * 60 * 60 * 1000));
@@ -357,17 +355,16 @@ public class Engine implements Serializable {
         GregorianCalendar newCalendar = new GregorianCalendar();
         newCalendar.setTime(newDate);
 
-
-        if(oldCalendar.get(Calendar.DAY_OF_YEAR) != newCalendar.get(Calendar.DAY_OF_YEAR)) {
-            for(Group group : groups) {
-                for(Animal animal : group.getAnimals()) {
-                    if(animal.handleNeeds()) continue;
+        if (oldCalendar.get(Calendar.DAY_OF_YEAR) != newCalendar.get(Calendar.DAY_OF_YEAR)) {
+            for (Group group : groups) {
+                for (Animal animal : group.getAnimals()) {
+                    if (animal.handleNeeds())
+                        continue;
                     animal.die();
                 }
             }
-            if(hasValidPaths && !tourists.isEmpty())
-            {
-                if(jeepAmount > jeeps.size()) {
+            if (hasValidPaths && !tourists.isEmpty()) {
+                if (jeepAmount > jeeps.size()) {
                     spawn("jeep", entrance.getPosX(), entrance.getPosY());
                     Jeep jeep = jeeps.getLast();
                     for (int i = 0; i < 4 && !tourists.isEmpty(); i++) {
@@ -376,60 +373,57 @@ public class Engine implements Serializable {
                 }
             }
         }
-        if(oldCalendar.get(Calendar.WEEK_OF_YEAR) != newCalendar.get(Calendar.WEEK_OF_YEAR))
-        {
-            if(jeepAmount > 0 && Math.random() > (1-satisfaction)*entranceFee/100.) {
+        if (oldCalendar.get(Calendar.WEEK_OF_YEAR) != newCalendar.get(Calendar.WEEK_OF_YEAR)) {
+            if (jeepAmount > 0 && Math.random() > (1 - satisfaction) * entranceFee / 100.) {
                 tourists.add(new Tourist(entranceFee));
             }
         }
-        if(oldCalendar.get(Calendar.MONTH) != newCalendar.get(Calendar.MONTH)) {
+        if (oldCalendar.get(Calendar.MONTH) != newCalendar.get(Calendar.MONTH)) {
             int salary = Ranger.getSalary();
-            for(Ranger ranger : rangers)
-            {
-                if(!getMoney().moreThanOrEqual(salary))
-                {
-                 removedRangers.add(ranger);
-                }
-                else
-                {
+            for (Ranger ranger : rangers) {
+                if (!getMoney().moreThanOrEqual(salary)) {
+                    removedRangers.add(ranger);
+                } else {
                     getMoney().changeMoney(-salary);
                 }
             }
-            // if(Math.random() > 0.95) spawn("poacher",0,0); // 5% chance for Poacher spawning each month.
+            if (Math.random() > 0.95)
+                spawn("poacher", 0, 0); // 5% chance for Poacher spawning each month.
         }
-        if(oldCalendar.get(Calendar.YEAR) != newCalendar.get(Calendar.YEAR)) {
-            for(Group group : groups) {
-                for(Animal animal : group.getAnimals()) {
-                    if(animal.increaseAge()) continue;
+        if (oldCalendar.get(Calendar.YEAR) != newCalendar.get(Calendar.YEAR)) {
+            for (Group group : groups) {
+                for (Animal animal : group.getAnimals()) {
+                    if (animal.increaseAge())
+                        continue;
                     animal.die();
                 }
 
             }
         }
         HashSet<Jeep> arrivedJeeps = new HashSet<>();
-        for(Jeep jeep : jeeps)
-        {
-            if(jeep.onUpdate(tpf) && hasValidPaths)
-            {
+        for (Jeep jeep : jeeps) {
+            if (jeep.onUpdate(tpf) && hasValidPaths) {
                 arrivedJeeps.add(jeep);
             }
-        };
-        for(Jeep jeep : arrivedJeeps)
-        {
+        }
+        ;
+        for (Jeep jeep : arrivedJeeps) {
             jeeps.remove(jeep);
             jeep.handleSatisfactions();
             despawn(jeep);
         }
-        for(Group group : new ArrayList<>(groups)) group.onUpdate(tpf);
-        for(Poacher poacher : new ArrayList<>(poachers)) poacher.onUpdate(tpf);
-        for(Ranger ranger : new ArrayList<>(rangers)) ranger.onUpdate(tpf);
+        for (Group group : new ArrayList<>(groups))
+            group.onUpdate(tpf);
+        for (Poacher poacher : new ArrayList<>(poachers))
+            poacher.onUpdate(tpf);
+        for (Ranger ranger : new ArrayList<>(rangers))
+            ranger.onUpdate(tpf);
 
-        for(Animal animal : removedAnimals) {
+        for (Animal animal : removedAnimals) {
             animal.getGroup().removeAnimal(animal);
             despawn(animal);
         }
-        for(Ranger ranger : removedRangers)
-        {
+        for (Ranger ranger : removedRangers) {
             rangers.remove(ranger);
             despawn(ranger);
         }
@@ -449,31 +443,35 @@ public class Engine implements Serializable {
 
         winningMonthCounter(herbivores, carnivores, oldCalendar, newCalendar);
 
-        switch (gameOverCondition(DIFFICULTY)){
-            case 0 -> {}
-            case 1 -> {System.out.println("WIN !!");}
-            case 2 -> {System.out.println("LOSE !!");}
-            default -> {}
+        // Handle null result from gameOverCondition
+        GameResult currentResult = gameOverCondition(DIFFICULTY);
+        if (currentResult != null) {
+            switch (currentResult) {
+                case WIN:
+                    // GameMenuController.getInstance().showWinScreen();
+                    break;
+                case LOSE:
+                    // GameMenuController.getInstance().showLoseScreen();
+                    break;
+            }
         }
     }
 
-    public void addToRemovedAnimals(Animal animal)
-    {
+    public void addToRemovedAnimals(Animal animal) {
         removedAnimals.add(animal);
     }
-    public void buyJeep()
-    {
-     if(money.moreThanOrEqual(250) && jeepAmount < 15)
-     {
-         money.changeMoney(-250);
-         jeepAmount++;
-     }
+
+    public void buyJeep() {
+        if (money.moreThanOrEqual(250) && jeepAmount < 15) {
+            money.changeMoney(-250);
+            jeepAmount++;
+        }
     }
 
     public EntityLogic spawn(String entityName, int coordX, int coordY) {
         Point spawnPosition = new Point(coordX, coordY);
         EntityLogic spawnedEntity = null;
-        switch(entityName) {
+        switch (entityName) {
             case "elephant":
                 spawnedEntity = new Elephant(spawnPosition);
                 break;
@@ -509,7 +507,8 @@ public class Engine implements Serializable {
             case Ranger ranger -> rangers.add(ranger);
             case Poacher poacher -> poachers.add(poacher);
             case Jeep jeep -> jeeps.add(jeep);
-            default -> {}
+            default -> {
+            }
         }
         GameMenuController.getInstance().getEntityPane().getChildren().add(spawnedEntity.getView());
         return spawnedEntity;
@@ -519,57 +518,79 @@ public class Engine implements Serializable {
         GameMenuController.getInstance().getEntityPane().getChildren().remove(entity.getView());
     }
 
-    public void buyEntity(Tile tile, CursorOption cursorBehaviour)
-    {
+    public void buyEntity(Tile tile, CursorOption cursorBehaviour) {
         int cost = 0;
         String entityName = "";
         int coordX = tile.getPosX();
         int coordY = tile.getPosY();
-        switch(cursorBehaviour) {
-            case LION -> {cost = 150; entityName = "lion";}
-            case HYENA -> {cost = 125; entityName = "hyena";}
-            case GEPARD -> {cost = 100; entityName = "gepard";}
-            case ELEPHANT -> {cost = 150; entityName = "elephant";}
-            case GIRAFFE -> {cost = 125; entityName = "giraffe";}
-            case ZEBRA -> {cost = 100; entityName = "zebra";}
-            case RANGER -> {cost = 250; entityName = "ranger";}
+        switch (cursorBehaviour) {
+            case LION -> {
+                cost = 150;
+                entityName = "lion";
+            }
+            case HYENA -> {
+                cost = 125;
+                entityName = "hyena";
+            }
+            case GEPARD -> {
+                cost = 100;
+                entityName = "gepard";
+            }
+            case ELEPHANT -> {
+                cost = 150;
+                entityName = "elephant";
+            }
+            case GIRAFFE -> {
+                cost = 125;
+                entityName = "giraffe";
+            }
+            case ZEBRA -> {
+                cost = 100;
+                entityName = "zebra";
+            }
+            case RANGER -> {
+                cost = 250;
+                entityName = "ranger";
+            }
+            default -> {
+                // Handle other cases, e.g., do nothing or throw an exception
+                // For now, do nothing to satisfy compiler for exhaustive switch
+                return; // Or set entityName to something that spawn handles gracefully or throws
+            }
         }
-        if(money.moreThanOrEqual(cost)) {
+        if (money.moreThanOrEqual(cost)) {
             spawn(entityName, coordX, coordY);
             money.changeMoney(-cost);
         }
     }
 
-    public void sellEntity(CursorOption cursorBehaviour)
-    {
+    public void sellEntity(CursorOption cursorBehaviour) {
 
     }
+
     public ArrayList<ArrayList<Point>> getValidPaths() {
         return validPaths;
     }
-    public void setEntranceFee(int value)
-    {
+
+    public void setEntranceFee(int value) {
         entranceFee = value;
     }
 
-    public void removeJeep(Jeep jeep)
-    {
+    public void removeJeep(Jeep jeep) {
         jeeps.remove(jeep);
         despawn(jeep);
     }
-    public void addToRemovedGroups(Group group)
-    {
+
+    public void addToRemovedGroups(Group group) {
         removedGroups.add(group);
     }
-    public void addToSatisfaction(int sat)
-    {
-    lastFifty.poll();
-    lastFifty.push(sat);
-    satisfaction = lastFifty.stream().mapToDouble(n -> n / 100.).sum();
-    satisfaction /= 50.;
-    GameMenuController.getInstance().updateSatisfaction(satisfaction);
+
+    public void addToSatisfaction(int sat) {
+        lastFifty.poll();
+        lastFifty.add(sat); // Changed from push(sat) to add(sat) for correct sliding window
+        satisfaction = lastFifty.stream().mapToDouble(n -> n / 100.).sum();
+        satisfaction /= 50.;
+        GameMenuController.getInstance().updateSatisfaction(satisfaction);
     }
 
 }
-
-

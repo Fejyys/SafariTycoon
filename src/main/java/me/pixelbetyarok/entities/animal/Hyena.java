@@ -19,48 +19,46 @@ public class Hyena extends Carnivore {
     // region functions
     // TODO: Add functions
     // endregion
-    
-    // region Purchasable
-    @Override
-    public void buy() {
-        // TODO: implement buy
-    }
-
-    @Override
-    public void sell() {
-        // TODO: implement sell
-    }
 
     // endregion
-    public static Class<? extends Carnivore> fromString(String string)
-    {
-        if(string.equals("hyena"))
-        {
+    public static Class<? extends Carnivore> fromString(String string) {
+        if (string.equals("hyena")) {
             return Hyena.class;
         }
         return null;
     }
+
     // region Getters and Setters
-    public int getMaxAge()
-    {
+    public int getMaxAge() {
         return 12;
     }
 
-    private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/animal/carnivore/Hyena.png")).toString());
+    public static Image IMAGE;
+
+    static {
+        try {
+            IMAGE = new Image(
+                    Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/animal/carnivore/Hyena.png"))
+                            .toString());
+        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {
+            IMAGE = null;
+        }
+    }
+
     @Override
     protected Image getImage() {
         return IMAGE;
     }
+
     @Override
     protected int getSize() {
         return 40;
     }
 
     @Override
-    protected int getSellPrice()
-    {
+    protected int getSellPrice() {
         return 60;
     }
     // endregion
-    
+
 }

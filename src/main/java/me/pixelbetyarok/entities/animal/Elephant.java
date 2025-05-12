@@ -13,40 +13,40 @@ public class Elephant extends Herbivore {
     public Elephant(Point position) {
         super(position);
     }
+
     // endregion
-    public int getMaxAge()
-    {
+    public int getMaxAge() {
         return 25;
     }
     // region functions
     // endregion
 
-    // region Purchasable
-    @Override
-    public void buy() {
-        // TODO: implement buy
-    }
-
-    @Override
-    public void sell() {
-        // TODO: implement sell
-    }
-    // endregion
-
     // region Getters and Setters
-    private static final Image IMAGE = new Image(Objects.requireNonNull(Elephant.class.getResource("/assets/graphics/animal/herbivore/Elephant.png")).toString());
+
+    public static Image IMAGE;
+
+    static {
+        try {
+            IMAGE = new Image(
+                    Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/animal/herbivore/Elephant.png"))
+                            .toString());
+        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {
+            IMAGE = null;
+        }
+    }
+
     @Override
     protected Image getImage() {
         return IMAGE;
     }
+
     @Override
     protected int getSize() {
         return 64;
     }
 
     @Override
-    protected int getSellPrice()
-    {
+    protected int getSellPrice() {
         return 75;
     }
     // endregion

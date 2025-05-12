@@ -20,19 +20,7 @@ public class Giraffe extends Herbivore {
     // region functions
     // TODO: Add functions
     // endregion
-    
-    // region Purchasable
-    @Override
-    public void buy() {
-        // TODO: implement buy
-    }
 
-    @Override
-    public void sell() {
-        // TODO: implement sell
-    }
-
-    // endregion
 
     // region Getters and Setters
     public int getMaxAge()
@@ -40,7 +28,18 @@ public class Giraffe extends Herbivore {
         return 25;
     }
 
-    private static final Image IMAGE = new Image(Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/animal/herbivore/Giraffe.png")).toString());
+    public static Image IMAGE;
+
+    static {
+        try {
+            IMAGE = new Image(
+                    Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/animal/herbivore/Giraffe.png"))
+                            .toString());
+        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {
+            IMAGE = null;
+        }
+    }
+
     @Override
     protected Image getImage() {
         return IMAGE;

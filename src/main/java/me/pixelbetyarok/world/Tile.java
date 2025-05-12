@@ -3,7 +3,6 @@ package me.pixelbetyarok.world;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import me.pixelbetyarok.entities.EntityLogic;
-import me.pixelbetyarok.interfaces.Purchasable;
 
 import java.io.Serializable;
 import java.util.ArrayList;
