@@ -90,7 +90,6 @@ public class Group implements Serializable {
 
     public void onUpdate(double tpf)
     {
-        System.out.println(currentAction);
         if(resttime > 0)
         {
             resttime -= tpf * Engine.getInstance().getGameSpeed().getModifier();
