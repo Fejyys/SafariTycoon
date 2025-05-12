@@ -14,18 +14,17 @@ public abstract class Carnivore extends Animal {
 
 
     // region functions
-    private void hunt(Herbivore herbivore) {
-        // TODO: implement hunt
-    }
-
     @Override
     protected void handleOpposing(EntityLogic entity) {
         if(entity instanceof Herbivore && hunger < 300)
         {
-         // group.designateTarget(entity);
+            group.designateHuntTarget((Herbivore) entity);
+         if(entity.distanceTo(this) < 6)
+         {
+             group.caught(entity);
+         }
         }
     }
-
     public static Class<? extends Carnivore> fromString(String string)
     {
         return null;

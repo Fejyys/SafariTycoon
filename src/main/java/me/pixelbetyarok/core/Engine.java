@@ -395,7 +395,7 @@ public class Engine implements Serializable {
                     getMoney().changeMoney(-salary);
                 }
             }
-            if(Math.random() > 0.95) spawn("poacher",0,0); // 5% chance for Poacher spawning each month.
+            // if(Math.random() > 0.95) spawn("poacher",0,0); // 5% chance for Poacher spawning each month.
         }
         if(oldCalendar.get(Calendar.YEAR) != newCalendar.get(Calendar.YEAR)) {
             for(Group group : groups) {

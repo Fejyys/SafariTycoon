@@ -38,10 +38,7 @@ public abstract class Herbivore extends Animal {
     protected void handleOpposing(EntityLogic entity) {
         if(entity instanceof Carnivore)
         {
-            Point entpos = entity.getTilePosition();
-            Point dist = entpos.directionTo(this.getTilePosition());
-            Point dest = entpos.add(Point.negate(dist));
-            group.flee(dest);
+            group.addDecision(Decision.FLEE);
         }
     }
 

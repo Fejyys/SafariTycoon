@@ -32,7 +32,7 @@ public abstract class Animal extends EntityLogic implements Purchasable {
         super(position);
         age = 0;
         baseSpeed = 2;
-        hunger = maxNeeds;
+        hunger = 200;
         thirst = maxNeeds;
 
         this.group = new Group(this);
@@ -178,6 +178,10 @@ public abstract class Animal extends EntityLogic implements Purchasable {
 
     public double getThirst() {return thirst;}
 
+    public void fillHunger()
+    {
+        hunger = maxNeeds;
+    }
     // TODO: Add getters and setters
     // endregion
 }

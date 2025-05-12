@@ -65,6 +65,15 @@ public abstract class EntityLogic implements Serializable {
         view.getChildren().add(imageView);
     }
 
+
+    public double distanceTo(EntityLogic other)
+    {
+     double distance = 0;
+     double dx = this.posX - other.posX;
+     double dy = this.posY - other.posY;
+     distance = Math.sqrt(dx * dx + dy * dy);
+     return distance;
+    }
     public Pane getView() {
         return view;
     }
@@ -200,8 +209,6 @@ public abstract class EntityLogic implements Serializable {
     //getters and setters
 
     public Point getPosition() { return position; }
-
-    public int getSightRange() { return sightRange; }
 
     //end getters and setters
 }
