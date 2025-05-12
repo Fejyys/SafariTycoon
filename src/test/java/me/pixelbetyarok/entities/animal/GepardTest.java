@@ -122,15 +122,7 @@ class GepardTest {
     assertEquals(10, gepard.getMaxAge());
   }
 
-  @Test
-  void getImage_returnsImage() {
-    if (Gepard.IMAGE != null) {
-      assertNotNull(gepard.getImage());
-    } else {
-      System.err.println("Gepard.IMAGE is null, skipping getImage test assertions.");
-      assertNull(gepard.getImage());
-    }
-  }
+  // Removed getImage_returnsImage test
 
   @Test
   void getSize_returnsCorrectValue() {

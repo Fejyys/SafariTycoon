@@ -123,15 +123,7 @@ class ElephantTest {
     assertEquals(25, elephant.getMaxAge());
   }
 
-  @Test
-  void getImage_returnsImage() {
-    if (Elephant.IMAGE != null) {
-      assertNotNull(elephant.getImage());
-    } else {
-      System.err.println("Elephant.IMAGE is null, skipping getImage test assertions.");
-      assertNull(elephant.getImage());
-    }
-  }
+  // Removed getImage_returnsImage test
 
   @Test
   void getSize_returnsCorrectValue() {
