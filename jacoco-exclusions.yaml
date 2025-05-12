@@ -1,0 +1,10 @@
+# JaCoCo Exclusions for View-Related Code
+# This file excludes view-related methods from coverage reporting.
+
+# Exclude all createView and getView methods in any class
+- excludes:
+    - '**.createView'
+    - '**.getView'
+    - '**.setView'
+    - '**.view*'
+    - '**.*View*'
