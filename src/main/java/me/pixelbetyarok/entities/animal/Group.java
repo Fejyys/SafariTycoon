@@ -102,10 +102,10 @@ public class Group implements Serializable {
                     act(Decision.WANDER);
                     break;
                 case FLEE:
-
-                    //if(safe) addDecision(Decision.REST);
+                    currentAction = Decision.REST;
+                    resttime = 10;
+                    addDecision(Decision.WANDER);
                     break;
-                    // check if necessary to still flee, if not then continue with next in decisions
                 case HUNGER:
                     boolean full = true;
                     for(Animal animal : animals)
@@ -202,7 +202,12 @@ public class Group implements Serializable {
             }
             case FLEE ->
             {
-                // TODO: Implement vision, then implement running away based on vision.
+                for(Animal animal : animals)
+                {
+                    Random rand = new Random();
+                    Point target = new Point(rand.nextInt(0,Engine.MAP_WIDTH),rand.nextInt(0,Engine.MAP_HEIGHT) );
+                    animal.setTarget(target);
+                }
             }
             case HUNGER ->
             {
@@ -233,7 +238,10 @@ public class Group implements Serializable {
             }
             case REST -> {
                 Random rand = new Random();
+                if(rand.nextDouble() < 0.1)
+                {
                 breed();
+                }
                 resttime = 20;
             }
         }
@@ -249,6 +257,14 @@ public class Group implements Serializable {
             animal.removeGroup();
             addAnimal(animal);
         }
+    }
+
+
+    public void flee(Point destination)
+    {
+        setCenter(destination);
+        addDecision(Decision.FLEE);
+
     }
 
 }
