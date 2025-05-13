@@ -44,5 +44,17 @@ public abstract class Carnivore extends Animal {
     public Decision getFoodDecision() {
         return Decision.HUNT;
     }
+
+        /**
+     * Converts a string representation to a Carnivore class type.
+     * Currently returns null, to be implemented by subclasses.
+     *
+     * @param string The string representation of the carnivore type
+     * @return The class type of the carnivore, or null if not implemented
+     */
+    public static Class<? extends Carnivore> fromString(String string) {
+        return null;
+    };
+
     // endregion
 }

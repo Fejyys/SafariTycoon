@@ -28,7 +28,12 @@ public class Lion extends Carnivore {
     }
 
     public static Image IMAGE = null;
-
+    public static Class<? extends Carnivore> fromString(String string) {
+        if (string.equals("lion")) {
+            return Lion.class;
+        }
+        return null;
+    }
     static {
         try {
             IMAGE = new Image(

@@ -26,7 +26,12 @@ public class Hyena extends Carnivore {
     public int getMaxAge() {
         return 12;
     }
-
+    public static Class<? extends Carnivore> fromString(String string) {
+        if (string.equals("hyena")) {
+            return Hyena.class;
+        }
+        return null;
+    }
     public static Image IMAGE = null;
 
     static {

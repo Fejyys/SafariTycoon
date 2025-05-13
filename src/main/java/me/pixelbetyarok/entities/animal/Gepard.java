@@ -21,7 +21,12 @@ public class Gepard extends Carnivore {
         super(position);
     }
     // endregion
-
+    public static Class<? extends Carnivore> fromString(String string) {
+        if (string.equals("gepard")) {
+            return Gepard.class;
+        }
+        return null;
+    }
     // region Getters and Setters
     public int getMaxAge() {
         return 10;

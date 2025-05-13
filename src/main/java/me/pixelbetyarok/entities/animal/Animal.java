@@ -232,5 +232,10 @@ public abstract class Animal extends EntityLogic {
         this.group = group;
     }
 
+    public int getAge() {
+        return age;
+    }
+
+
 // endregion
 }
