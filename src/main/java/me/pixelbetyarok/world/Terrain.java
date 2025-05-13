@@ -6,7 +6,7 @@ import java.io.Serializable;
 import java.net.URL;
 import java.util.Objects;
 
-public enum Terrain implements Serializable {
+public enum Terrain {
     PLAIN(Objects.requireNonNull(Terrain.class.getResource("/textures/terrain/plain.png"))),
     HILL(Objects.requireNonNull(Terrain.class.getResource("/textures/terrain/hill.png"))),
     MOUNTAIN(Objects.requireNonNull(Terrain.class.getResource("/textures/terrain/mountain.png")));

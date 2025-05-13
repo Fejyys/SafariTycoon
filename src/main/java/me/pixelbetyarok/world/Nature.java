@@ -6,7 +6,7 @@ import java.io.Serializable;
 import java.net.URL;
 import java.util.Objects;
 
-public enum Nature implements Serializable {
+public enum Nature {
     EMPTY(Objects.requireNonNull(Nature.class.getResource("/textures/nature/empty.png"))),
     GRASS(Objects.requireNonNull(Nature.class.getResource("/textures/nature/grass.png"))),
     BUSH(Objects.requireNonNull(Nature.class.getResource("/textures/nature/bush.png"))),
