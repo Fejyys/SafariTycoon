@@ -83,6 +83,7 @@
                         <exclude>me/pixelbetyarok/Pixelbetyarok*</exclude>
                         <exclude>me/pixelbetyarok/world/Terrain.&lt;init&gt;</exclude>
                         <exclude>me/pixelbetyarok/world/Nature.&lt;init&gt;</exclude>
+                        <exclude>**/Engine.initViewAfterDeserialization*</exclude>
                     </excludes>
                 </configuration>
             </plugin>

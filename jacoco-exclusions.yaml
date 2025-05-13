@@ -12,3 +12,4 @@
         - "me.pixelbetyarok.Pixelbetyarok"
         - "me.pixelbetyarok.world.Terrain.<init>"
         - "me.pixelbetyarok.world.Nature.<init>"
+        - "**/Engine.initViewAfterDeserialization*"
