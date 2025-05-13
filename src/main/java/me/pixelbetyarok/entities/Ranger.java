@@ -38,16 +38,6 @@ public class Ranger extends EntityLogic {
     }
     // endregion
 
-    // region functions
-    public void patrol() {
-        // TODO: Implement patrol
-    }
-
-    private void leaveIfNoSalary() {
-        // TODO: Implement leaveIfNoSalary
-    }
-    // endregion
-
     public void createView() {
         super.createView();
         getView().addEventHandler(MouseEvent.MOUSE_CLICKED, e -> {
