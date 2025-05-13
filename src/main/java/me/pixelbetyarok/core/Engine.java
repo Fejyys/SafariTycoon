@@ -4,6 +4,7 @@ import me.pixelbetyarok.entities.*;
 import me.pixelbetyarok.entities.animal.*;
 import me.pixelbetyarok.ui.CursorOption;
 import me.pixelbetyarok.ui.GameMenuController;
+import me.pixelbetyarok.ui.GameOverPopup;
 import me.pixelbetyarok.world.Map;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
@@ -74,7 +75,8 @@ public class Engine implements Serializable {
     private boolean herbivoresChanged = false;
     private boolean carnivoresChanged = false;
     private boolean moneychanged = false;
-    private GameResult gameResult;
+    private GameResult gameResult = null;
+    public static boolean continued = false;
 
     /** Win conditions for different game aspects */
     private static final HashMap<String, Integer> winConditions = new HashMap<>() {
@@ -552,15 +554,16 @@ public class Engine implements Serializable {
 
         winningMonthCounter(herbivores, carnivores, oldCalendar, newCalendar);
 
-        // Handle null result from gameOverCondition
         GameResult currentResult = gameOverCondition(DIFFICULTY);
-        if (currentResult != null) {
+        if (currentResult != null && !continued) {
             switch (currentResult) {
                 case WIN:
-                    // GameMenuController.getInstance().showWinScreen();
+                    GameOverPopup.show(true);
+                    gameResult = GameResult.WIN;
                     break;
                 case LOSE:
-                    // GameMenuController.getInstance().showLoseScreen();
+                    GameOverPopup.show(false);
+                    gameResult = GameResult.LOSE;
                     break;
             }
         }
