@@ -80,6 +80,7 @@
                         <exclude>**/animal/Animal.view*</exclude>
                         <exclude>**/ui/*</exclude>
                         <exclude>me/pixelbetyarok/ui/*</exclude>
+                        <exclude>me/pixelbetyarok/Pixelbetyarok*</exclude>
                     </excludes>
                 </configuration>
             </plugin>

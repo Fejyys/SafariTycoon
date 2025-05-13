@@ -99,16 +99,13 @@ public class Jeep extends EntityLogic {
     // endregion
 
     // region Getters and Setters
-    public static Image IMAGE;
+    public static Image IMAGE = null;
 
     static {
         try {
             IMAGE = new Image(Objects.requireNonNull(Jeep.class.getResource("/assets/graphics/jeep/Jeep_f_0_m_0.png"))
                     .toString());
-        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {
-            System.err.println("Error loading Jeep image: " + e.getMessage());
-            IMAGE = null;
-        }
+        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {}
     }
 
     @Override

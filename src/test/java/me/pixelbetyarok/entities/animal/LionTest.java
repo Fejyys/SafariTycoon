@@ -132,6 +132,18 @@ class LionTest {
         assertEquals(75, lion.getSellPrice()); // Lion-specific value
     }
 
+    @Test
+    void fromString_returnsLionClassForLionString() {
+        assertEquals(Lion.class, Lion.fromString("lion"));
+    }
+
+    @Test
+    void fromString_returnsNullForInvalidString() {
+        assertNull(Lion.fromString("gepard"));
+        assertNull(Lion.fromString("hyena"));
+        assertNull(Lion.fromString(""));
+    }
+
     @SuppressWarnings("unchecked")
     private <T> T getPrivateField(Object object, String fieldName) throws NoSuchFieldException, IllegalAccessException {
         Field field = Animal.class.getDeclaredField(fieldName);

@@ -46,16 +46,6 @@ public class Ranger extends EntityLogic {
     }
     // endregion
 
-    // region functions
-    public void patrol() {
-        // TODO: Implement patrol
-    }
-
-    private void leaveIfNoSalary() {
-        // TODO: Implement leaveIfNoSalary
-    }
-    // endregion
-
     public void createView() {
         super.createView();
         getView().addEventHandler(MouseEvent.MOUSE_CLICKED, e -> {
@@ -171,24 +161,14 @@ public class Ranger extends EntityLogic {
         return SALARY * Engine.getInstance().getDifficulty().getModifier();
     }
 
-    public static Image IMAGE;
+    public static Image IMAGE = null;
+
     static {
         try {
-            // Corrected to use Ranger.class for resource loading
             IMAGE = new Image(
-                    Objects.requireNonNull(Ranger.class.getResource("/assets/graphics/humans/Ranger.png")).toString());
-        } catch (RuntimeException e) {
-            if (e.getMessage() != null && (e.getMessage().contains("Internal graphics not initialized yet")
-                    || e.getMessage().contains("Toolkit not initialized"))) {
-                IMAGE = null;
-            } else {
-                throw e;
-            }
-        } catch (NoClassDefFoundError e) {
-            IMAGE = null;
-        } catch (ExceptionInInitializerError e) {
-            IMAGE = null;
-        }
+                    Objects.requireNonNull(Ranger.class.getResource("/assets/graphics/humans/Ranger.png"))
+                            .toString());
+        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {}
     }
 
     @Override

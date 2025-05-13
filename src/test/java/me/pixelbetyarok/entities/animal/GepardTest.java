@@ -134,6 +134,18 @@ class GepardTest {
         assertEquals(50, gepard.getSellPrice());
     }
 
+    @Test
+    void fromString_returnsGepardClassForGepardString() {
+        assertEquals(Gepard.class, Gepard.fromString("gepard"));
+    }
+
+    @Test
+    void fromString_returnsNullForInvalidString() {
+        assertNull(Gepard.fromString("lion"));
+        assertNull(Gepard.fromString("hyena"));
+        assertNull(Gepard.fromString(""));
+    }
+
     @SuppressWarnings("unchecked")
     private <T> T getPrivateField(Object object, String fieldName) throws NoSuchFieldException, IllegalAccessException {
         Field field = Animal.class.getDeclaredField(fieldName);

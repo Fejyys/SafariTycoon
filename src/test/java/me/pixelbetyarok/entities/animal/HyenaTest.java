@@ -132,6 +132,18 @@ class HyenaTest {
         assertEquals(60, hyena.getSellPrice()); // Hyena-specific value
     }
 
+    @Test
+    void fromString_returnsHyenaClassForHyenaString() {
+        assertEquals(Hyena.class, Hyena.fromString("hyena"));
+    }
+
+    @Test
+    void fromString_returnsNullForInvalidString() {
+        assertNull(Hyena.fromString("lion"));
+        assertNull(Hyena.fromString("gepard"));
+        assertNull(Hyena.fromString(""));
+    }
+
     @SuppressWarnings("unchecked")
     private <T> T getPrivateField(Object object, String fieldName) throws NoSuchFieldException, IllegalAccessException {
         Field field = Animal.class.getDeclaredField(fieldName);
