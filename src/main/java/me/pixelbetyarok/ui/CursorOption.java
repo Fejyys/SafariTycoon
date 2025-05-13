@@ -1,8 +1,10 @@
 package me.pixelbetyarok.ui;
 
-import java.io.Serializable;
-
-public enum CursorOption implements Serializable
+/**
+ * Represents the different cursor modes available in the game interface.
+ * Each option determines what action will occur when the player clicks on the game map.
+ */
+public enum CursorOption
 {
     ROAD,
     GRASS,
@@ -19,6 +21,12 @@ public enum CursorOption implements Serializable
     RANGER,
     NONE;
 
+    /**
+     * Converts a string value to the corresponding CursorOption enum.
+     *
+     * @param value The string representation of the cursor option
+     * @return The matching CursorOption enum value, or NONE if no match is found
+     */
     public static CursorOption toCursorOption(final String value)
     {
         return switch (value) {

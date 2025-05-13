@@ -2,17 +2,27 @@ package me.pixelbetyarok.world;
 
 import javafx.scene.image.Image;
 
-import java.io.Serializable;
 import java.net.URL;
 import java.util.Objects;
 
-public enum Terrain implements Serializable {
+/**
+ * Represents different terrain types in the game world.
+ * Each terrain type has an associated texture image from resources
+ * and affects movement speed and visibility.
+ */
+public enum Terrain {
     PLAIN(Objects.requireNonNull(Terrain.class.getResource("/textures/terrain/plain.png"))),
     HILL(Objects.requireNonNull(Terrain.class.getResource("/textures/terrain/hill.png"))),
     MOUNTAIN(Objects.requireNonNull(Terrain.class.getResource("/textures/terrain/mountain.png")));
 
     private transient Image textureImage; // Made non-final
 
+    /**
+     * Constructs a Terrain enum with the specified texture URL.
+     * Handles various exceptions that might occur during image loading.
+     *
+     * @param textureURL The URL to the texture image resource
+     */
     Terrain(URL textureURL) {
         try {
             this.textureImage = new Image(textureURL.toString());

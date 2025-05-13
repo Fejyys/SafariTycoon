@@ -10,17 +10,29 @@ import me.pixelbetyarok.world.Nature;
 
 import java.util.HashMap;
 
+/**
+ * Provides a minimap representation of the game world.
+ * This class renders a simplified, color-coded view of the game map
+ * that shows different terrain types and natural features.
+ */
 public class Minimap {
 
     private static final double TILE_SIZE = 200/Engine.MAP_HEIGHT;
     private HashMap<TerrainNatureKey, Color> terrainNatureColors;
 
+    /**
+     * Constructs a new Minimap instance and initializes the color mapping.
+     */
     public Minimap() {
         terrainNatureColors = new HashMap<>();
         initializeColorMap();
     }
 
-    // Initialize color mapping for terrain-nature combinations
+    /**
+     * Initializes the color mapping for different terrain-nature combinations.
+     * Each terrain type combined with a nature type has a distinctive color
+     * representation on the minimap.
+     */
     private void initializeColorMap() {
         terrainNatureColors.put(new TerrainNatureKey(Terrain.PLAIN, Nature.EMPTY), Color.LIGHTGREY);
         terrainNatureColors.put(new TerrainNatureKey(Terrain.PLAIN, Nature.GRASS), Color.GREEN);
@@ -45,6 +57,14 @@ public class Minimap {
         terrainNatureColors.put(new TerrainNatureKey(Terrain.PLAIN, Nature.ROAD), Color.BLACK);
     }
 
+    /**
+     * Renders the minimap based on the provided game map.
+     * Creates a GridPane containing colored rectangles that represent
+     * the different terrain and nature features in the game world.
+     *
+     * @param map The game map to be rendered as a minimap
+     * @return A GridPane containing the visual representation of the minimap
+     */
     public GridPane renderMinimap(Map map) {
         GridPane minimapPane = new GridPane();
 
@@ -63,11 +83,20 @@ public class Minimap {
         return minimapPane;
     }
 
-    // Helper class to represent a unique combination of Terrain and Nature
+    /**
+     * Helper class to represent a unique combination of Terrain and Nature.
+     * This class serves as a composite key for the color mapping hashmap.
+     */
     private static class TerrainNatureKey {
         private Terrain terrain;
         private Nature nature;
 
+        /**
+         * Constructs a new key with the specified terrain and nature types.
+         *
+         * @param terrain The terrain type
+         * @param nature The nature type
+         */
         public TerrainNatureKey(Terrain terrain, Nature nature) {
             this.terrain = terrain;
             this.nature = nature;

@@ -16,6 +16,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Abstract class representing the basic logic for all entities in the game.
+ * It handles position, movement, sight, and basic interactions.
+ */
 public abstract class EntityLogic implements Serializable {
     // region fields
     protected Point position;
@@ -35,6 +39,12 @@ public abstract class EntityLogic implements Serializable {
     // region constructor
     public EntityLogic() {}
 
+    /**
+     * Constructs an EntityLogic instance at a given position.
+     * Initializes its properties, sets a random initial target, and creates its view.
+     *
+     * @param position The initial position of the entity.
+     */
     public EntityLogic(Point position) {
         this.position = position;
         Engine.getInstance().getMap().getTile(position).addEntity(this);
@@ -56,6 +66,10 @@ public abstract class EntityLogic implements Serializable {
     protected abstract Image getImage();
     protected abstract int getSize();
 
+    /**
+     * Creates the visual representation (Pane) for the entity.
+     * Sets up an ImageView with the entity's image and size.
+     */
     public void createView() {
         view = new Pane();
         ImageView imageView = new ImageView(getImage());
@@ -65,35 +79,48 @@ public abstract class EntityLogic implements Serializable {
         view.getChildren().add(imageView);
     }
 
-
-    public double distanceTo(EntityLogic other)
-    {
-     double distance = 0;
-     double dx = this.posX - other.posX;
-     double dy = this.posY - other.posY;
-     distance = Math.sqrt(dx * dx + dy * dy);
-     return distance;
+    /**
+     * Calculates the distance to another entity.
+     *
+     * @param other The other entity.
+     * @return The distance between this entity and the other entity.
+     */
+    public double distanceTo(EntityLogic other) {
+        double distance = 0;
+        double dx = this.posX - other.posX;
+        double dy = this.posY - other.posY;
+        distance = Math.sqrt(dx * dx + dy * dy);
+        return distance;
     }
+
     public Pane getView() {
         return view;
     }
 
-    public boolean onUpdate(double tpf)
-    {
-        see(sightRange+Engine.getInstance().getMap().getTile(position).getViewRange());
+    /**
+     * Called on each game update tick.
+     * Updates the entity's sight and moves the entity.
+     *
+     * @param tpf Time per frame, used for frame-rate independent movement.
+     * @return True if the entity has reached its target, false otherwise.
+     */
+    public boolean onUpdate(double tpf) {
+        see(sightRange + Engine.getInstance().getMap().getTile(position).getViewRange());
         return move(tpf);
     }
 
-    protected void see(int radius)
-    {
+    /**
+     * Updates the entity's set of seen entities within a given radius.
+     * Also handles interactions with tiles in sight.
+     *
+     * @param radius The sight radius.
+     */
+    protected void see(int radius) {
         HashSet<EntityLogic> seenEntities = new HashSet<>();
-        for(int x = -radius; x <= radius; x++)
-        {
-            for(int y = -radius; y <= radius; y++)
-            {
-                if(x+position.getX() >= 0 && y+position.getY() >= 0 && x+position.getX() < Engine.MAP_WIDTH && y+position.getY() < Engine.MAP_HEIGHT)
-                {
-                    Tile tile = Engine.getInstance().getMap().getTile(new Point(x+position.getX(),y+position.getY()));
+        for (int x = -radius; x <= radius; x++) {
+            for (int y = -radius; y <= radius; y++) {
+                if (x + position.getX() >= 0 && y + position.getY() >= 0 && x + position.getX() < Engine.MAP_WIDTH && y + position.getY() < Engine.MAP_HEIGHT) {
+                    Tile tile = Engine.getInstance().getMap().getTile(new Point(x + position.getX(), y + position.getY()));
                     seenEntities.addAll(tile.getEntities());
                     handleTile(tile);
                 }
@@ -116,6 +143,12 @@ public abstract class EntityLogic implements Serializable {
 
     public void handleSeenEntities(HashSet<EntityLogic> seenEntities) {}
 
+    /**
+     * Finds a path to the given target point using A* pathfinding.
+     *
+     * @param target The target point.
+     * @return An ArrayList of points representing the path, or an empty list if no path is found.
+     */
     protected ArrayList<Point> findPathTo(Point target) {
         ArrayList<ArrayList<Tile>> tiles = Engine.getInstance().getMap().getTiles();
         WeightedAStarPathfinder pathfinder = new WeightedAStarPathfinder(tiles);
@@ -130,6 +163,13 @@ public abstract class EntityLogic implements Serializable {
         return new ArrayList<>(result);
     }
 
+    /**
+     * Moves the entity along its calculated path.
+     * Updates the entity's position, rotation, and view translation.
+     *
+     * @param tpf Time per frame, for frame-rate independent movement.
+     * @return True if the entity has reached the end of its path, false otherwise.
+     */
     protected boolean move(double tpf) {
         if (pathToTarget != null && !pathToTarget.isEmpty()) {
             Point next = pathToTarget.getFirst();
@@ -164,14 +204,13 @@ public abstract class EntityLogic implements Serializable {
             boolean isDiagonal = dx != 0 && dy != 0;
             double diagonalFactor = isDiagonal ? 1 / Math.sqrt(2) : 1.0;
 
-            double moveX = (dx / distance) * baseSpeed * tpf*50 * diagonalFactor *
+            double moveX = (dx / distance) * baseSpeed * tpf * 50 * diagonalFactor *
                     currentTile.getMovementSpeed() *
                     Engine.getInstance().getGameSpeed().getModifier();
 
-            double moveY = (dy / distance) * baseSpeed * tpf*50 * diagonalFactor *
+            double moveY = (dy / distance) * baseSpeed * tpf * 50 * diagonalFactor *
                     currentTile.getMovementSpeed() *
                     Engine.getInstance().getGameSpeed().getModifier();
-
 
             moveX = Math.signum(dx) * Math.min(Math.abs(moveX), Math.abs(dx));
             moveY = Math.signum(dy) * Math.min(Math.abs(moveY), Math.abs(dy));
@@ -195,17 +234,36 @@ public abstract class EntityLogic implements Serializable {
     }
 
     // endregion
-    public Group getGroup() {throw new UnsupportedOperationException("Not implemented");}
+    public Group getGroup() { throw new UnsupportedOperationException("Not implemented"); }
 
-    public void die() {this.isAlive = false;}
+    /**
+     * Marks the entity as not alive.
+     * This typically leads to its removal from the game.
+     */
+    public void die() {
+        this.isAlive = false;
+    }
+
+    /**
+     * Handles the needs of the entity (e.g., hunger, thirst).
+     * Throws UnsupportedOperationException if not implemented by a subclass.
+     *
+     * @return True if needs were handled, false otherwise.
+     * @throws UnsupportedOperationException if the entity does not have needs to handle.
+     */
     public boolean handleNeeds() { throw new UnsupportedOperationException("Not implemented"); }
+
+    /**
+     * Increases the age of the entity.
+     * Throws UnsupportedOperationException if not implemented by a subclass.
+     *
+     * @return True if aging was successful or has an effect, false otherwise.
+     * @throws UnsupportedOperationException if the entity does not support aging.
+     */
     public boolean increaseAge() { throw new UnsupportedOperationException("Not implemented"); }
 
+    public boolean isAlive() { return isAlive; }
 
-    public boolean isAlive()
-    {
-        return isAlive;
-    }
     //getters and setters
 
     public Point getPosition() { return position; }

@@ -5,6 +5,10 @@ import me.pixelbetyarok.world.Point;
 
 import java.util.Objects;
 
+/**
+ * Represents a lion, a carnivorous animal in the simulation.
+ * Lions have specific behaviors and characteristics as carnivores.
+ */
 public class Lion extends Carnivore {
 
     // region fields
@@ -12,6 +16,11 @@ public class Lion extends Carnivore {
     // endregion
 
     // region Constructor
+    /**
+     * Constructs a Lion at the specified position.
+     *
+     * @param position the initial position of the lion
+     */
     public Lion(Point position) {
         super(position);
     }
