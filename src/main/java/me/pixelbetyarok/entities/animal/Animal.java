@@ -178,10 +178,6 @@ public abstract class Animal extends EntityLogic {
     // endregion
     
     // region Getters and Setters
-    public int getAge() {
-        return age;
-    }
-
     /**
      * Creates the visual representation of the animal.
      * Adds a click handler for removing the animal.

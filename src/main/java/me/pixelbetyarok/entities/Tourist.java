@@ -1,15 +1,10 @@
 package me.pixelbetyarok.entities;
 
-import javafx.scene.image.Image;
 import me.pixelbetyarok.core.Engine;
-import me.pixelbetyarok.entities.animal.Animal;
-import me.pixelbetyarok.entities.animal.Gepard;
 import me.pixelbetyarok.util.ClassSet;
-import me.pixelbetyarok.world.Point;
 
 import java.io.Serializable;
 import java.util.HashSet;
-import java.util.Objects;
 
 /**
  * Represents a tourist in the simulation.

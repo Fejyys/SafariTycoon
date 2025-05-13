@@ -7,8 +7,6 @@ import me.pixelbetyarok.util.SetStack;
 import me.pixelbetyarok.world.Point;
 
 import java.io.Serializable;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -220,14 +218,6 @@ public class Group implements Serializable {
     // endregion
 
     // region Getters and Setters
-    public Point getCenter() {
-        return center;
-    }
-
-    public void setCenter(Point center) {
-        this.center = center;
-    }
-
     public ArrayList<Animal> getAnimals() {
         return animals;
     }

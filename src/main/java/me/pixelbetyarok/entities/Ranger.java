@@ -51,22 +51,14 @@ public class Ranger extends EntityLogic {
         getView().addEventHandler(MouseEvent.MOUSE_CLICKED, e -> {
             CursorOption huntedType = GameMenuController.getInstance().getCursorBehaviour();
             switch (huntedType) {
-                case HYENA -> {
-                    targetType = Hyena.class;
-                }
-                case LION -> {
-                    targetType = Lion.class;
-                }
-                case GEPARD -> {
-                    targetType = Gepard.class;
-                }
+                case HYENA -> targetType = Hyena.class;
+                case LION -> targetType = Lion.class;
+                case GEPARD -> targetType = Gepard.class;
                 case REMOVE -> {
                     Engine.getInstance().removeRanger(this);
                     Engine.getInstance().despawn(this);
                 }
-                default -> {
-                    targetType = null;
-                }
+                default -> targetType = null;
             }
             if (!(this.target instanceof Poacher)) {
                 this.target = null;

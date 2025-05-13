@@ -6,7 +6,6 @@ import javafx.scene.layout.Pane;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.entities.animal.Group;
 import me.pixelbetyarok.util.WeightedAStarPathfinder;
-import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
 
@@ -134,7 +133,6 @@ public abstract class EntityLogic implements Serializable {
     public void setTarget(Point target) {
         if (this.target == target) return;
 
-        ArrayList<ArrayList<Tile>> tiles = Engine.getInstance().getMap().getTiles();
         this.target = target;
         this.pathToTarget = findPathTo(target);
     }

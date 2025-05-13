@@ -54,7 +54,6 @@ public class Engine implements Serializable {
     private HashSet<Group> removedGroups;
     private HashSet<Animal> removedAnimals;
     private HashSet<Ranger> removedRangers;
-    private Integer timeWin;
     private GameSpeed speed;
     private Map map;
     private Difficulty DIFFICULTY;
@@ -416,14 +415,6 @@ public class Engine implements Serializable {
         return visitors;
     }
 
-    public void addVisitor() {
-        this.visitors++;
-    }
-
-    public void removeVisitor() {
-        this.visitors--;
-    }
-
     public Difficulty getDifficulty() {
         return DIFFICULTY;
     }
@@ -524,7 +515,7 @@ public class Engine implements Serializable {
                 arrivedJeeps.add(jeep);
             }
         }
-        ;
+
         for (Jeep jeep : arrivedJeeps) {
             jeeps.remove(jeep);
             jeep.handleSatisfactions();
@@ -723,10 +714,6 @@ public class Engine implements Serializable {
             spawn(entityName, coordX, coordY);
             money.changeMoney(-cost);
         }
-    }
-
-    public void sellEntity(CursorOption cursorBehaviour) {
-
     }
 
     public ArrayList<ArrayList<Point>> getValidPaths() {

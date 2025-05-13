@@ -1,6 +1,5 @@
 package me.pixelbetyarok.entities.animal;
 
-import com.sun.source.tree.Tree;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.entities.EntityLogic;
 import me.pixelbetyarok.util.Decision;
@@ -8,7 +7,6 @@ import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
 
-import java.util.ArrayList;
 
 /**
  * Represents a herbivorous animal in the simulation.

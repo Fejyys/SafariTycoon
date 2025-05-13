@@ -22,15 +22,6 @@ public class Lion extends Carnivore {
     }
     // endregion
 
-
-    public static Class<? extends Carnivore> fromString(String string) {
-        if (string.equals("lion")) {
-            return Lion.class;
-        }
-        return null;
-    }
-    // endregion
-
     // region Getters and Setters
     public int getMaxAge() {
         return 15;
