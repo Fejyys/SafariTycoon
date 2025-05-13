@@ -81,6 +81,8 @@
                         <exclude>**/ui/*</exclude>
                         <exclude>me/pixelbetyarok/ui/*</exclude>
                         <exclude>me/pixelbetyarok/Pixelbetyarok*</exclude>
+                        <exclude>me/pixelbetyarok/world/Terrain.&lt;init&gt;</exclude>
+                        <exclude>me/pixelbetyarok/world/Nature.&lt;init&gt;</exclude>
                     </excludes>
                 </configuration>
             </plugin>

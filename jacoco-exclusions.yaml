@@ -10,3 +10,5 @@
         - "**.*View*"
         - "me.pixelbetyarok.ui.*"
         - "me.pixelbetyarok.Pixelbetyarok"
+        - "me.pixelbetyarok.world.Terrain.<init>"
+        - "me.pixelbetyarok.world.Nature.<init>"
