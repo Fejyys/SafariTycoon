@@ -1,16 +1,15 @@
 package me.pixelbetyarok.entities;
 
-import javafx.scene.image.Image;
 import me.pixelbetyarok.core.Engine;
-import me.pixelbetyarok.entities.animal.Animal;
-import me.pixelbetyarok.entities.animal.Gepard;
 import me.pixelbetyarok.util.ClassSet;
-import me.pixelbetyarok.world.Point;
 
 import java.io.Serializable;
 import java.util.HashSet;
-import java.util.Objects;
 
+/**
+ * Represents a tourist in the simulation.
+ * Tourists visit the park, ride in jeeps, and gain satisfaction from viewing animals.
+ */
 public class Tourist implements Serializable {
     // region fields
     private int satisfaction;
@@ -21,6 +20,13 @@ public class Tourist implements Serializable {
     // endregion
 
     // region Constructor
+
+    /**
+     * Constructs a new Tourist with a specific entrance fee.
+     * Initializes satisfaction to a base value of 25.
+     *
+     * @param entranceFee the entrance fee paid by the tourist
+     */
     public Tourist(int entranceFee) {
         super();
         satisfaction = 25;
@@ -41,6 +47,11 @@ public class Tourist implements Serializable {
     }
 
     // region functions
+
+    /**
+     * Updates the tourist's satisfaction based on various factors.
+     * Called regularly to manage satisfaction levels.
+     */
     public void handleSatisfaction() {
         satisfaction += uniqueAnimals.size();
         satisfaction += 5 * animalTypes.size();

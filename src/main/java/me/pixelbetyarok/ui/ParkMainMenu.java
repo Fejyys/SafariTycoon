@@ -8,9 +8,7 @@ import me.pixelbetyarok.ui.mainmenu.LoadMenu;
 import me.pixelbetyarok.ui.mainmenu.MainMenu;
 import me.pixelbetyarok.ui.mainmenu.StartMenu;
 import me.pixelbetyarok.ui.mainmenu.TutorialMenu;
-import me.pixelbetyarok.world.Tile;
 
-import java.util.ArrayList;
 import java.util.Random;
 
 public class ParkMainMenu extends FXGLMenu {

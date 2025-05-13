@@ -13,6 +13,10 @@ import me.pixelbetyarok.world.Point;
 import java.util.HashSet;
 import java.util.Objects;
 
+/**
+ * Represents a ranger in the simulation.
+ * Rangers protect animals by capturing poachers and maintaining park security.
+ */
 public class Ranger extends EntityLogic {
     // region fields
     private static final int SALARY = 50; // Restored SALARY constant
@@ -21,7 +25,11 @@ public class Ranger extends EntityLogic {
     private double aimTime;
     // endregion
 
-    // region Constructor
+    /**
+     * Constructs a Ranger at the specified position.
+     *
+     * @param position the initial position of the ranger
+     */
     public Ranger(Point position) {
         super(position);
         baseSpeed = 1.0;
@@ -43,22 +51,14 @@ public class Ranger extends EntityLogic {
         getView().addEventHandler(MouseEvent.MOUSE_CLICKED, e -> {
             CursorOption huntedType = GameMenuController.getInstance().getCursorBehaviour();
             switch (huntedType) {
-                case HYENA -> {
-                    targetType = Hyena.class;
-                }
-                case LION -> {
-                    targetType = Lion.class;
-                }
-                case GEPARD -> {
-                    targetType = Gepard.class;
-                }
+                case HYENA -> targetType = Hyena.class;
+                case LION -> targetType = Lion.class;
+                case GEPARD -> targetType = Gepard.class;
                 case REMOVE -> {
                     Engine.getInstance().removeRanger(this);
                     Engine.getInstance().despawn(this);
                 }
-                default -> {
-                    targetType = null;
-                }
+                default -> targetType = null;
             }
             if (!(this.target instanceof Poacher)) {
                 this.target = null;

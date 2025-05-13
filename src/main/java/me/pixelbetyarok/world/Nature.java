@@ -5,6 +5,10 @@ import javafx.scene.image.Image;
 import java.net.URL;
 import java.util.Objects;
 
+/**
+ * Represents the different types of natural features that can be placed on tiles.
+ * Each nature type has an associated texture image from resources.
+ */
 public enum Nature {
     EMPTY(Objects.requireNonNull(Nature.class.getResource("/textures/nature/empty.png"))),
     GRASS(Objects.requireNonNull(Nature.class.getResource("/textures/nature/grass.png"))),
@@ -15,6 +19,12 @@ public enum Nature {
 
     private transient Image textureImage = null;
 
+    /**
+     * Constructs a Nature enum with the specified texture URL.
+     * Handles various exceptions that might occur during image loading.
+     *
+     * @param textureURL The URL to the texture image resource
+     */
     Nature(URL textureURL) {
         try {
             textureImage = new Image(

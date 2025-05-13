@@ -5,22 +5,24 @@ import me.pixelbetyarok.world.Point;
 
 import java.util.Objects;
 
+/**
+ * Represents a giraffe, a herbivorous animal in the simulation.
+ * Giraffes have specific behaviors and characteristics as herbivores, including a faster base speed.
+ */
 public class Giraffe extends Herbivore {
-    // region fields
-    // TODO: Add fields
-    // endregion
 
     // region Constructor
+    /**
+     * Constructs a Giraffe at the specified position.
+     * Initializes with a faster base speed than other herbivores.
+     *
+     * @param position the initial position of the giraffe
+     */
     public Giraffe(Point position) {
         super(position);
         baseSpeed = 2.5;
     }
     // endregion
-
-    // region functions
-    // TODO: Add functions
-    // endregion
-
 
     // region Getters and Setters
     public int getMaxAge()

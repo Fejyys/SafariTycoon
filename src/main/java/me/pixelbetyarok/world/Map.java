@@ -16,11 +16,6 @@ public class Map implements Serializable {
     }
     // endregion
 
-
-    // region functions
-    // TODO: Add functions?
-    // endregion
-
     // region Getters and Setters
     public ArrayList<ArrayList<Tile>> getTiles() {
         return tiles;

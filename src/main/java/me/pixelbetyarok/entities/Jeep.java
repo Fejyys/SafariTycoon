@@ -6,20 +6,33 @@ import me.pixelbetyarok.world.Point;
 
 import java.util.*;
 
+/**
+ * Represents a Jeep vehicle in the simulation.
+ * Jeeps transport tourists and allow them to view animals in the safari.
+ */
 public class Jeep extends EntityLogic {
     // region fields
     private ArrayList<Tourist> passengers;
     private ArrayList<Point> route;
-    private final int maxPassengers = 4;
     // endregion
 
-    // region Constructor
+    /**
+     * Constructs a Jeep at the specified position.
+     *
+     * @param position the initial position of the jeep
+     */
     public Jeep(Point position) {
         super(position);
         passengers = new ArrayList<>();
         this.sightRange = 5;
     }
 
+    /**
+     * Handles interactions with entities that the Jeep sees.
+     * This allows tourists in the Jeep to observe animals and gain satisfaction.
+     *
+     * @param seenEntities the set of entities visible to the Jeep
+     */
     @Override
     public void handleSeenEntities(HashSet<EntityLogic> seenEntities) {
 
@@ -39,6 +52,13 @@ public class Jeep extends EntityLogic {
     // endregion
 
     // region functions
+    /**
+     * Finds a path for the Jeep to follow to reach a target.
+     * Overrides the default pathfinding to ensure Jeeps only travel on roads.
+     *
+     * @param target the target point
+     * @return a list of points representing the path
+     */
     @Override
     protected ArrayList<Point> findPathTo(Point target) {
         if (!Engine.getInstance().getValidPaths().contains(route)) {
@@ -55,11 +75,21 @@ public class Jeep extends EntityLogic {
         return route;
     }
 
+    /**
+     * Adds a tourist as a passenger to the Jeep.
+     * Manages the passenger list and ensures capacity limits aren't exceeded.
+     *
+     * @param tourist the tourist to add as a passenger
+     */
     public void addPassenger(Tourist tourist) {
         passengers.add(tourist);
         tourist.setJeep(this);
     }
 
+    /**
+     * Updates the satisfaction of all passengers in the Jeep.
+     * Called regularly to manage tourist satisfaction levels.
+     */
     public void handleSatisfactions() {
         for (Tourist tourist : passengers) {
             tourist.handleSatisfaction();

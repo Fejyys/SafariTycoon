@@ -8,15 +8,22 @@ import me.pixelbetyarok.world.Point;
 import java.util.HashSet;
 import java.util.Objects;
 
+/**
+ * Represents a poacher in the simulation.
+ * Poachers target animals and can be captured by rangers.
+ */
 public class Poacher extends EntityLogic {
     // region fields
     private double timeUntilInvisible;
     private Animal target;
     private double aimTime;
-    // TODO: Add fields
     // endregion
 
-    // region Constructor
+    /**
+     * Constructs a Poacher at the specified position.
+     *
+     * @param position the initial position of the poacher
+     */
     public Poacher(Point position) {
         super(position);
         sightRange = 2;
@@ -28,12 +35,22 @@ public class Poacher extends EntityLogic {
 
     // region functions
 
+    /**
+     * Handles the death (or removal) of the poacher.
+     * Called when a ranger catches the poacher.
+     */
     public void die() {
         super.die();
         Engine.getInstance().removePoacher(this);
         Engine.getInstance().despawn(this);
     }
 
+    /**
+     * Handles interactions with entities that the poacher sees.
+     * This is where poachers spot potential animal targets.
+     *
+     * @param seenEntities the set of entities visible to the poacher
+     */
     @Override
     public void handleSeenEntities(HashSet<EntityLogic> seenEntities) {
         super.handleSeenEntities(seenEntities);
@@ -52,12 +69,22 @@ public class Poacher extends EntityLogic {
         }
     }
 
+    /**
+     * Handles the event when the poacher is seen by a ranger.
+     * Resets the poacher's timer to become invisible.
+     */
     public void seen() {
         getView().setVisible(true);
         timeUntilInvisible = 5;
 
     }
 
+    /**
+     * Updates the poacher's state, including aiming at targets, becoming invisible, and movement.
+     *
+     * @param tpf time per frame, used for frame-rate independent behavior
+     * @return true if the update was successful, false otherwise
+     */
     @Override
     public boolean onUpdate(double tpf) {
         if (super.onUpdate(tpf)) {

@@ -14,7 +14,20 @@ import me.pixelbetyarok.core.Engine;
 
 import java.io.*;
 
+/**
+ * Represents the pause menu screen in the safari park game.
+ * This menu appears when the player pauses the game, providing options
+ * to resume gameplay, save the current game state, or exit to the main menu.
+ */
 public class ParkPauseMenu extends FXGLMenu {
+    
+    /**
+     * Constructs a new pause menu with the specified menu type.
+     * This constructor sets up the UI elements including buttons for resuming,
+     * saving, and exiting the game.
+     *
+     * @param menuType The type of menu, typically GAME_MENU for pause menus
+     */
     public ParkPauseMenu(MenuType menuType)
     {
         super(menuType);
@@ -39,7 +52,6 @@ public class ParkPauseMenu extends FXGLMenu {
         btnLoad.setOnAction(e -> saveGame());
         btnLoad.setFont(Font.font(24));
 
-        // TODO: Once game initialization exists, this should properly cease all game functions and return to main menu.
         Button btnExit = new Button("Exit Game");
         btnExit.setOnAction(e -> FXGL.getGameController().gotoMainMenu());
         btnExit.setPrefSize(265,55);
@@ -53,7 +65,15 @@ public class ParkPauseMenu extends FXGLMenu {
         getContentRoot().getChildren().addAll(overlay,vBox);
 
     }
-    //TODO: Serialization
+    
+    /**
+     * Saves the current game state to a file.
+     * This method creates a directory for saves if it doesn't exist,
+     * then serializes the game engine state to a binary file named with
+     * the seed and game name.
+     * 
+     * @throws RuntimeException If there's an error during the file saving process
+     */
     public void saveGame()
     {
         File savesDirectory = new File(System.getProperty("user.home") + "/.pixelbetyarok/saves/");

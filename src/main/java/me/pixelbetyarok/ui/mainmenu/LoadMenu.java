@@ -8,7 +8,6 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
-import me.pixelbetyarok.Pixelbetyarok;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.ui.ParkMainMenu;
 

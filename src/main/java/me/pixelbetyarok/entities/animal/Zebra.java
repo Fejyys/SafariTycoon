@@ -5,19 +5,22 @@ import me.pixelbetyarok.world.Point;
 
 import java.util.Objects;
 
+/**
+ * Represents a zebra, a herbivorous animal in the simulation.
+ * Zebras have specific behaviors and characteristics as herbivores.
+ */
 public class Zebra extends Herbivore {
-    // region fields
-    // TODO: Add fields
-    // endregion
 
     // region Constructor
+
+    /**
+     * Constructs a Zebra at the specified position.
+     *
+     * @param position the initial position of the zebra
+     */
     public Zebra(Point position) {
         super(position);
     }
-    // endregion
-
-    // region functions
-    // TODO: Add functions
     // endregion
 
     // region Getters and Setters

@@ -7,6 +7,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Random;
 
+/**
+ * Utility class for procedurally generating game maps.
+ * Uses Perlin noise to create natural-looking terrain, vegetation, and rivers.
+ * Also handles entrance and exit point generation for the game map.
+ */
 public class MapGenerator {
 
     private static final double NOISEMAP_OFFSET_SCALE = 100;
@@ -18,14 +23,29 @@ public class MapGenerator {
             new Point(-1, 0)
     ));
 
+    /**
+     * Private constructor to prevent instantiation of this utility class.
+     */
     private MapGenerator() {}
 
+    /**
+     * Determines the terrain type based on a noise sample value.
+     *
+     * @param sample A noise value between 0 and 1
+     * @return The corresponding Terrain type (MOUNTAIN, HILL, or PLAIN)
+     */
     private static Terrain getTileTerrain(double sample) {
         if (sample > 0.8) return Terrain.MOUNTAIN;
         if (sample > 0.55) return Terrain.HILL;
         return Terrain.PLAIN;
     }
 
+    /**
+     * Determines the nature type based on a noise sample value.
+     *
+     * @param sample A noise value between 0 and 1
+     * @return The corresponding Nature type (WATER, TREE, BUSH, GRASS, or EMPTY)
+     */
     private static Nature getTileNature(double sample) {
         if (sample > 0.9) return Nature.WATER;
         if (sample > 0.8) return Nature.TREE;
@@ -34,6 +54,14 @@ public class MapGenerator {
         return Nature.EMPTY;
     }
 
+    /**
+     * Generates a complete game map with terrain, nature, rivers, and entrance/exit points.
+     *
+     * @param seed The random seed used for map generation, ensuring reproducible maps
+     * @param width The width of the map in tiles
+     * @param height The height of the map in tiles
+     * @return A fully initialized Map object
+     */
     public static Map generateMap(long seed, int width, int height) {
         Random random = FXGLMath.getRandom(seed);
         double terrainOffsetY = random.nextDouble() * NOISEMAP_OFFSET_SCALE;
@@ -66,6 +94,13 @@ public class MapGenerator {
         return map;
     }
 
+    /**
+     * Simulates river flow from source points based on terrain height.
+     * Rivers flow downhill and gradually widen as they progress.
+     *
+     * @param tiles The 2D grid of tiles making up the map
+     * @param sources The starting points for river generation
+     */
     private static void simulateRivers(ArrayList<ArrayList<Tile>> tiles, ArrayList<Point> sources) {
         int height = tiles.size();
         int width = tiles.getFirst().size();
@@ -122,6 +157,13 @@ public class MapGenerator {
         }
     }
 
+    /**
+     * Generates entrance and exit points on the edges of the map.
+     * Both points are converted to road tiles for accessibility.
+     *
+     * @param tiles The 2D grid of tiles making up the map
+     * @return An ArrayList containing two tiles: the entrance and exit
+     */
     private static ArrayList<Tile> generateEntranceExit(ArrayList<ArrayList<Tile>> tiles) {
         Random random = new Random();
         int height = tiles.size();
