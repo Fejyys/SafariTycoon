@@ -560,9 +560,11 @@ public class Engine implements Serializable {
                 case WIN:
                     GameOverPopup.show(true);
                     gameResult = GameResult.WIN;
+                    break;
                 case LOSE:
                     GameOverPopup.show(false);
                     gameResult = GameResult.LOSE;
+                    break;
             }
         }
     }
