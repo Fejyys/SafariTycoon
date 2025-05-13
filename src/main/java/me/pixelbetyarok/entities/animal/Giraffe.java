@@ -28,16 +28,14 @@ public class Giraffe extends Herbivore {
         return 25;
     }
 
-    public static Image IMAGE;
+    public static Image IMAGE = null;
 
     static {
         try {
             IMAGE = new Image(
-                    Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/animal/herbivore/Giraffe.png"))
+                    Objects.requireNonNull(Giraffe.class.getResource("/assets/graphics/animal/herbivore/Giraffe.png"))
                             .toString());
-        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {
-            IMAGE = null;
-        }
+        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {}
     }
 
     @Override

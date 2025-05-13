@@ -23,16 +23,14 @@ public class Elephant extends Herbivore {
 
     // region Getters and Setters
 
-    public static Image IMAGE;
+    public static Image IMAGE = null;
 
     static {
         try {
             IMAGE = new Image(
-                    Objects.requireNonNull(Gepard.class.getResource("/assets/graphics/animal/herbivore/Elephant.png"))
+                    Objects.requireNonNull(Elephant.class.getResource("/assets/graphics/animal/herbivore/Elephant.png"))
                             .toString());
-        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {
-            IMAGE = null;
-        }
+        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {}
     }
 
     @Override

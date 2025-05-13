@@ -72,26 +72,15 @@ public class Poacher extends EntityLogic {
     }
     // endregion
 
-    // region Getters and Setters
-    public static Image IMAGE; // Made public and non-final
+
+    public static Image IMAGE = null;
+
     static {
         try {
-            IMAGE = new Image(Objects.requireNonNull(Poacher.class.getResource("/assets/graphics/humans/Poacher.png"))
-                    .toString());
-        } catch (RuntimeException e) {
-            if (e.getMessage() != null && (e.getMessage().contains("Internal graphics not initialized yet")
-                    || e.getMessage().contains("Toolkit not initialized"))) {
-                IMAGE = null;
-            } else {
-                throw e;
-            }
-        } catch (NoClassDefFoundError e) {
-            // JavaFX classes not found, set image to null
-            IMAGE = null;
-        } catch (ExceptionInInitializerError e) {
-            // Error during JavaFX static initialization, set image to null
-            IMAGE = null;
-        }
+            IMAGE = new Image(
+                    Objects.requireNonNull(Poacher.class.getResource("/assets/graphics/humans/Poacher.png"))
+                            .toString());
+        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {}
     }
 
     @Override
