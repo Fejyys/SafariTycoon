@@ -10,9 +10,6 @@ import java.util.Objects;
  * Giraffes have specific behaviors and characteristics as herbivores, including a faster base speed.
  */
 public class Giraffe extends Herbivore {
-    // region fields
-    // TODO: Add fields
-    // endregion
 
     // region Constructor
     /**
@@ -26,11 +23,6 @@ public class Giraffe extends Herbivore {
         baseSpeed = 2.5;
     }
     // endregion
-
-    // region functions
-    // TODO: Add functions
-    // endregion
-
 
     // region Getters and Setters
     public int getMaxAge()

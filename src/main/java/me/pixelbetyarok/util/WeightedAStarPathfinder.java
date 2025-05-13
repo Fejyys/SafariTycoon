@@ -2,7 +2,6 @@ package me.pixelbetyarok.util;
 
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
-import me.pixelbetyarok.world.Nature;
 
 import java.util.*;
 

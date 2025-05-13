@@ -14,7 +14,6 @@ public class Jeep extends EntityLogic {
     // region fields
     private ArrayList<Tourist> passengers;
     private ArrayList<Point> route;
-    private final int maxPassengers = 4;
     // endregion
 
     /**

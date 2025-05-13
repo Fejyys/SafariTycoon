@@ -28,8 +28,6 @@ public class Elephant extends Herbivore {
     public int getMaxAge() {
         return 25;
     }
-    // region functions
-    // endregion
 
     // region Getters and Setters
 

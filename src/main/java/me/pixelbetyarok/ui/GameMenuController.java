@@ -294,10 +294,7 @@ public class GameMenuController implements UIController
                     if(tileRight.getNature() == Nature.ROAD){handleRoad(tileRight);}
                 }
             }
-            default ->
-            {
-             Engine.getInstance().buyEntity(tile, cursorBehaviour);
-            }
+            default -> Engine.getInstance().buyEntity(tile, cursorBehaviour);
         }
         minimapGridPane.getChildren().clear();
         Minimap minimap = new Minimap();
@@ -351,17 +348,13 @@ public class GameMenuController implements UIController
         for(Button button : bottomGameButtons)
         {
             button.setOnAction(e ->
-            {
-                setUpPlacementButton(button);
-            }
+                    setUpPlacementButton(button)
             );
         }
         for(MenuItem menuItem : bottomMenuItems)
         {
             menuItem.addEventHandler(MouseEvent.MOUSE_CLICKED,e ->
-            {
-                menuItem.getGraphic().fireEvent(e);
-            });
+                    menuItem.getGraphic().fireEvent(e));
         }
     }
     /**
@@ -463,34 +456,34 @@ public class GameMenuController implements UIController
 
         } else if (tile.getPosX() == 0 && tile.getPosY() == 0) {
 
-            tileBelow = tiles.get(1).get(0);
-            tileRight = tiles.get(0).get(1);
+            tileBelow = tiles.get(1).getFirst();
+            tileRight = tiles.getFirst().get(1);
 
         } else if (tile.getPosX() == 0 && tile.getPosY() == tiles.size() - 1) {
 
-            tileAbove = tiles.get(tiles.size() - 2).get(0);
-            tileRight = tiles.get(tiles.size() - 1).get(1);
+            tileAbove = tiles.get(tiles.size() - 2).getFirst();
+            tileRight = tiles.getLast().get(1);
 
         } else if (tile.getPosX() == tiles.get(tile.getPosY()).size() - 1 && tile.getPosY() == 0) {
 
             tileBelow = tiles.get(1).get(tiles.get(tile.getPosY()).size() - 1);
-            tileLeft = tiles.get(0).get(tiles.get(tile.getPosY()).size() - 2);
+            tileLeft = tiles.getFirst().get(tiles.get(tile.getPosY()).size() - 2);
 
         } else if (tile.getPosX() == tiles.get(tile.getPosY()).size() - 1 && tile.getPosY() == tiles.size() - 1) {
 
             tileAbove = tiles.get(tiles.size() - 2).get(tiles.get(tile.getPosY()).size() - 1);
-            tileLeft = tiles.get(tiles.size() - 1).get(tiles.get(tile.getPosY()).size() - 2);
+            tileLeft = tiles.getLast().get(tiles.get(tile.getPosY()).size() - 2);
 
         } else if (tile.getPosX() == 0) {
 
-            tileAbove = tiles.get(tile.getPosY() - 1).get(0);
+            tileAbove = tiles.get(tile.getPosY() - 1).getFirst();
             tileRight = tiles.get(tile.getPosY()).get(1);
-            tileBelow = tiles.get(tile.getPosY() + 1).get(0);
+            tileBelow = tiles.get(tile.getPosY() + 1).getFirst();
 
         } else if (tile.getPosY() == 0) {
 
-            tileLeft = tiles.get(0).get(tile.getPosX() - 1);
-            tileRight = tiles.get(0).get(tile.getPosX() + 1);
+            tileLeft = tiles.getFirst().get(tile.getPosX() - 1);
+            tileRight = tiles.getFirst().get(tile.getPosX() + 1);
             tileBelow = tiles.get(1).get(tile.getPosX());
 
         } else if (tile.getPosX() == tiles.get(tile.getPosY()).size() - 1) {
@@ -501,8 +494,8 @@ public class GameMenuController implements UIController
 
         } else if (tile.getPosY() == tiles.size() - 1) {
 
-            tileLeft = tiles.get(tiles.size() - 1).get(tile.getPosX() - 1);
-            tileRight = tiles.get(tiles.size() - 1).get(tile.getPosX() + 1);
+            tileLeft = tiles.getLast().get(tile.getPosX() - 1);
+            tileRight = tiles.getLast().get(tile.getPosX() + 1);
             tileAbove = tiles.get(tiles.size() - 2).get(tile.getPosX());
 
         }
@@ -564,9 +557,7 @@ public class GameMenuController implements UIController
         if (left){l = 1;}
         if (right){r = 1;}
         switch (a + b + l + r){
-            case 4 ->  {
-                sb.append("cross");
-            }
+            case 4 -> sb.append("cross");
             case 3 ->  {
                 sb.append("t-");
                 if(!above){sb.append("d");}

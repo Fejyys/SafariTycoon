@@ -10,9 +10,6 @@ import java.util.Objects;
  * Gepards have specific behaviors and characteristics as carnivores.
  */
 public class Gepard extends Carnivore {
-    // region fields
-    // TODO: Add fields
-    // endregion
 
     // region Constructor
     /**
@@ -24,18 +21,12 @@ public class Gepard extends Carnivore {
         super(position);
     }
     // endregion
-
-    // region functions
-    // TODO: Add functions
-    // endregion
-
     public static Class<? extends Carnivore> fromString(String string) {
         if (string.equals("gepard")) {
             return Gepard.class;
         }
         return null;
     }
-
     // region Getters and Setters
     public int getMaxAge() {
         return 10;

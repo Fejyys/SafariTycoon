@@ -150,11 +150,6 @@ public abstract class Animal extends EntityLogic {
 
     protected abstract void handleOpposing(EntityLogic entity);
 
-
-    public void rest() {
-        // TODO: Implement rest
-    }
-
     public boolean eat(double tpf) { return false;}
 
     /**
@@ -183,10 +178,6 @@ public abstract class Animal extends EntityLogic {
     // endregion
     
     // region Getters and Setters
-    public int getAge() {
-        return age;
-    }
-
     /**
      * Creates the visual representation of the animal.
      * Adds a click handler for removing the animal.
@@ -240,6 +231,11 @@ public abstract class Animal extends EntityLogic {
     public void setGroup(Group group) {
         this.group = group;
     }
+
+    public int getAge() {
+        return age;
+    }
+
 
 // endregion
 }

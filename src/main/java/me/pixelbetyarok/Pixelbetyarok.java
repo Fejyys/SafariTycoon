@@ -45,10 +45,6 @@ public class Pixelbetyarok extends GameApplication {
         return instance;
     }
 
-    public Point getMapViewportOffset() {
-        return mapViewportOffset;
-    }
-
     @Override
     protected void initSettings(GameSettings gameSettings) {
         instance = this;

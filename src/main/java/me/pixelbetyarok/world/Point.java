@@ -87,28 +87,6 @@ public class Point implements Serializable {
     }
 
     /**
-     * Calculates the direction vector from this point to another point.
-     *
-     * @param other The target point
-     * @return A new Point representing the direction vector
-     */
-    public Point directionTo(Point other)
-    {
-        return new Point(this.x - other.x, this.y - other.y);
-    }
-
-    /**
-     * Creates a new point with negated coordinates.
-     *
-     * @param other The point to negate
-     * @return A new Point with negated x and y coordinates
-     */
-    public static Point negate(Point other)
-    {
-        return new Point(-other.x, -other.y);
-    }
-
-    /**
      * Adds another point to this point, clamping the result to the map boundaries.
      *
      * @param other The point to add

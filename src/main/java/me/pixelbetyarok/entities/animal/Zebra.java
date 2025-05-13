@@ -10,9 +10,6 @@ import java.util.Objects;
  * Zebras have specific behaviors and characteristics as herbivores.
  */
 public class Zebra extends Herbivore {
-    // region fields
-    // TODO: Add fields
-    // endregion
 
     // region Constructor
 
@@ -24,9 +21,6 @@ public class Zebra extends Herbivore {
     public Zebra(Point position) {
         super(position);
     }
-    // endregion
-
-    // region functions
     // endregion
 
     // region Getters and Setters

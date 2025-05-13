@@ -25,7 +25,7 @@ public class Tile implements Serializable {
     // region constructors
     public Tile(int posX, int posY, double height, Terrain terrain, Nature nature) {
         this.posX = posX;
-        this.posY = posY; // TODO: Tile position
+        this.posY = posY; 
         this.height = height;
         this.terrain = terrain;
         this.nature = nature;

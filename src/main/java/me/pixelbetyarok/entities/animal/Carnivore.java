@@ -40,7 +40,12 @@ public abstract class Carnivore extends Animal {
         }
     }
 
-    /**
+    @Override
+    public Decision getFoodDecision() {
+        return Decision.HUNT;
+    }
+
+        /**
      * Converts a string representation to a Carnivore class type.
      * Currently returns null, to be implemented by subclasses.
      *
@@ -51,9 +56,5 @@ public abstract class Carnivore extends Animal {
         return null;
     };
 
-    @Override
-    public Decision getFoodDecision() {
-        return Decision.HUNT;
-    }
     // endregion
 }
