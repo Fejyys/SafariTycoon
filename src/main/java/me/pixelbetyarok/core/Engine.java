@@ -14,6 +14,22 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.util.*;
 
+/**
+ * The core engine of the safari park simulation game.
+ * This singleton class manages the entire game state including map, entities, time progression,
+ * visitor satisfaction, game rules, and win/lose conditions.
+ * <p>
+ * The Engine is responsible for:
+ * <ul>
+ *   <li>Managing all game entities (animals, rangers, poachers, tourists, jeeps)</li>
+ *   <li>Handling game time progression and associated events</li>
+ *   <li>Processing player actions like buying land, animals, or infrastructure</li>
+ *   <li>Tracking game objectives and determining win/lose conditions</li>
+ *   <li>Calculating and updating visitor satisfaction</li>
+ *   <li>Managing the park's financial resources</li>
+ * </ul>
+ * </p>
+ */
 public class Engine implements Serializable {
 
     // region fields
@@ -61,6 +77,7 @@ public class Engine implements Serializable {
     private boolean moneychanged = false;
     private GameResult gameResult;
 
+    /** Win conditions for different game aspects */
     private static final HashMap<String, Integer> winConditions = new HashMap<>() {
         {
             put("visitors", 80);
@@ -69,6 +86,8 @@ public class Engine implements Serializable {
             put("money", 50000);
         }
     };
+    
+    /** Required months to maintain win conditions based on difficulty */
     private static final HashMap<Difficulty, Integer> difficultyWinTimes = new HashMap<>() {
         {
             put(Difficulty.EASY, 3);
@@ -80,7 +99,12 @@ public class Engine implements Serializable {
 
     // endregion
 
-    // Constructor
+    /**
+     * Private constructor for the Engine singleton.
+     * Initializes the game world with the given random seed.
+     * 
+     * @param seed The random seed used for map generation and RNG
+     */
     private Engine(long seed) {
         this.seed = seed;
         map = MapGenerator.generateMap(seed, MAP_WIDTH, MAP_HEIGHT);
@@ -108,6 +132,14 @@ public class Engine implements Serializable {
 
     private static Engine instance;
 
+    /**
+     * Creates the Engine singleton instance with specified parameters.
+     * This must be called before getInstance() to initialize the game.
+     * 
+     * @param gameName The name of the game/save
+     * @param difficulty The difficulty level for the game
+     * @param seed The random seed for map generation and RNG
+     */
     public static void createInstance(String gameName, Difficulty difficulty, long seed) {
         instance = new Engine(seed);
         instance.DIFFICULTY = difficulty;
@@ -115,16 +147,33 @@ public class Engine implements Serializable {
         instance.money = new Money(12500 - 1250 * difficulty.getModifier());
     }
 
+    /**
+     * Gets the singleton instance of the Engine.
+     * 
+     * @return The Engine instance
+     * @throws IllegalStateException if the engine hasn't been created yet
+     */
     public static Engine getInstance() {
         if (instance == null)
             throw new IllegalStateException("Engine has not been created");
         return instance;
     }
 
+    /**
+     * Sets the engine instance after deserialization.
+     * Used when loading a saved game.
+     * 
+     * @param instance The deserialized Engine instance
+     */
     public static void setDeserializedInstance(Engine instance) {
         Engine.instance = instance;
     }
 
+    /**
+     * Initializes the views of all entities after deserialization.
+     * This must be called after loading a saved game to recreate
+     * the visual components of all game elements.
+     */
     public void initViewAfterDeserialization() {
         for (ArrayList<Tile> row : map.getTiles()) {
             for (Tile tile : row) {
@@ -151,6 +200,14 @@ public class Engine implements Serializable {
         }
     }
 
+    /**
+     * Changes the nature type of a tile and updates the player's money accordingly.
+     * This method is called when the player places grass, bushes, trees, water, or roads.
+     * After placement, it also checks if valid paths still exist from entrance to exit.
+     *
+     * @param tile The tile to modify
+     * @param nature The new nature type to place on the tile
+     */
     public void buyLand(Tile tile, Nature nature) {
         if (tile.getNature() != nature && tile != entrance && tile != exit) {
             switch (nature) {
@@ -200,6 +257,13 @@ public class Engine implements Serializable {
         }
     }
 
+    /**
+     * Finds all valid paths from the entrance to the exit using depth-first search.
+     * A valid path consists of connected road tiles from entrance to exit.
+     *
+     * @param startpos The starting tile (typically the entrance)
+     * @return A list of valid paths, where each path is a list of points
+     */
     public static ArrayList<ArrayList<Point>> checkForValidPaths(Tile startpos) {
         ArrayList<ArrayList<Point>> validPaths = new ArrayList<>();
         boolean[][] visited = new boolean[MAP_WIDTH][MAP_HEIGHT];
@@ -210,6 +274,16 @@ public class Engine implements Serializable {
         return validPaths;
     }
 
+    /**
+     * Recursive helper method for depth-first search to find valid paths.
+     * 
+     * @param map The game map
+     * @param x The current x-coordinate
+     * @param y The current y-coordinate
+     * @param visited Tracks which tiles have been visited
+     * @param currentPath The current path being built
+     * @param validPaths Collection of all valid paths found
+     */
     private static void dfs(ArrayList<ArrayList<Tile>> map, int x, int y, boolean[][] visited,
             ArrayList<Point> currentPath, ArrayList<ArrayList<Point>> validPaths) {
         // Corrected boundary checks to use map dimensions
@@ -236,6 +310,14 @@ public class Engine implements Serializable {
     }
 
     // region functions
+    /**
+     * Checks if the game has ended and determines the result.
+     * The game ends with a loss if the player runs out of money or animals,
+     * or with a win if the winning conditions have been maintained for the required time.
+     *
+     * @param difficulty The current game difficulty
+     * @return The game result (WIN, LOSE, or null if the game hasn't ended)
+     */
     public GameResult gameOverCondition(Difficulty difficulty) {
         if (gameResult != null)
             return gameResult;
@@ -248,6 +330,17 @@ public class Engine implements Serializable {
         return gameResult;
     }
 
+    /**
+     * Tracks the number of consecutive months that winning conditions have been maintained.
+     * This method checks if all conditions (minimum money, visitors, herbivores, and carnivores)
+     * have been met and increments the win counter if they have. If any condition is not met,
+     * the counter resets to zero.
+     *
+     * @param herbivores Current herbivore count
+     * @param carnivores Current carnivore count
+     * @param oldCalendar The calendar before the time update
+     * @param newCalendar The calendar after the time update
+     */
     public void winningMonthCounter(int herbivores, int carnivores, GregorianCalendar oldCalendar,
             GregorianCalendar newCalendar) {
         winLevelsKeptIndex = winLevelsKeptIndex && money.getMoney() >= winConditions.get("money") &&
@@ -263,6 +356,12 @@ public class Engine implements Serializable {
         }
     }
 
+    /**
+     * Counts the number of animals of a specific type in the park.
+     *
+     * @param animalType The class of animal to count
+     * @return The number of animals of that type
+     */
     public int animalTypeCount(Class<? extends Animal> animalType) {
         int count = 0;
         for (Group group : groups) {
@@ -345,6 +444,24 @@ public class Engine implements Serializable {
         return seed;
     }
 
+    /**
+     * The main game update method. Called on each game tick.
+     * Updates time, processes scheduled events, updates entities,
+     * and checks win/lose conditions.
+     * <p>
+     * This method handles various time-based events:
+     * <ul>
+     *   <li>Daily: Animal needs check, tourist transportation</li>
+     *   <li>Weekly: Potential new tourist arrivals</li>
+     *   <li>Monthly: Ranger salary payments, potential poacher spawning</li>
+     *   <li>Yearly: Animal aging</li>
+     * </ul>
+     * It also updates all entity logic, processes removal lists, updates UI elements,
+     * and tracks win condition progress.
+     * </p>
+     * 
+     * @param tpf Time per frame in seconds
+     */
     public void onUpdate(double tpf) {
         if (speed == GameSpeed.PAUSE)
             return;
@@ -462,6 +579,10 @@ public class Engine implements Serializable {
         removedAnimals.add(animal);
     }
 
+    /**
+     * Purchases a new jeep for the safari park.
+     * Jeeps allow tourists to explore the park and view animals.
+     */
     public void buyJeep() {
         if (money.moreThanOrEqual(250) && jeepAmount < 15) {
             money.changeMoney(-250);
@@ -469,6 +590,19 @@ public class Engine implements Serializable {
         }
     }
 
+    /**
+     * Spawns a new entity at the specified coordinates.
+     * This method creates a new entity of the specified type, adds it to the
+     * appropriate collection (groups, rangers, poachers, or jeeps), and adds its
+     * visual representation to the game UI.
+     * 
+     * @param entityName The type of entity to spawn ("elephant", "lion", "zebra", "giraffe", 
+     *                   "gepard", "hyena", "jeep", "ranger", or "poacher")
+     * @param coordX The x-coordinate for spawning
+     * @param coordY The y-coordinate for spawning
+     * @return The spawned entity
+     * @throws IllegalArgumentException if the entity name is unknown
+     */
     public EntityLogic spawn(String entityName, int coordX, int coordY) {
         Point spawnPosition = new Point(coordX, coordY);
         EntityLogic spawnedEntity = null;
@@ -515,10 +649,36 @@ public class Engine implements Serializable {
         return spawnedEntity;
     }
 
+    /**
+     * Removes an entity from the game and its visual representation.
+     * 
+     * @param entity The entity to despawn
+     */
     public void despawn(EntityLogic entity) {
         GameMenuController.getInstance().getEntityPane().getChildren().remove(entity.getView());
     }
 
+    /**
+     * Purchases and places an entity on the specified tile.
+     * This method handles the purchase of animals and rangers based on the cursor option.
+     * It checks if the player has enough money, deducts the cost, and spawns the entity.
+     * 
+     * <p>
+     * Supported entity types and costs:
+     * <ul>
+     *   <li>Lion - 150 money</li>
+     *   <li>Hyena - 125 money</li>
+     *   <li>Gepard - 100 money</li>
+     *   <li>Elephant - 150 money</li>
+     *   <li>Giraffe - 125 money</li>
+     *   <li>Zebra - 100 money</li>
+     *   <li>Ranger - 250 money</li>
+     * </ul>
+     * </p>
+     * 
+     * @param tile The tile where the entity should be placed
+     * @param cursorBehaviour The type of entity to place (from CursorOption)
+     */
     public void buyEntity(Tile tile, CursorOption cursorBehaviour) {
         int cost = 0;
         String entityName = "";
