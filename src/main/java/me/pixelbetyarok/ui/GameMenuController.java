@@ -15,12 +15,14 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.core.GameSpeed;
+import me.pixelbetyarok.entities.Poacher;
 import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Tile;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.GregorianCalendar;
+import java.util.Objects;
 
 /**
  * The primary controller for the game's main UI.
@@ -596,15 +598,21 @@ public class GameMenuController implements UIController
     {
         if(satisfaction > 0.75)
         {
-            satisfactionImage.setImage(new Image("@graphics/controls/happy.jpg"));
+            satisfactionImage.setImage(new Image(
+                    Objects.requireNonNull(GameMenuController.class.getResource("/assets/graphics/controls/happy.png"))
+                            .toString()));
         }
         else if(satisfaction > 0.4)
         {
-            satisfactionImage.setImage(new Image("@graphics/controls/neutral.jpg"));
+            satisfactionImage.setImage(new Image(
+                    Objects.requireNonNull(GameMenuController.class.getResource("/assets/graphics/controls/neutral.png"))
+                            .toString()));
         }
         else
         {
-            satisfactionImage.setImage(new Image("@graphics/controls/sad.jpg"));
+            satisfactionImage.setImage(new Image(
+                    Objects.requireNonNull(GameMenuController.class.getResource("/assets/graphics/controls/sad.png"))
+                            .toString()));
         }
         satisfactionLevel.setText(Math.round(satisfaction*100) + "%");
     }
