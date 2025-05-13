@@ -22,6 +22,12 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.GregorianCalendar;
 
+/**
+ * The primary controller for the game's main UI.
+ * This class handles all UI interactions for the safari park simulation, including
+ * map rendering, minimap display, placement of elements (animals, plants, roads),
+ * and UI updates for game state (money, time, satisfaction levels).
+ */
 public class GameMenuController implements UIController
 {
     private static GameMenuController instance;
@@ -34,6 +40,11 @@ public class GameMenuController implements UIController
 
     @FXML
     private Label timeLabel;
+    
+    /**
+     * Constructor for the GameMenuController.
+     * Sets the static instance to this controller for singleton access.
+     */
     public GameMenuController() {
         instance = this;
     }
@@ -98,10 +109,22 @@ public class GameMenuController implements UIController
     private Button selectedButton;
     private CursorOption cursorBehaviour = CursorOption.NONE;
 
+    /**
+     * Gets the singleton instance of the GameMenuController.
+     * 
+     * @return The singleton instance of this controller
+     */
     public static GameMenuController getInstance() {
         return instance;
     }
 
+    /**
+     * Updates the game objectives display with current progress.
+     * 
+     * @param herbivores The current number of herbivores in the park
+     * @param carnivores The current number of carnivores in the park
+     * @param winningMonths The number of months spent fulfilling the winning conditions
+     */
     public void updateObjectives(int herbivores, int carnivores, int winningMonths)
     {
         objectives.setText("Objective:\n\n-20 Carnivores (" + carnivores + ")\n\n-20 Herbivores ("+ herbivores+")\n\n Months spent fulfilling (" + winningMonths +")");
@@ -123,7 +146,11 @@ public class GameMenuController implements UIController
         return leftLine;
     }
 
-    // TODO: Fill out FXML IDs, link buttons to their functions and create empty methods for their actions.
+    /**
+     * Initializes the game UI components and their behaviors.
+     * This method sets up the main map, minimap, UI controls, and event handlers.
+     * It's called automatically by the FXGL framework after FXML loading.
+     */
     public void initialize()
     {
         Engine.getInstance().initViewAfterDeserialization();
@@ -205,18 +232,17 @@ public class GameMenuController implements UIController
             feeLabel.setText("Fee: " + newValue.intValue() + "$");
             Engine.getInstance().setEntranceFee(newValue.intValue());
         });
-        updateMoneyDisplay(); //Initial update of Money
-
-        //For further update, use:
-        /*
-        Engine.getInstance().getMoney().changeMoney(100);
-        GameMenuController.instance.updateMoneyDisplay();
-         */
-
-
+        updateMoneyDisplay(); 
         setUpMapInteraction();
     }
 
+    /**
+     * Handles click events on map tiles.
+     * This method processes user interactions with the map tiles based on the current cursor behavior.
+     * It manages placing nature elements, roads, and animals on the map.
+     * 
+     * @param tile The tile that was clicked
+     */
     private void handleTileClick(Tile tile)
     {
         switch(cursorBehaviour)
@@ -284,6 +310,12 @@ public class GameMenuController implements UIController
     }
 
 
+    /**
+     * Sets up map interaction buttons and their event handlers.
+     * This method initializes all the bottom panel buttons that control
+     * placement of elements on the map, including roads, water, nature elements,
+     * and animals.
+     */
     public void setUpMapInteraction()
     {
         jeepButton.addEventHandler(MouseEvent.MOUSE_CLICKED,e -> Engine.getInstance().buyJeep());
@@ -332,6 +364,13 @@ public class GameMenuController implements UIController
             });
         }
     }
+    /**
+     * Configures a button for placing elements on the map.
+     * This method sets up the visual state and behavior of placement buttons,
+     * handling the selection/deselection logic and changing the cursor behavior.
+     * 
+     * @param button The button being configured for placement functionality
+     */
     @FXML
     private void setUpPlacementButton(Button button) {
         if(selectedButton == button)
@@ -353,11 +392,20 @@ public class GameMenuController implements UIController
         }
     }
 
+    /**
+     * Updates the time display with the provided calendar.
+     * 
+     * @param newCalendar The calendar containing the new time to display
+     */
     public void updateTime(GregorianCalendar newCalendar) {
 
         timeLabel.setText(timeLabelFormat.format(newCalendar.getTime()));
     }
 
+    /**
+     * Updates the money display to show the current player balance.
+     * This method formats the money amount with commas and a dollar sign.
+     */
     public void updateMoneyDisplay() {
         int money = Engine.getInstance().getMoney().getMoney();
         moneyLabel.setText(String.format("%,d $", money));
@@ -370,6 +418,13 @@ public class GameMenuController implements UIController
     @Override
     public void init() {
     }
+    
+    /**
+     * Handles game speed change requests from the UI.
+     * Changes the game speed based on the user data of the clicked button.
+     * 
+     * @param actionEvent The event representing the button click
+     */
     @FXML
     public void changeSpeed(ActionEvent actionEvent)
     {
@@ -378,6 +433,13 @@ public class GameMenuController implements UIController
         Engine.getInstance().setSpeed(GameSpeed.valueOf(clickedButton.getUserData().toString()));
     }
 
+    /**
+     * Handles road placement and updates road connections.
+     * This method determines the appropriate road texture based on surrounding roads
+     * and updates the visual representation of the road.
+     * 
+     * @param tile The tile where the road is being placed or updated
+     */
     public void handleRoad(Tile tile){
 
         ArrayList<ArrayList<Tile>> tiles = Engine.getInstance().getMap().getTiles();
@@ -480,6 +542,17 @@ public class GameMenuController implements UIController
 
     }
 
+    /**
+     * Determines the appropriate road texture filename based on connections.
+     * This method calculates which road texture to use (straight, curve, T-junction, etc.)
+     * based on the presence of connecting roads in each direction.
+     * 
+     * @param above Whether there's a road above the current tile
+     * @param below Whether there's a road below the current tile
+     * @param left Whether there's a road to the left of the current tile
+     * @param right Whether there's a road to the right of the current tile
+     * @return The filename of the appropriate road texture
+     */
     private String fileName (boolean above, boolean below, boolean left, boolean right) {
         StringBuilder sb = new StringBuilder("/textures/nature/");
         int a = 0;
@@ -521,6 +594,13 @@ public class GameMenuController implements UIController
         return sb.toString();
     }
 
+    /**
+     * Updates the visitor satisfaction display.
+     * Changes the satisfaction icon and percentage based on the current
+     * satisfaction level.
+     * 
+     * @param satisfaction The satisfaction level as a value between 0.0 and 1.0
+     */
     public void updateSatisfaction(double satisfaction)
     {
         if(satisfaction > 0.75)

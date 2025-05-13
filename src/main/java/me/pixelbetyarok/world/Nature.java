@@ -2,11 +2,14 @@ package me.pixelbetyarok.world;
 
 import javafx.scene.image.Image;
 
-import java.io.Serializable;
 import java.net.URL;
 import java.util.Objects;
 
-public enum Nature implements Serializable {
+/**
+ * Represents the different types of natural features that can be placed on tiles.
+ * Each nature type has an associated texture image from resources.
+ */
+public enum Nature {
     EMPTY(Objects.requireNonNull(Nature.class.getResource("/textures/nature/empty.png"))),
     GRASS(Objects.requireNonNull(Nature.class.getResource("/textures/nature/grass.png"))),
     BUSH(Objects.requireNonNull(Nature.class.getResource("/textures/nature/bush.png"))),
@@ -16,6 +19,12 @@ public enum Nature implements Serializable {
 
     private transient Image textureImage; // Made non-final
 
+    /**
+     * Constructs a Nature enum with the specified texture URL.
+     * Handles various exceptions that might occur during image loading.
+     *
+     * @param textureURL The URL to the texture image resource
+     */
     Nature(URL textureURL) {
         try {
             this.textureImage = new Image(textureURL.toString());

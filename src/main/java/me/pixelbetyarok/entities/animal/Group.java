@@ -12,6 +12,10 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * Represents a group of animals in the simulation.
+ * Groups manage collective animal behavior, memory, and decision-making.
+ */
 public class Group implements Serializable {
     // region fields
     private Point center;
@@ -28,6 +32,13 @@ public class Group implements Serializable {
     // endregion
 
     // region Constructor
+
+    /**
+     * Constructs a new group with an initial animal.
+     * Sets up the group's memory, decision-making systems, and unique identifier.
+     *
+     * @param animal the first animal in the group
+     */
     public Group(Animal animal) {
         this.animals = new ArrayList<>();
         this.addAnimal(animal);
@@ -44,6 +55,13 @@ public class Group implements Serializable {
     // endregion
 
     // region Functions
+
+    /**
+     * Adds an animal to the group if it's not already a member and the group has space.
+     * Maximum group size is 20 animals.
+     *
+     * @param animal The animal to add to the group
+     */
     public void addAnimal(Animal animal) {
         if (!animals.contains(animal) && animals.size() < 20)
         {
@@ -72,6 +90,13 @@ public class Group implements Serializable {
     {
         return animalType.getSimpleName() + ": " + animals + "Target: " + center + " " + currentAction;
     }
+
+    /**
+     * Merges another group into this one if there's space.
+     * The group with the lower ID absorbs the one with the higher ID.
+     * 
+     * @param group The group to be merged into this one
+     */
     public void subsumeGroup(Group group) {
         if(this.animals.size()+group.getAnimals().size() <= 20 && this.getId() < group.getId() && !this.animals.isEmpty())
         {
@@ -88,6 +113,12 @@ public class Group implements Serializable {
 
     }
 
+    /**
+     * Updates the group's state and manages the current actions of all animals.
+     * Handles rest periods, movement, and all group behaviors based on currentAction.
+     *
+     * @param tpf Time per frame, for frame-rate independent behavior
+     */
     public void onUpdate(double tpf)
     {
         if(resttime > 0)
@@ -141,6 +172,12 @@ public class Group implements Serializable {
         }
     }
 
+    /**
+     * Handles the successful capture of an entity during hunting.
+     * Kills the entity, feeds the group, and resets the hunting state.
+     *
+     * @param entity The entity that was caught
+     */
     public void caught(EntityLogic entity)
     {
         entity.die();
@@ -149,6 +186,11 @@ public class Group implements Serializable {
         currentAction = Decision.WANDER;
         addDecision(Decision.REST);
     }
+
+    /**
+     * Feeds all animals in the group, setting their hunger to maximum.
+     * Resets the current action to WANDER and adds REST to the decision queue.
+     */
     private void feedGroup()
     {
         currentAction = Decision.WANDER;
@@ -160,6 +202,12 @@ public class Group implements Serializable {
 
     }
 
+    /**
+     * Moves all animals in the group according to their individual targets.
+     *
+     * @param tpf Time per frame, for frame-rate independent movement
+     * @return True if all animals have reached their targets, false otherwise
+     */
     private boolean moveInGroup(double tpf) {
         boolean arrived = true;
         for(Animal animal : new ArrayList<>(animals))
@@ -184,10 +232,20 @@ public class Group implements Serializable {
         return animals;
     }
 
+    /**
+     * Adds a water source location to the group's memory.
+     *
+     * @param tile The location of the water source
+     */
     public void rememberWater(Point tile) {
         waterMemory.push(tile);
     }
 
+    /**
+     * Adds a food source location to the group's memory.
+     *
+     * @param tile The location of the food source
+     */
     public void rememberFood(Point tile) {
         foodMemory.push(tile);
     }
@@ -195,6 +253,13 @@ public class Group implements Serializable {
     public Class<? extends Animal> getAnimalType() {return animalType;}
     // endregion
 
+    /**
+     * Adds a new decision to the group's decision-making process.
+     * If the new decision has higher priority than the current one,
+     * it becomes the current action.
+     *
+     * @param decision The new decision to consider
+     */
     public void addDecision(Decision decision)
     {
 
@@ -205,6 +270,13 @@ public class Group implements Serializable {
         }
 
     }
+
+    /**
+     * Implements the specified decision for the entire group.
+     * Each decision type has its own implementation for group movement and behavior.
+     *
+     * @param decision The decision to implement
+     */
     public void act(Decision decision)
     {
         switch(decision){
@@ -288,6 +360,10 @@ public class Group implements Serializable {
         }
     }
 
+    /**
+     * Attempts to create a new animal of the same type as the group.
+     * Requires at least 2 animals in the group and space for more.
+     */
     public void breed()
     {
         if(animals.size() >= 2 && animals.size() < 20)
@@ -300,7 +376,12 @@ public class Group implements Serializable {
         }
     }
 
-
+    /**
+     * Sets a herbivore as the hunt target for the group.
+     * If there's already a target, chooses the closer one.
+     *
+     * @param entity The herbivore to potentially target
+     */
     public void designateHuntTarget(Herbivore entity)
     {
     if(huntTarget == null)

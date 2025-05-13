@@ -5,12 +5,21 @@ import me.pixelbetyarok.world.Point;
 
 import java.util.Objects;
 
+/**
+ * Represents a hyena, a carnivorous animal in the simulation.
+ * Hyenas have specific behaviors and characteristics as carnivores.
+ */
 public class Hyena extends Carnivore {
     // region fields
     // TODO: Add fields
     // endregion
 
     // region Constructor
+    /**
+     * Constructs a Hyena at the specified position.
+     *
+     * @param position the initial position of the hyena
+     */
     public Hyena(Point position) {
         super(position);
     }
