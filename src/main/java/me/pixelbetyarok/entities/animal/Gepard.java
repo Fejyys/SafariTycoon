@@ -10,9 +10,6 @@ import java.util.Objects;
  * Gepards have specific behaviors and characteristics as carnivores.
  */
 public class Gepard extends Carnivore {
-    // region fields
-    // TODO: Add fields
-    // endregion
 
     // region Constructor
     /**
@@ -23,10 +20,6 @@ public class Gepard extends Carnivore {
     public Gepard(Point position) {
         super(position);
     }
-    // endregion
-
-    // region functions
-    // TODO: Add functions
     // endregion
 
     public static Class<? extends Carnivore> fromString(String string) {

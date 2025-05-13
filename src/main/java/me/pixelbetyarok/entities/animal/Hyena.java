@@ -10,9 +10,6 @@ import java.util.Objects;
  * Hyenas have specific behaviors and characteristics as carnivores.
  */
 public class Hyena extends Carnivore {
-    // region fields
-    // TODO: Add fields
-    // endregion
 
     // region Constructor
     /**
@@ -23,12 +20,6 @@ public class Hyena extends Carnivore {
     public Hyena(Point position) {
         super(position);
     }
-    // endregion
-
-    // region functions
-    // TODO: Add functions
-    // endregion
-
     // endregion
     public static Class<? extends Carnivore> fromString(String string) {
         if (string.equals("hyena")) {

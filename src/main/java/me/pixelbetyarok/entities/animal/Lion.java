@@ -11,10 +11,6 @@ import java.util.Objects;
  */
 public class Lion extends Carnivore {
 
-    // region fields
-    // TODO: Add fields
-    // endregion
-
     // region Constructor
     /**
      * Constructs a Lion at the specified position.
@@ -26,8 +22,6 @@ public class Lion extends Carnivore {
     }
     // endregion
 
-    // region functions
-    // endregion
 
     public static Class<? extends Carnivore> fromString(String string) {
         if (string.equals("lion")) {

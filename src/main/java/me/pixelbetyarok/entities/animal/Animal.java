@@ -150,11 +150,6 @@ public abstract class Animal extends EntityLogic {
 
     protected abstract void handleOpposing(EntityLogic entity);
 
-
-    public void rest() {
-        // TODO: Implement rest
-    }
-
     public boolean eat(double tpf) { return false;}
 
     /**

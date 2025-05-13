@@ -17,7 +17,6 @@ public class Poacher extends EntityLogic {
     private double timeUntilInvisible;
     private Animal target;
     private double aimTime;
-    // TODO: Add fields
     // endregion
 
     /**
