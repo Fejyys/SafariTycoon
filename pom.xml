@@ -78,8 +78,7 @@
                         <exclude>**/animal/Animal.getView*</exclude>
                         <exclude>**/animal/Animal.setView*</exclude>
                         <exclude>**/animal/Animal.view*</exclude>
-                        <exclude>**/ui/*</exclude>
-                        <exclude>me/pixelbetyarok/ui/*</exclude>
+                        <exclude>**/ui/**/*</exclude>
                         <exclude>me/pixelbetyarok/Pixelbetyarok*</exclude>
                         <exclude>me/pixelbetyarok/world/Terrain.&lt;init&gt;</exclude>
                         <exclude>me/pixelbetyarok/world/Nature.&lt;init&gt;</exclude>
