@@ -6,7 +6,8 @@ import java.net.URL;
 import java.util.Objects;
 
 /**
- * Represents the different types of natural features that can be placed on tiles.
+ * Represents the different types of natural features that can be placed on
+ * tiles.
  * Each nature type has an associated texture image from resources.
  */
 public enum Nature {
@@ -27,10 +28,9 @@ public enum Nature {
      */
     Nature(URL textureURL) {
         try {
-            textureImage = new Image(
-                    Objects.requireNonNull(textureImage)
-                            .toString());
-        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {}
+            textureImage = new Image(textureURL.toString());
+        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {
+        }
     }
 
     public Image getTextureImage() {
