@@ -26,8 +26,7 @@ public enum Terrain {
     Terrain(URL textureURL) {
         try {
             textureImage = new Image(textureURL.toString());
-        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {
-        }
+        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {}
     }
 
     public Image getTextureImage() {

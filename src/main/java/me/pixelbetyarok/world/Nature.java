@@ -29,8 +29,7 @@ public enum Nature {
     Nature(URL textureURL) {
         try {
             textureImage = new Image(textureURL.toString());
-        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {
-        }
+        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {}
     }
 
     public Image getTextureImage() {
