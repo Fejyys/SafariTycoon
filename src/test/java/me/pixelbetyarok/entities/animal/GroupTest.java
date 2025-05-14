@@ -20,6 +20,10 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.anyString;
+import static org.mockito.Mockito.anyInt;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
@@ -30,6 +34,12 @@ class GroupTest {
     private Animal mockAnimal2;
     @Mock
     private Engine mockEngine;
+    @Mock
+    private Herbivore mockHerbivore1;
+    @Mock
+    private Herbivore mockHerbivore2;
+    @Mock
+    private Animal mockSpawnAnimal;
 
     private MockedStatic<Engine> engineStatic;
 
@@ -129,5 +139,78 @@ class GroupTest {
         group.addDecision(Decision.REST);
         action = (Decision) actionField.get(group);
         assertEquals(Decision.HUNGER, action);
+    }
+
+    @Test
+    void testDesignateHuntTargetInitial() throws Exception {
+        Group group = new Group(mockAnimal1);
+        // initial target should be set when none exists
+        when(mockHerbivore1.getPosition()).thenReturn(new Point(5, 5));
+        group.designateHuntTarget(mockHerbivore1);
+        Field targetField = Group.class.getDeclaredField("huntTarget");
+        targetField.setAccessible(true);
+        Herbivore target = (Herbivore) targetField.get(group);
+        assertSame(mockHerbivore1, target);
+    }
+
+    @Test
+    void testDesignateHuntTargetReplacesWhenCloser() throws Exception {
+        Group group = new Group(mockAnimal1);
+        // stub positions for distance calculation
+        when(mockAnimal1.getPosition()).thenReturn(new Point(0, 0));
+        when(mockHerbivore1.getPosition()).thenReturn(new Point(10, 10));
+        when(mockHerbivore2.getPosition()).thenReturn(new Point(1, 1));
+        // initial far target
+        group.designateHuntTarget(mockHerbivore1);
+        // closer target should replace
+        group.designateHuntTarget(mockHerbivore2);
+        Field targetField = Group.class.getDeclaredField("huntTarget");
+        targetField.setAccessible(true);
+        Herbivore target = (Herbivore) targetField.get(group);
+        assertSame(mockHerbivore2, target);
+    }
+
+    @Test
+    void testDesignateHuntTargetDoesNotReplaceWhenFarther() throws Exception {
+        Group group = new Group(mockAnimal1);
+        when(mockAnimal1.getPosition()).thenReturn(new Point(0, 0));
+        when(mockHerbivore1.getPosition()).thenReturn(new Point(1, 1));
+        when(mockHerbivore2.getPosition()).thenReturn(new Point(10, 10));
+        group.designateHuntTarget(mockHerbivore1);
+        group.designateHuntTarget(mockHerbivore2);
+        Field targetField = Group.class.getDeclaredField("huntTarget");
+        targetField.setAccessible(true);
+        Herbivore target = (Herbivore) targetField.get(group);
+        assertSame(mockHerbivore1, target);
+    }
+
+    @Test
+    void testBreedSuccess() throws Exception {
+        // prepare group with two animals
+        when(mockAnimal1.getPosition()).thenReturn(new Point(2, 3));
+        Group group = new Group(mockAnimal1);
+        group.addAnimal(mockAnimal2);
+        String classname = mockAnimal1.getClass().getSimpleName().toLowerCase();
+        // prepare spawn behavior
+        Group spawnGroup = new Group(mockSpawnAnimal);
+        when(mockEngine.spawn(classname, 2, 3)).thenReturn(mockSpawnAnimal);
+        when(mockSpawnAnimal.getGroup()).thenReturn(spawnGroup);
+        // call breed
+        group.breed();
+        // verify spawn and removal of initial spawn group
+        verify(mockEngine).spawn(classname, 2, 3);
+        verify(mockEngine).addToRemovedGroups(spawnGroup);
+        // new animal should be in original group
+        Field animalsField = Group.class.getDeclaredField("animals");
+        animalsField.setAccessible(true);
+        List<?> list = (List<?>) animalsField.get(group);
+        assertTrue(list.contains(mockSpawnAnimal));
+    }
+
+    @Test
+    void testBreedNoBreedWhenLessThanTwo() {
+        Group group = new Group(mockAnimal1);
+        group.breed();
+        verify(mockEngine, never()).spawn(anyString(), anyInt(), anyInt());
     }
 }
