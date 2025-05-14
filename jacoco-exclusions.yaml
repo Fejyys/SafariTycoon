@@ -13,3 +13,4 @@
         - "me.pixelbetyarok.world.Terrain.<init>"
         - "me.pixelbetyarok.world.Nature.<init>"
         - "**/Engine.initViewAfterDeserialization*"
+        - "me.pixelbetyarok.entities.Ranger.lambda$createView$0(MouseEvent)"

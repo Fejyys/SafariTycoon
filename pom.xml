@@ -83,6 +83,7 @@
                         <exclude>me/pixelbetyarok/world/Terrain.&lt;init&gt;</exclude>
                         <exclude>me/pixelbetyarok/world/Nature.&lt;init&gt;</exclude>
                         <exclude>**/Engine.initViewAfterDeserialization*</exclude>
+                        <exclude>me/pixelbetyarok/entities/Ranger.lambda$createView$0(MouseEvent)</exclude>
                     </excludes>
                 </configuration>
             </plugin>
