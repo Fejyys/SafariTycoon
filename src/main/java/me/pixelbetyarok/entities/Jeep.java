@@ -1,6 +1,7 @@
 package me.pixelbetyarok.entities;
 
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.world.Point;
 
@@ -14,6 +15,11 @@ public class Jeep extends EntityLogic {
     // region fields
     private ArrayList<Tourist> passengers;
     private ArrayList<Point> route;
+    private Image IMAGE;
+    private String imagePath;
+    private int maleCount = 0;
+    private int femaleCount = 0;
+    private final Random random = new Random();
     // endregion
 
     /**
@@ -25,6 +31,10 @@ public class Jeep extends EntityLogic {
         super(position);
         passengers = new ArrayList<>();
         this.sightRange = 5;
+        try {
+            IMAGE = new Image(Objects.requireNonNull(Jeep.class.getResource("/assets/graphics/jeep/Jeep_f_0_m_0.png"))
+                    .toString());
+        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {}
     }
 
     /**
@@ -84,6 +94,7 @@ public class Jeep extends EntityLogic {
     public void addPassenger(Tourist tourist) {
         passengers.add(tourist);
         tourist.setJeep(this);
+        updateImage();
     }
 
     /**
@@ -97,18 +108,36 @@ public class Jeep extends EntityLogic {
     }
     // endregion
 
-    // region Getters and Setters
-    public static Image IMAGE = null;
-
-    static {
-        try {
-            IMAGE = new Image(Objects.requireNonNull(Jeep.class.getResource("/assets/graphics/jeep/Jeep_f_0_m_0.png"))
-                    .toString());
-        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {}
+    public void updateImage() {
+        boolean isMale = random.nextBoolean();
+        if (isMale) {
+            maleCount++;
+        } else {
+            femaleCount++;
+            System.out.println(femaleCount);
+        }
+        imagePath = String.format(
+                "/assets/graphics/jeep/Jeep_f_%d_m_%d.png",
+                Math.max(0, Math.min(femaleCount, 4)),
+                Math.max(0, Math.min(maleCount, 4))
+        );
+        System.out.println(imagePath);
+        IMAGE = new Image(imagePath);
+        view.getChildren().clear();
+        ImageView imageView = new ImageView(IMAGE);
+        imageView.setFitWidth(getSize());
+        imageView.setFitHeight(getSize());
+        imageView.setPreserveRatio(true);
+        view.getChildren().add(imageView);
     }
+
+    // region Getters and Setters
 
     @Override
     protected Image getImage() {
+        if (IMAGE == null) {
+            IMAGE = new Image(Objects.requireNonNull(Jeep.class.getResource("/assets/graphics/jeep/Jeep_f_0_m_0.png")).toString());
+        }
         return IMAGE;
     }
 
