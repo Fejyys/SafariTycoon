@@ -56,7 +56,6 @@ class AnimalTest {
     @Mock
     private Pane mockPane;
 
-
     private MockedStatic<Engine> engineStaticMock;
     private MockedStatic<GameMenuController> gameMenuControllerStaticMock;
 
@@ -132,12 +131,10 @@ class AnimalTest {
         engineStaticMock.when(Engine::getInstance).thenReturn(mockEngine);
         gameMenuControllerStaticMock.when(GameMenuController::getInstance).thenReturn(mockGameMenuController);
 
-
         when(mockEngine.getGameSpeed()).thenReturn(mockGameSpeed);
         when(mockEngine.getDifficulty()).thenReturn(mockDifficulty);
         when(mockEngine.getMap()).thenReturn(mockMap);
         when(mockEngine.getMoney()).thenReturn(mockMoney);
-
 
         when(mockGameSpeed.getModifier()).thenReturn(1.0);
         when(mockDifficulty.getModifier()).thenReturn(1);
@@ -150,7 +147,6 @@ class AnimalTest {
         tileRow.add(mockTile); // Add at least one tile to the row
         mockLevelTiles.add(tileRow); // Add the row to the level tiles
         when(mockMap.getTiles()).thenReturn(mockLevelTiles);
-
 
         animal = new TestAnimal(mockPosition);
         // Ensure view is created and mocked if not done in constructor
@@ -169,6 +165,34 @@ class AnimalTest {
         assertEquals(400, animal.getHunger());
         assertEquals(400, animal.getThirst());
         assertNotNull(animal.getGroup());
+        // assertEquals(Decision.WANDER, animal.getGroup().getCurrentDecision()); //
+        // Verify initial decision - Method not available in Group
+    }
+
+    @Test
+    void testAnimalInitializationWithParent() {
+        TestAnimal parentAnimal = new TestAnimal(new Point(0, 0));
+        TestAnimal childAnimal = new TestAnimal(mockPosition, parentAnimal);
+        assertEquals(0, childAnimal.getAge());
+        assertEquals(400, childAnimal.getHunger());
+        assertEquals(400, childAnimal.getThirst());
+        assertNotNull(childAnimal.getGroup());
+        assertSame(parentAnimal.getGroup(), childAnimal.getGroup(), "Child animal should share the parent's group.");
+        assertTrue(parentAnimal.getGroup().getAnimals().contains(childAnimal),
+                "Child animal should be in the parent's group list.");
+    }
+
+    @Test
+    void testAnimalInitializationWithNullParent() {
+        TestAnimal childAnimal = new TestAnimal(mockPosition, null);
+        assertEquals(0, childAnimal.getAge());
+        assertEquals(400, childAnimal.getHunger());
+        assertEquals(400, childAnimal.getThirst());
+        assertNotNull(childAnimal.getGroup());
+        assertTrue(childAnimal.getGroup().getAnimals().contains(childAnimal), "Animal should be in its own group.");
+        assertEquals(1, childAnimal.getGroup().getAnimals().size(), "Animal's group should only contain itself.");
+        // assertEquals(Decision.WANDER, childAnimal.getGroup().getCurrentDecision());
+        // // Method not available in Group
     }
 
     @Test
@@ -186,13 +210,12 @@ class AnimalTest {
         // The exact logic involves randomness, so we test if it *can* die.
         boolean died = false;
         for (int i = 0; i < 50 && !died; i++) { // Try a few times past max age
-             if(animal.increaseAge()){ // if true, it means it died
-                 died = true;
-             }
+            if (animal.increaseAge()) { // if true, it means it died
+                died = true;
+            }
         }
         assertTrue(died, "Animal should have a chance to die after exceeding max age significantly.");
     }
-
 
     @Test
     void testHandleNeeds_HungerAndThirstDecrease() {
@@ -209,9 +232,11 @@ class AnimalTest {
         // Force hunger to a low value
         animal.hunger = 200; // Below threshold of 300
         animal.handleNeeds();
-        // Verify that the group's addDecision was called with HUNT (or the relevant food decision)
+        // Verify that the group's addDecision was called with HUNT (or the relevant
+        // food decision)
         // This requires spying or verifying interaction with the Group object,
-        // which might need the Group class to be mockable or have its methods verifiable.
+        // which might need the Group class to be mockable or have its methods
+        // verifiable.
         // For simplicity, we'll assume the logic inside addDecision works if called.
         // A more thorough test would involve a spy on the animal's group.
         Group spyGroup = Mockito.spy(animal.getGroup());
@@ -241,11 +266,10 @@ class AnimalTest {
         assertFalse(animal.handleNeeds());
     }
 
-
     @Test
     void testHandleTile_WaterTile() {
         when(mockTile.getNature()).thenReturn(Nature.WATER);
-        Point waterLocation = new Point(1,1);
+        Point waterLocation = new Point(1, 1);
         when(mockTile.getPosX()).thenReturn(1);
         when(mockTile.getPosY()).thenReturn(1);
 
@@ -265,7 +289,7 @@ class AnimalTest {
         when(mockTile.getNature()).thenReturn(Nature.WATER);
 
         boolean finishedDrinking = false;
-        for(int i=0; i < 5 && !finishedDrinking; i++) { // Drink for a few ticks
+        for (int i = 0; i < 5 && !finishedDrinking; i++) { // Drink for a few ticks
             finishedDrinking = animal.drink(1.0); // tpf = 1.0
         }
         assertTrue(animal.getThirst() > 100);
@@ -291,27 +315,36 @@ class AnimalTest {
         verify(spyGroup).act(Decision.THIRST); // Should look for water again
     }
 
-
     @Test
     void testDie() {
         // Point currentTilePosition = new Point(5,5); // Removed unused variable
-        // animal.position = currentTilePosition; // Set a specific position for the animal
-        // Instead of directly setting position, we can re-initialize the animal at the desired position
-        // or mock the getPosition() method if that's more appropriate for the test's intent.
-        // For now, let's assume the animal's initial position is sufficient or can be set via constructor/setter if available.
-        // If direct position manipulation is crucial, EntityLogic might need a setPosition method or make 'position' protected.
-        // For this fix, I'll assume the existing mockPosition or a new TestAnimal instance is used.
-        // If the test specifically needs to change position *after* initial setup, that needs a different approach.
+        // animal.position = currentTilePosition; // Set a specific position for the
+        // animal
+        // Instead of directly setting position, we can re-initialize the animal at the
+        // desired position
+        // or mock the getPosition() method if that's more appropriate for the test's
+        // intent.
+        // For now, let's assume the animal's initial position is sufficient or can be
+        // set via constructor/setter if available.
+        // If direct position manipulation is crucial, EntityLogic might need a
+        // setPosition method or make 'position' protected.
+        // For this fix, I'll assume the existing mockPosition or a new TestAnimal
+        // instance is used.
+        // If the test specifically needs to change position *after* initial setup, that
+        // needs a different approach.
 
-        // Re-creating animal at a specific tile for this test or ensuring mockPosition aligns.
+        // Re-creating animal at a specific tile for this test or ensuring mockPosition
+        // aligns.
         // Let's use the mockPosition and ensure the map mock handles it.
-        when(mockMap.getTile(mockPosition)).thenReturn(mockTile); // Ensure this is set for the animal's current position
+        when(mockMap.getTile(mockPosition)).thenReturn(mockTile); // Ensure this is set for the animal's current
+                                                                  // position
 
         animal.die();
 
         verify(mockEngine).addToRemovedAnimals(animal);
         verify(mockEngine).despawn(animal);
-        // verify(mockMap.getTile(currentTilePosition)).removeEntity(animal); // Check with the specific tile
+        // verify(mockMap.getTile(currentTilePosition)).removeEntity(animal); // Check
+        // with the specific tile
         verify(mockMap.getTile(mockPosition)).removeEntity(animal); // Verify with animal's actual position
         assertFalse(animal.isAlive());
     }
@@ -327,7 +360,8 @@ class AnimalTest {
         assertNotNull(initialGroupOther, "Other animal's group should not be null");
         assertNotSame(initialGroupAnimal, initialGroupOther, "Groups should initially be different instances.");
         assertTrue(initialGroupOther.getAnimals().contains(otherAnimal), "Other animal should be in its own group.");
-        assertFalse(initialGroupAnimal.getAnimals().contains(otherAnimal), "Other animal should not initially be in animal's group.");
+        assertFalse(initialGroupAnimal.getAnimals().contains(otherAnimal),
+                "Other animal should not initially be in animal's group.");
 
         HashSet<EntityLogic> seenEntities = new HashSet<>();
         seenEntities.add(otherAnimal);
@@ -341,7 +375,7 @@ class AnimalTest {
     @Test
     void testRemoveGroup() {
         Group originalGroup = animal.getGroup();
-        TestAnimal member = new TestAnimal(new Point(1,1));
+        TestAnimal member = new TestAnimal(new Point(1, 1));
         originalGroup.addAnimal(member);
         assertSame(originalGroup, member.getGroup());
 
@@ -365,5 +399,12 @@ class AnimalTest {
         animal.hunger = 50;
         animal.fillHunger();
         assertEquals(Animal.maxNeeds, animal.getHunger());
+    }
+
+    @Test
+    void testEat_ReturnsFalse() {
+        // The base Animal.eat() method always returns false.
+        // Specific animal types (Herbivore/Carnivore) will override this.
+        assertFalse(animal.eat(1.0), "Base Animal.eat() should return false.");
     }
 }
