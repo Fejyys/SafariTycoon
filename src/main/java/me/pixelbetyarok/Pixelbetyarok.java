@@ -12,6 +12,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import me.pixelbetyarok.core.Engine;
 import me.pixelbetyarok.ui.ParkSceneFactory;
+import me.pixelbetyarok.world.Nature;
 import me.pixelbetyarok.world.Point;
 import me.pixelbetyarok.world.Tile;
 import me.pixelbetyarok.ui.GameMenuController;
@@ -94,6 +95,7 @@ public class Pixelbetyarok extends GameApplication {
             e.printStackTrace();
 
         }
+
         if (Engine.getInstance().getMap().getExit().getPosY() == 0
                 || Engine.getInstance().getMap().getExit().getPosY() ==
                 Engine.getInstance().getMap().getTiles().size() - 1){
@@ -104,6 +106,17 @@ public class Pixelbetyarok extends GameApplication {
                 Engine.getInstance().getMap().getTiles().size() - 1){
             Engine.getInstance().getMap().getEntrance().updateView("/textures/nature/vertical.png");
         }
+
+        for (int i = 0; i < Engine.getInstance().getMap().getTiles().size(); i++){
+            for (int j = 0; j < Engine.getInstance().getMap().getTiles().get(i).size(); j++){
+                Point point = new Point(j, i);
+                Tile tile = Engine.getInstance().getMap().getTile(point);
+                if (tile.getNature() == Nature.ROAD){
+                    GameMenuController.getInstance().handleRoad(tile);
+                }
+            }
+        }
+
     }
 
     @Override
