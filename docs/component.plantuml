@@ -8,10 +8,12 @@ component Core {
     component Money
     component Difficulty
     component GameSpeed
+    component Money
+    component GameResult
+
 }
 
 component World {
-    portin wp
     component Map
     component Tile
     component Terrain
@@ -20,10 +22,8 @@ component World {
     component MapGenerator
     component Minimap
 }
-wp .. Tile
 
 component Entities {
-    portin ep
     component Jeep
     component Tourist
     component Poacher
@@ -32,9 +32,6 @@ component Entities {
         component Animal
     }
 }
-ep .. Jeep
-ep .. Ranger
-ep .. Animal
 
 component UI {
     component GameMenuController
@@ -47,7 +44,6 @@ component UI {
     component ParkSceneFactory
 }
 
-interface Purchasable
 
 Engine --> Map
 Engine --> Money
@@ -77,7 +73,5 @@ ParkMainMenu --> TutorialMenu
 ParkSceneFactory --> ParkMainMenu
 ParkSceneFactory --> ParkPauseMenu
 
-Purchasable .. ep
-Purchasable .. wp
 
 @enduml

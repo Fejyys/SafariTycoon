@@ -1,284 +1,230 @@
 @startuml
 
-top to bottom direction
-
 abstract Animal {
-  # age: int
   # thirst: double
-  # group: Group
-  # maxNeeds: double
+  # age: int
   # hunger: double
+  # group: Group
+  + handleTile(Tile): void
+  + fillHunger(): void
+  # handleOpposing(EntityLogic): void
+  + eat(double): boolean
   + onUpdate(double): boolean
+  + createView(): void
+  + drink(double): boolean
+  + handleSeenEntities(HashSet<EntityLogic>): void
   + handleNeeds(): boolean
   + increaseAge(): boolean
-  + eat(double): boolean
-  + drink(double): boolean
+  + die(): void
 }
 abstract Carnivore {
+  + fromString(String): Class<Carnivore>?
+  # handleOpposing(EntityLogic): void
 }
 class ClassSet<T> {
-  - map: Map<Class<T>, T>
-  + contains(Class<T>): boolean
-  + values(): Collection<T>
+  + get(Class<T>): T
   + size(): int
+  + values(): Collection<T>
+  + contains(Class<T>): boolean
+  + add(T): boolean
 }
-enum Decision {
-  + REST
-  + WANDER
-  + HUNT
-  + HUNGER
-  + FLEE
-  + THIRST
+enum Decision << enumeration >> {
+  FLEE,
+  HUNT,
+  HUNGER,
+  THIRST,
+  REST,
+  WANDER
   - priority: int
-  + values(): Decision[]
-  + valueOf(String): Decision
 }
-enum Difficulty {
-  + MEDIUM
-  + HARD
-  + EASY
-  - modifier: double
-  + values(): Difficulty[]
-  + valueOf(String): Difficulty
+enum Difficulty << enumeration >> {
+  EASY,
+  MEDIUM
+  HARD
+  - modifier: int
 }
-class Elephant {
-  - IMAGE: Image
-}
+class Elephant
 class Engine {
-  - exit: Tile
-  - jeeps: ArrayList<Jeep>
-  - removedAnimals: HashSet<Animal>
-  - serialVersionUID: long
+  - validPaths: ArrayList<ArrayList<Point>>
+  - gameName: String
   - money: Money
-  + MAP_HEIGHT: int
-  - time: double
+  - visitors: int
+  - entranceFee: int
+  - seed: long
   - poachers: ArrayList<Poacher>
   - rangers: ArrayList<Ranger>
-  - jeepAmount: int
-  - instance: Engine
+  - time: double
   - map: Map
-  + MINIMAP_WIDTH: int
-  - entrance: Tile
-  - removedGroups: HashSet<Group>
-  - hasValidPaths: boolean
-  + MINIMAP_HEIGHT: int
-  - timeWin: Integer
-  + HEIGHT: int
-  - satisfaction: double
-  - visitors: int
-  - validPaths: ArrayList<ArrayList<Point>>
   - speed: GameSpeed
-  + WIDTH: int
-  - entranceFee: int
-  - tourists: LinkedList<Tourist>
-  - seed: long
-  - gameName: String
-  - groups: ArrayList<Group>
-  + MAP_WIDTH: int
-  - DIFFICULTY: Difficulty
+  - instance: Engine
+  - dfs(ArrayList<ArrayList<Tile>>, int, int, boolean[][], ArrayList<Point>, ArrayList<ArrayList<Point>>): void
   + checkForValidPaths(Tile): ArrayList<ArrayList<Point>>
+  + animalTypeCount(Class<Animal>): int
+  + winningMonthCounter(int, int, GregorianCalendar, GregorianCalendar): void
+  + despawn(EntityLogic): void
+  + buyEntity(Tile, CursorOption): void
+  + buyLand(Tile, Nature): void
+  + gameOverCondition(Difficulty): GameResult
+  + createInstance(String, Difficulty, long): void
+  + initViewAfterDeserialization(): void
   + spawn(String, int, int): EntityLogic
-  + gameOverCondition(): int
+  + buyJeep(): void
+  + addToSatisfaction(int): void
+  + onUpdate(double): void
 }
 abstract EntityLogic {
-  # sightRange: int
-  # lastTile: Point
-  # posY: double
-  # posX: double
-  # baseSpeed: double
+  # position: Point
+  # isAlive: boolean
   # view: Pane
   # target: Point
-  # rotation: double
-  # position: Point
-  # pathToTarget: ArrayList<Point>
-  # inSight: HashSet<EntityLogic>
+  # see(int): void
+  + createView(): void
+  + distanceTo(EntityLogic): double
+  + handleSeenEntities(HashSet<EntityLogic>): void
   + increaseAge(): boolean
+  + handleNeeds(): boolean
   # findPathTo(Point): ArrayList<Point>
+  + handleTile(Tile): void
+  + die(): void
   + onUpdate(double): boolean
   # move(double): boolean
-  + handleNeeds(): boolean
 }
-enum GameSpeed {
-  + HOUR
-  + DAY
-  + PAUSE
-  + WEEK
+enum GameResult << enumeration >> {
+  WIN,
+  LOSE
+}
+enum GameSpeed << enumeration >> {
+  PAUSE,
+  HOUR,
+  DAY,
+  WEEK
   - modifier: double
-  - timeModifier: double
-  + valueOf(String): GameSpeed
-  + values(): GameSpeed[]
 }
-class Gepard {
-  - IMAGE: Image
-  + fromString(String): Class<Carnivore>
-}
-class Giraffe {
-  - IMAGE: Image
-}
+class Gepard
+class Giraffe
 class Group {
-  - center: Point
-  - animalType: Class<Animal>
-  - waterMemory: SetStack<Point>
-  - id: int
-  - radius: double
   - animals: ArrayList<Animal>
-  - currentAction: Decision
-  - resttime: double
-  - nextId: int
-  - foodMemory: SetStack<Point>
+  - id: int
+  - animalType: Class<Animal>
+  + rememberWater(Point): void
+  - feedGroup(): void
+  + subsumeGroup(Group): void
+  + caught(EntityLogic): void
+  + removeAnimal(Animal): void
   - moveInGroup(double): boolean
+  + breed(): void
+  + act(Decision): void
+  + onUpdate(double): void
+  + designateHuntTarget(Herbivore): void
+  + rememberFood(Point): void
 }
 abstract Herbivore {
-  + eat(double): boolean
+  + handleTile(Tile): void
+  # handleOpposing(EntityLogic): void
   + onUpdate(double): boolean
-}
-class Hyena {
-  - IMAGE: Image
-  + fromString(String): Class<Carnivore>
+  + eat(double): boolean
 }
 class Jeep {
-  - IMAGE: Image
-  - maxPassengers: int
   - passengers: ArrayList<Tourist>
-  - route: ArrayList<Point>
+  + handleSeenEntities(HashSet<EntityLogic>): void
   # findPathTo(Point): ArrayList<Point>
-}
-class Lion {
-  - IMAGE: Image
-  + fromString(String): Class<Carnivore>
+  + handleSatisfactions(): void
 }
 class Map {
+  - exit: Tile
   - tiles: ArrayList<ArrayList<Tile>>
   - entrance: Tile
-  - exit: Tile
 }
 class MapGenerator {
-  - NOISEMAP_OFFSET_SCALE: double
-  - NOISEMAP_SCALE: double
-  - DIRECTION: ArrayList<Point>
   + generateMap(long, int, int): Map
-  - generateEntranceExit(ArrayList<ArrayList<Tile>>): ArrayList<Tile>
-}
-class Minimap {
-  - terrainNatureColors: HashMap<TerrainNatureKey, Color>
-  - TILE_SIZE: double
-  + renderMinimap(Map): GridPane
 }
 class Money {
   - money: int
   + moreThanOrEqual(int): boolean
+  + changeMoney(int): void
 }
-enum Nature {
-  + ROAD
-  + WATER
-  + EMPTY
+enum Nature << enumeration >> {
+  EMPTY,
+  GRASS,
+  BUSH,
+  TREE,
+  WATER,
+  ROAD
   - textureImage: Image
-  + BUSH
-  + TREE
-  + GRASS
-  + values(): Nature[]
-  + valueOf(String): Nature
-}
-class Node {
-  ~ parent: Node
-  ~ gCost: double
-  ~ hCost: double
-  ~ x: int
-  ~ y: int
-  ~ fCost: double
-  ~ key(): String
 }
 class Poacher {
-  - timeUntilInvisible: double
-  - target : Animal
-  - aimTime: double
-  - IMAGE: Image
+  + handleSeenEntities(HashSet<EntityLogic>): void
+  + seen(): void
+  + die(): void
   + onUpdate(double): boolean
 }
 class Point {
   - x: int
   - y: int
+  + angleTo(Point): double
   + distanceTo(Point): int
   + randPoint(): Point
-  + angleTo(Point): double
 }
 class Ranger {
-  - target : EntityLogic
-  - targetType: Class<EntityLogic>
-  - IMAGE: Image
-  - salary: int
+  - SALARY: int
+  - target: EntityLogic
   - aimTime: double
+  + createView(): void
   + onUpdate(double): boolean
+  + handleSeenEntities(HashSet<EntityLogic>): void
 }
 class SetStack<T> {
-  - front: LinkedList<T>
-  - back: HashSet<T>
-  + pop(): T
+  + toString(): String
+  + push(T): void
   + peek(): T
+  + pop(): T
 }
-enum Terrain {
-  + PLAIN
-  + HILL
-  + MOUNTAIN
+enum Terrain << enumeration >> {
+  PLAIN,
+  HILL,
+  MOUNTAIN
   - textureImage: Image
-  + valueOf(String): Terrain
-  + values(): Terrain[]
-}
-class TerrainNatureKey {
-  - nature: Nature
-  - terrain: Terrain
 }
 class Tile {
-  - view: StackPane
-  - resource: double
-  + SIZE: int
   - viewRange: int
-  - entities: ArrayList<EntityLogic>
-  - terrain: Terrain
   - movementSpeed: double
-  - posX: int
-  - height: double
-  - nature: Nature
   - posY: int
+  - nature: Nature
+  - height: double
+  - terrain: Terrain
+  - entities: ArrayList<EntityLogic>
+  - view: StackPane
+  - posX: int
+  - resource: double
+  + drainResource(double): void
+  + resetResource(): void
+  + updateView(String): void
 }
 class Tourist {
-  - animalTypes: ClassSet<EntityLogic>
   - jeep: Jeep
-  - uniqueAnimals: HashSet<EntityLogic>
-  - satisfaction: double
+  + handleSatisfaction(): void
 }
 class WeightedAStarPathfinder {
-  - width: int
-  - height: int
-  - map: ArrayList<ArrayList<Tile>>
   + findPath(int, int, int, int): List<Point>
-  - reconstructPath(Node): List<Point>
-  - isInBounds(int, int): boolean
-  - heuristic(int, int, int, int): double
 }
-class Zebra {
-  - IMAGE: Image
-}
+
 Animal                   --^  EntityLogic
-Animal                  "1" *--> "group\n1" Group
+Animal                   -->  Point
 Carnivore                --^  Animal
-Carnivore                --> "hunt" Herbivore
 Elephant                 --^  Herbivore
-Engine                  "1" *--> Difficulty
-Engine                  "1" *--> GameSpeed
-Engine                  "1" *--> "groups"Group
-Engine                  "1" *--> "jeeps" Jeep
+Engine *--> EntityLogic
+Engine                  "1" *--> "difficultyWinTimes\n*" Difficulty
+Engine                  "1" *--> "gameResult\n1" GameResult
+Engine                  "1" *--> "speed\n1" GameSpeed
 Engine                  "1" *--> "map\n1" Map
 Engine                  "1" *--> "money\n1" Money
-Engine                  "1" *--> "poachers\n*" Poacher
-Engine                  "1" *--> "rangers\n*" Ranger
-Engine                  "1" *--> "tourists\n*" Tourist
-Engine                  "1" *--> MapGenerator
 EntityLogic             "1" *--> "pathToTarget\n*" Point
-EntityLogic *--> WeightedAStarPathfinder
+EntityLogic              -->  Point
 Gepard                   --^  Carnivore
 Giraffe                  --^  Herbivore
+Group                   "1" *--> "animals\n*" Animal
 Group                   "1" *--> "currentAction\n1" Decision
+Group                   "1" *--> "huntTarget\n1" Herbivore
 Group                   "1" *--> "center\n1" Point
 Group                   "1" *--> "foodMemory\n1" SetStack
 Herbivore                --^  Animal
@@ -287,21 +233,26 @@ Jeep                     --^  EntityLogic
 Jeep                    "1" *--> "route\n*" Point
 Jeep                    "1" *--> "passengers\n*" Tourist
 Lion                     --^  Carnivore
-Map                     "1" *--> Tile
+Map                     "1" *--> "entrance\n1" Tile
+MapGenerator             -->  Map
+MapGenerator             -->  Point
 MapGenerator            "1" *--> "DIRECTION\n*" Point
-Minimap                 "1" *--> "terrainNatureColors\n*" TerrainNatureKey
-Node                     *--  WeightedAStarPathfinder
+MapGenerator             -->  Tile
+Minimap                  -->  TerrainNatureKey
 Poacher                 "1" *--> "target\n1" Animal
 Poacher                  --^  EntityLogic
 Ranger                   --^  EntityLogic
 Ranger                  "1" *--> "target\n1" Carnivore
+Ranger                  "1" *--> "target\n1" Poacher
 TerrainNatureKey        "1" *--> "nature\n1" Nature
 TerrainNatureKey        "1" *--> "terrain\n1" Terrain
-Tile                    "eat/drink\n1" <--  EntityLogic
-Tile                    "1" *--> Nature
-Tile                    "1" *--> Terrain
+Tile                    "1" *--> "entities\n*" EntityLogic
+Tile                    "1" *--> "nature\n1" Nature
+Tile                    "1" *--> "terrain\n1" Terrain
 Tourist                 "1" *--> "animalTypes\n1" ClassSet
 Tourist                 "1" *--> "uniqueAnimals\n*" EntityLogic
 Tourist                 "1" *--> "jeep\n1" Jeep
+MapGenerator *--> WeightedAStarPathfinder
+WeightedAStarPathfinder  -->  Point
 Zebra                    --^  Herbivore
 @enduml
