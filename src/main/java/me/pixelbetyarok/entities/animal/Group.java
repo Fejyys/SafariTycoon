@@ -84,11 +84,6 @@ public class Group implements Serializable {
         return id;
     }
 
-    public String toString()
-    {
-        return animalType.getSimpleName() + ": " + animals + "Target: " + center + " " + currentAction;
-    }
-
     /**
      * Merges another group into this one if there's space.
      * The group with the lower ID absorbs the one with the higher ID.
@@ -380,12 +375,12 @@ public class Group implements Serializable {
     }
     else
     {
-        int distToEntity = 2001;
-        int distToTarget = 2001;
+        int distToEntity = Integer.MAX_VALUE;
+        int distToTarget = Integer.MAX_VALUE;
         for(Animal animal : animals)
         {
             distToEntity = Math.min(animal.getPosition().distanceTo(entity.getPosition()),distToEntity);
-            distToTarget = Math.max(animal.getPosition().distanceTo(huntTarget.getPosition()),distToTarget);
+            distToTarget = Math.min(animal.getPosition().distanceTo(huntTarget.getPosition()),distToTarget);
         }
         if(distToTarget > distToEntity)
         {
