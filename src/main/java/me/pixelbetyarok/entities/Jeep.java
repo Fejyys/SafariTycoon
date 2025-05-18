@@ -122,7 +122,9 @@ public class Jeep extends EntityLogic {
                 Math.max(0, Math.min(maleCount, 4))
         );
         System.out.println(imagePath);
-        IMAGE = new Image(imagePath);
+        try {
+            IMAGE = new Image(Objects.requireNonNull(Jeep.class.getResource(imagePath)).toString());
+        } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {}
         view.getChildren().clear();
         ImageView imageView = new ImageView(IMAGE);
         imageView.setFitWidth(getSize());
@@ -136,7 +138,9 @@ public class Jeep extends EntityLogic {
     @Override
     protected Image getImage() {
         if (IMAGE == null) {
-            IMAGE = new Image(Objects.requireNonNull(Jeep.class.getResource("/assets/graphics/jeep/Jeep_f_0_m_0.png")).toString());
+            try {
+                IMAGE = new Image(Objects.requireNonNull(Jeep.class.getResource("/assets/graphics/jeep/Jeep_f_0_m_0.png")).toString());
+            } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {}
         }
         return IMAGE;
     }
