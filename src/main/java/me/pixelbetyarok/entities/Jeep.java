@@ -114,14 +114,12 @@ public class Jeep extends EntityLogic {
             maleCount++;
         } else {
             femaleCount++;
-            System.out.println(femaleCount);
         }
         imagePath = String.format(
                 "/assets/graphics/jeep/Jeep_f_%d_m_%d.png",
                 Math.max(0, Math.min(femaleCount, 4)),
                 Math.max(0, Math.min(maleCount, 4))
         );
-        System.out.println(imagePath);
         try {
             IMAGE = new Image(Objects.requireNonNull(Jeep.class.getResource(imagePath)).toString());
         } catch (RuntimeException | NoClassDefFoundError | ExceptionInInitializerError e) {}
